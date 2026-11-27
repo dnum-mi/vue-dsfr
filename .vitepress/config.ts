@@ -122,6 +122,12 @@ const composants = [
   {
     text: 'DsfrBadge',
     link: '/composants/DsfrBadge.md',
+    items: [
+      {
+        text: 'DsfrBadgeGroup',
+        link: '/composants/DsfrBadgeGroup.md',
+      },
+    ],
   },
   {
     text: 'DsfrBreadcrumb',
