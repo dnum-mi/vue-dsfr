@@ -21,8 +21,8 @@
   - **Index** : il construit `llms.txt` à partir de `themeConfig.sidebar`, y compris une sidebar en objet, et ajoute une section pour les pages non listées.
   - **Exclusions** : `ignoreFiles` est comparé au **chemin source** relatif à `srcDir`, pas à l’URL réécrite.
   - **Réglages par défaut** : `stripHTML: true`, `injectLLMHint: true` (indication ajoutée à la page d’accueil), `excludeIndexPage: true`, et une balise `<link rel="alternate" type="text/markdown">` ajoutée à chaque page.
-  - **Défaut 1** : `'docs/:splat*': ':splat*'` donne `guideicones.md` pour `docs/guide/icones.md`. VitePress compile `'/' + to` avec `validate: false`, ce que le plugin ne fait pas.
-  - **Défaut 2**, découvert pendant l’implémentation : quand plusieurs lignes `<<<` se suivent sans ligne vide, elles forment un seul paragraphe, et le plugin le remplace par la **dernière** inclusion seulement. Les autres lignes sont perdues, y compris un `:::` de fermeture collé à la ligne. Au premier build, 81 inclusions étaient perdues dans 73 fichiers, presque toutes des `<<< Xxx.vue`. Aucune démo n’était concernée.
+  - **Défaut 1** : `'docs/:splat*': ':splat*'` donne `guideicones.md` pour `docs/guide/icones.md`. VitePress compile `'/' + to` avec `validate: false`, ce que le plugin ne fait pas. Signalé en amont : [okineadev/vitepress-plugin-llms#157](https://github.com/okineadev/vitepress-plugin-llms/issues/157).
+  - **Défaut 2**, découvert pendant l’implémentation : quand plusieurs lignes `<<<` se suivent sans ligne vide, elles forment un seul paragraphe, et le plugin le remplace par la **dernière** inclusion seulement. Les autres lignes sont perdues, y compris un `:::` de fermeture collé à la ligne. Au premier build, 81 inclusions étaient perdues dans 73 fichiers, presque toutes des `<<< Xxx.vue`. Aucune démo n’était concernée. Signalé en amont : [okineadev/vitepress-plugin-llms#158](https://github.com/okineadev/vitepress-plugin-llms/issues/158).
 
 ## Goals / Non-Goals
 
