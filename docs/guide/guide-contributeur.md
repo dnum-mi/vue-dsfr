@@ -150,8 +150,8 @@ git clone https://github.com/dnum-mi/vue-dsfr
 
 ### Pré-requis
 
-- pnpm : version 10.2.1
-- Node.js : version 22 minimum
+- pnpm : version 11.21.0
+- Node.js : version 26 (26.13.1 recommandée, celle de `volta.node`)
 - OpenSpec : version 2.2.0 (voir [OpenSpec](#openspec))
 
 #### Installation des pré-requis (testé sous Ubuntu 24.04)
@@ -165,7 +165,7 @@ Suivez la procédure suivante en lançant les commandes détaillées ci-dessous 
 1. Mise à jour des dépôts :
 
     ```shell
-    wget -qO- https://deb.nodesource.com/setup_22.x | sudo -E bash -
+    wget -qO- https://deb.nodesource.com/setup_26.x | sudo -E bash -
     ```
 
 2. Installer `Node.js` :
@@ -212,22 +212,27 @@ Optionnel et fortement recommandé, installer `volta` pour gérer les version de
     node --version
     ```
 
-    Vous devriez voir 22.x.x
+    Vous devriez voir 26.x.x
 
 ##### Installation de pnpm
 
-Une fois Node.js installé, installez pnpm avec Corepack (méthode recommandée) :
+Une fois Node.js installé, installez pnpm avec Corepack (méthode recommandée). Depuis Node.js 25, Corepack n’est plus fourni avec Node.js : il faut l’installer avant de l’activer.
 
 ```shell
+# Installer Corepack (il n’est plus fourni avec Node.js depuis la version 25)
+npm install -g corepack
+
 # Activer Corepack
 corepack enable
 
-# Utiliser la version spécifiée dans package.json
-corepack use pnpm@10.2.1
+# Vérifier la version : Corepack lit `packageManager` dans package.json
+pnpm --version  # 11.21.0
 
-# Ou installer pnpm globalement
-npm install -g pnpm
+# Ou, sans Corepack, installer pnpm globalement à la même version
+npm install -g pnpm@11.21.0
 ```
+
+Avec Volta, lancez `npm install -g corepack` depuis le dossier `vue-dsfr` : Volta associe alors Corepack, et donc pnpm, à la version de Node.js du projet. Installé depuis un autre dossier, Corepack s’exécuterait avec la version de Node.js par défaut de Volta.
 
 #### OpenSpec
 
@@ -355,8 +360,8 @@ rm -rf node_modules pnpm-lock.yaml
 pnpm install
 
 # Vérifier les versions
-node --version  # >= 22.0.0
-pnpm --version  # 10.2.1
+node --version  # 26.x
+pnpm --version  # 11.21.0
 ```
 
 #### Tests qui échouent
