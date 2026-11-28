@@ -76,7 +76,12 @@ Exemple d'utilisation de `DsfrNavigationMenuLink` dans un menu :
 
 ::: code-group
 
+<llm-exclude>
+
 <<< DsfrNavigationMenuLink.vue
+
+</llm-exclude>
+
 <<< DsfrNavigation.types.ts
 
 :::

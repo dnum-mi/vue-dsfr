@@ -69,7 +69,12 @@ Aucun slot n'est prévu dans ce composant. Le contenu est entièrement basé sur
 
 ::: code-group
 
+<llm-exclude>
+
 <<< DsfrToggleSwitch.vue
+
+</llm-exclude>
+
 <<< DsfrToggleSwitch.types.ts
 
 :::

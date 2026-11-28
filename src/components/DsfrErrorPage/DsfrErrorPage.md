@@ -34,6 +34,7 @@ Voici un petit exemple pour illustrer comment utiliser `DsfrErrorPage` dans votr
 </Story>
 
 <<< docs-demo/DsfrErrorPageDemo.vue [Code de la démo]
+
 :::
 
 Et voilà ! Avec DsfrErrorPage, gérer les erreurs devient presque un plaisir. Bon codage ! 🎨👩‍💻🇫🇷

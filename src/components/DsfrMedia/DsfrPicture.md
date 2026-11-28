@@ -54,7 +54,12 @@ Ce composant ne déclenche pas d'événements spécifiques.
 
 ::: code-group
 
+<llm-exclude>
+
 <<< DsfrPicture.vue
+
+</llm-exclude>
+
 <<< DsfrMedia.types.ts
 
 :::

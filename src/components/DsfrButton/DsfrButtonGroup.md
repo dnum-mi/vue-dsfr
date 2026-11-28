@@ -46,9 +46,14 @@ Si vous utilisez le slot, il faut bien envelopper chaque bouton dans une balise 
 
 <<< docs-demo/DsfrButtonGroupDemo.vue [Code de la démo]
 
+<llm-exclude>
+
 <<< DsfrButtonGroup.vue
 
+</llm-exclude>
+
 <<< DsfrButton.types.ts
+
 :::
 
 Et voilà ! Vous êtes prêt à ajouter une touche de sophistication à votre interface avec DsfrButtonGroup. Bonne création ! 🎨✨

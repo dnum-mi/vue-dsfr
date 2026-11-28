@@ -229,7 +229,12 @@ Le composant `DsfrRadioButtonSet` utilise le composant `DsfrRadioButton` pour re
 
 ::: code-group
 
+<llm-exclude>
+
 <<< DsfrRadioButtonSet.vue
+
+</llm-exclude>
+
 <<< DsfrRadioButton.types.ts
 
 :::

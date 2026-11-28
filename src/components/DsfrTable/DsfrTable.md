@@ -67,7 +67,12 @@ Bien qu'il soit déconseillé de l'utiliser nous laissons la docmentation.
 
 ::: code-group
 
+<llm-exclude>
+
 <<< DsfrTable.vue
+
+</llm-exclude>
+
 <<< DsfrTable.types.ts
 
 <script setup lang="ts">

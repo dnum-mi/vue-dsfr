@@ -101,7 +101,12 @@ const onToggleExpand = (id: string) => {
 
 ::: code-group
 
+<llm-exclude>
+
 <<< DsfrSideMenu.vue
+
+</llm-exclude>
+
 <<< DsfrSideMenu.types.ts
 
 :::

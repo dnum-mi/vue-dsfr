@@ -59,7 +59,12 @@ Voici un exemple d'utilisation de DsfrBreadcrumb  :
 
 <<< docs-demo/DsfrBreadcrumbDemo.vue [Code de la démo]
 
+<llm-exclude>
+
 <<< DsfrBreadcrumb.vue
+
+</llm-exclude>
+
 :::
 
 ::: info Note :

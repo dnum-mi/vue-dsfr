@@ -71,13 +71,19 @@ Autres props :
 </Story>
 
 <<< docs-demo/DsfrAlertDemo.vue [Code de la démo]
+
 :::
 
 ## ⚙️ Code source du composant
 
 ::: code-group
 
+<llm-exclude>
+
 <<< DsfrAlert.vue
+
+</llm-exclude>
+
 <<< DsfrAlert.types.ts
 
 :::

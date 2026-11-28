@@ -61,7 +61,12 @@ Ce composant n'utilise pas de slots, tout est configuré via les props et les do
 
 ::: code-group
 
+<llm-exclude>
+
 <<< DsfrPagination.vue
+
+</llm-exclude>
+
 <<< DsfrPagination.types.ts
 
 :::

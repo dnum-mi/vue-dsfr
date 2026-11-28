@@ -48,7 +48,12 @@ Ce composant ne déclenche pas d'événements spécifiques.
 
 ::: code-group
 
+<llm-exclude>
+
 <<< DsfrTranscription.vue
+
+</llm-exclude>
+
 <<< DsfrTranscription.types.ts
 
 :::

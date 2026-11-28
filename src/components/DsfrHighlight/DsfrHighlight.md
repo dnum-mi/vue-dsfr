@@ -47,7 +47,12 @@ Ce composant ne déclenche pas d'événements spécifiques.
 
 ::: code-group
 
+<llm-exclude>
+
 <<< ./DsfrHighlight.vue
+
+</llm-exclude>
+
 <<< ./DsfrHighlight.types.ts
 
 :::

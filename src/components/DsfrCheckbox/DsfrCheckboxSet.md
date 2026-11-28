@@ -1,3 +1,5 @@
+# Groupe de cases à cocher - `DsfrCheckboxSet`
+
 ## 🌟 Introduction
 
 Ce composant permet de gérer un ensemble de cases à cocher DSFR. Il est composé d'un libellé (`legend`), d'options individuelles représentées par le composant `DsfrCheckbox`, et d'un message d'information, d'erreur ou de validation global.
@@ -71,7 +73,12 @@ Cf. les exemples ci-dessous
 
 ::: code-group
 
+<llm-exclude>
+
 <<< DsfrCheckboxSet.vue
+
+</llm-exclude>
+
 <<< DsfrCheckbox.types.ts
 
 :::

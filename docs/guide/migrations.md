@@ -32,6 +32,7 @@ Ce n’était ni une API idéale, ni le comportement attendu en Vue natif ou en 
 </Story>
 
 <<< ../docs-demo/DsfrCheckboxSetV7Demo.vue [Code de la démo]
+
 :::
 
 2. Les onglets

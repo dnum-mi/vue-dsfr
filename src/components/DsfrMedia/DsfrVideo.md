@@ -54,7 +54,12 @@ Ce composant n'utilise pas de slots.
 
 ::: code-group
 
+<llm-exclude>
+
 <<< DsfrVideo.vue
+
+</llm-exclude>
+
 <<< DsfrMedia.types.ts
 
 :::

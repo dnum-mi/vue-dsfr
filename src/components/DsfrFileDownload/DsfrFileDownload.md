@@ -44,7 +44,11 @@ Le téléchargement de fichier est constitué des éléments suivants :
 
 ::: code-group
 
+<llm-exclude>
+
 <<< DsfrFileDownload.vue
+
+</llm-exclude>
 
 :::
 

@@ -18,6 +18,7 @@ Ci-dessous un exemple :
 </Story>
 
 <<< ../docs-demo/IconesOfficielles.vue [Code de la démo]
+
 :::
 
 ## Utiliser les icônes dans les composants de VueDsfr
@@ -49,6 +50,7 @@ Si vous voulez que le SVG soit directement présent dans le HTML généré, nota
 </Story>
 
 <<< ../docs-demo/DemoIconesDansComposants.vue [Code de la démo]
+
 :::
 
 ::: warning

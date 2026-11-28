@@ -55,7 +55,12 @@ Ce composant est utilisé en interne dans [DsfrHeader](/composants/DsfrHeader) (
 
 ::: code-group
 
+<llm-exclude>
+
 <<< DsfrLanguageSelector.vue
+
+</llm-exclude>
+
 <<< DsfrLanguageSelector.types.ts
 
 :::

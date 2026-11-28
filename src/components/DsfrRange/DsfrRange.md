@@ -52,8 +52,14 @@ Les curseurs sont des entrées numériques qui permettent de voir graphiquement 
 
 <<< docs-demo/DsfrRangeDemo.vue [Code de la démo]
 
+<llm-exclude>
+
 <<< DsfrRange.vue
+
+</llm-exclude>
+
 <<< DsfrRange.types.ts
+
 :::
 
 <script setup lang="ts">

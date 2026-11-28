@@ -73,7 +73,12 @@ Exemple d'utilisation de `DsfrNavigationMegaMenuCategory` dans un méga-menu :
 
 ::: code-group
 
+<llm-exclude>
+
 <<< DsfrNavigationMegaMenuCategory.vue
+
+</llm-exclude>
+
 <<< DsfrNavigation.types.ts
 
 :::

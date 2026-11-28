@@ -43,9 +43,17 @@ Ce composant ne déclenche pas d'événements spécifiques.
 ## ⚙️ Code source du composant
 
 ::: code-group
+
+<llm-exclude>
+
 <<< DsfrTabContent.vue
+
+</llm-exclude>
+
 <<< DsfrTabs.types.ts
+
 <<< injection-key.ts
+
 :::
 
 <script setup lang="ts">

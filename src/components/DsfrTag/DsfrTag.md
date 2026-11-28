@@ -65,7 +65,12 @@ Pas d'événements personnalisés pour ce composant. Il se repose sur les évén
 
 ::: code-group
 
+<llm-exclude>
+
 <<< DsfrTag.vue
+
+</llm-exclude>
+
 <<< DsfrTags.types.ts
 
 :::

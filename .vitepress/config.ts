@@ -3,6 +3,7 @@ import { fileURLToPath, URL } from 'node:url'
 import { whyframe } from '@whyframe/core'
 import { whyframeVue } from '@whyframe/vue'
 import { defineConfig } from 'vitepress'
+import llmstxt from 'vitepress-plugin-llms'
 
 import { hmrFix } from './plugins/hmrFix.js'
 
@@ -472,6 +473,33 @@ const composants = [
   },
 ]
 
+/**
+ * Calcule l’URL publique d’une page à partir de son chemin source.
+ *
+ * Une fonction plutôt qu’un objet de motifs : VitePress et
+ * `vitepress-plugin-llms` l’appellent tous les deux directement, alors que
+ * le plugin résout mal le motif `docs/:splat*` (il perd les `/`).
+ *
+ * @param page - chemin source relatif à la racine du dépôt (ex. `docs/guide/icones.md`)
+ * @returns le chemin publié, ou `undefined` si la page n’est pas réécrite
+ */
+function rewritePage (page: string): string | undefined {
+  // Toutes les pages d’un dossier de composant sont publiées sous `composants/`,
+  // y compris les sous-composants (ex. `DsfrAccordion/DsfrAccordionsGroup.md`).
+  const component = page.match(/^src\/components\/[^/]+\/([^/]+\.md)$/)
+  if (component) {
+    return `composants/${component[1]}`
+  }
+  const composable = page.match(/^src\/composables\/([^/]+)$/)
+  if (composable) {
+    return `composables/${composable[1]}`
+  }
+  if (page.startsWith('docs/')) {
+    return page.slice('docs/'.length)
+  }
+  return undefined
+}
+
 // https://vitepress.dev/reference/site-config
 export default defineConfig({
   title: 'VueDsfr',
@@ -480,13 +508,17 @@ export default defineConfig({
   cleanUrls: true,
   appearance: { listenToStorageChanges: false }, // handling this in Story.vue itself to avoid flickering
 
-  rewrites: {
-    'src/composables/:comp': 'composables/:comp',
-    'src/components/DsfrButton/DsfrButtonGroup.md': 'composants/DsfrButtonGroup.md',
-    'src/components/DsfrSegmented/DsfrSegmentedSet.md': 'composants/DsfrSegmentedSet.md',
-    'src/components/:comp/:comp.md': 'composants/:comp.md',
-    'docs/:splat*': ':splat*',
-  },
+  // Fichiers Markdown internes au dépôt, qui ne sont pas des pages de la documentation
+  srcExclude: [
+    'AGENTS.md',
+    'CHANGELOG.md',
+    'CLAUDE.md',
+    'LICENSE.md',
+    'README.md',
+    'openspec/**',
+  ],
+
+  rewrites: rewritePage,
 
   themeConfig: {
     docFooter: {
@@ -575,6 +607,17 @@ export default defineConfig({
       whyframe({ defaultSrc: '/_frame', components: [{ name: 'Story' }] }),
       whyframeVue({ include: /\.(vue|md)$/ }),
       hmrFix(),
+      // Génère llms.txt, llms-full.txt et une version Markdown de chaque page
+      llmstxt({
+        domain: 'https://vue-ds.fr',
+        title: 'VueDsfr',
+        description: 'Bibliothèque de composants Vue 3 du Système de Design de l’État (DSFR)',
+        details: 'Chaque page de composant décrit ses props, ses événements et ses slots, et inclut le code de sa démonstration.',
+        // Gabarit par défaut du plugin, avec l’intertitre en français
+        customLLMsTxtTemplate: '# {title}\n\n{description}\n\n{details}\n\n## Sommaire\n\n{toc}',
+        // Cadre technique des démonstrations (whyframe), sans contenu documentaire
+        ignoreFiles: ['docs/_frame.md'],
+      }),
     ],
 
     resolve: {

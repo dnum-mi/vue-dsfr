@@ -45,8 +45,15 @@ Il est donc possible (et recommandé) d’utiliser la directive `v-model` sur ce
 ## ⚙️ Code source des composants
 
 ::: code-group
+
+<llm-exclude>
+
 <<< DsfrAccordionsGroup.vue
+
+</llm-exclude>
+
 <<< DsfrAccordion.types.ts
+
 :::
 
 <script setup lang="ts">

@@ -68,7 +68,12 @@ Cf. la [documentation Vue](https://vuejs.org/guide/essentials/event-handling.htm
 
 ::: code-group
 
+<llm-exclude>
+
 <<< DsfrConsent.vue
+
+</llm-exclude>
+
 <<< DsfrConsent.types.ts
 
 :::

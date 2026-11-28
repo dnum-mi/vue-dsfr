@@ -49,7 +49,11 @@ Le regroupement de champs est constitué des éléments suivants :
 
 ::: code-group
 
+<llm-exclude>
+
 <<< DsfrFieldset.vue
+
+</llm-exclude>
 
 :::
 

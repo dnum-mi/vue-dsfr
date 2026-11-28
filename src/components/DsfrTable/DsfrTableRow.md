@@ -53,7 +53,12 @@ Rencontrez `DsfrTableRow`, le composant incontournable pour structurer les ligne
 
 ::: code-group
 
+<llm-exclude>
+
 <<< DsfrTableRow.vue
+
+</llm-exclude>
+
 <<< DsfrTable.types.ts
 
 :::

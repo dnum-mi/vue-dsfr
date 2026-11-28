@@ -62,7 +62,12 @@ Pas de slots ici ! Ce composant est aussi direct qu'un express Paris-Marseille
 
 ::: code-group
 
+<llm-exclude>
+
 <<< DsfrSegmented.vue
+
+</llm-exclude>
+
 <<< DsfrSegmented.types.ts
 
 :::

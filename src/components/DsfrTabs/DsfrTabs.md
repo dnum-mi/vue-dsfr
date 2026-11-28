@@ -137,11 +137,29 @@ activeTab.value = tabTitles.length - 1 // active le dernier onglet
 ## ⚙️ Code source des composants
 
 ::: code-group
+
+<llm-exclude>
+
 <<< DsfrTabs.vue
+
+</llm-exclude>
+
+<llm-exclude>
+
 <<< DsfrTabContent.vue
+
+</llm-exclude>
+
+<llm-exclude>
+
 <<< DsfrTabItem.vue
+
+</llm-exclude>
+
 <<< DsfrTabs.types.ts
+
 <<< injection-key.ts
+
 :::
 
 <script setup lang="ts">

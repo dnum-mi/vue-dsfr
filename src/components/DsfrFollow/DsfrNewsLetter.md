@@ -77,7 +77,12 @@ Aucun slot disponible pour ce composant.
 
 ::: code-group
 
+<llm-exclude>
+
 <<< DsfrNewsLetter.vue
+
+</llm-exclude>
+
 <<< DsfrFollow.types.ts
 
 :::

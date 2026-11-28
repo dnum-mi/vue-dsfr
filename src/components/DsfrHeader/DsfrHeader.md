@@ -70,6 +70,7 @@ L’en-tête est composé :
 </Story>
 
 <<< docs-demo/DsfrHeaderDemo.vue [Code de la démo]
+
 :::
 
 Exemple plus complet sur l’[application de demo](https://demo.vue-ds.fr/) (dont le code source est disponible [ici](https://github.com/dnum-mi/vue-dsfr/tree/main/demo-app)).
@@ -78,8 +79,14 @@ Exemple plus complet sur l’[application de demo](https://demo.vue-ds.fr/) (don
 
 ::: code-group
 
+<llm-exclude>
+
 <<< DsfrHeader.vue
+
+</llm-exclude>
+
 <<< DsfrHeader.types.ts
+
 <<< injection-key.ts
 
 :::
