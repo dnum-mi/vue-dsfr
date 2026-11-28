@@ -11,7 +11,7 @@ Les versions de Node.js et de pnpm ne sont pas les mêmes partout dans le dépô
 - **Node.js 26 devient la version de référence des contributeurs** : `volta.node` passe à `26.13.1`, les quatre workflows GitHub Actions passent à `node-version: 26`.
 - **pnpm 11.21.0 devient le pré-requis documenté** : le guide contributeur s’aligne sur `packageManager` (`pnpm@11.21.0`), déjà utilisé par la CI.
 - **Versions supportées pour les utilisateurs de la bibliothèque** : `engines.node` passe de `^24.15.0 || >=26.0.0` à `^24.22.1 || >=26.13.0`. Les applications qui utilisent VueDsfr peuvent rester sur Node 24, à condition d’être au moins en 24.22.1.
-- **Guide contributeur** : pré-requis (Node 26, pnpm 11.21.0), installation Ubuntu (`setup_26.x`), section Volta, `corepack use pnpm@11.21.0`, section « Résolution des problèmes courants ».
+- **Guide contributeur** : pré-requis (Node 26, pnpm 11.21.0), installation Ubuntu (`setup_26.x`), section Volta, installation explicite de Corepack (plus fourni avec Node.js depuis la version 25), section « Résolution des problèmes courants ».
 - **Suppression de `.docker/`** : le Dockerfile utilise `node:16.13.1`, copie des fichiers qui n’existent plus (`package-lock.json`, `rollup.config.js`, `vite.config.js`, `build-css.mjs`) et n’est référencé nulle part.
 
 ### Hors périmètre

@@ -13,8 +13,9 @@
 
 ## 3. Guide contributeur
 
-- [x] 3.1 Dans `docs/guide/guide-contributeur.md`, mettre à jour les pré-requis (Node.js 26, pnpm 11.21.0), le script d’installation Ubuntu (`setup_26.x`), le résultat attendu avec Volta (`26.x.x`) et la commande Corepack (`corepack use pnpm@11.21.0`)
+- [x] 3.1 Dans `docs/guide/guide-contributeur.md`, mettre à jour les pré-requis (Node.js 26, pnpm 11.21.0), le script d’installation Ubuntu (`setup_26.x`), le résultat attendu avec Volta (`26.x.x`) et la procédure Corepack
 - [x] 3.2 Mettre à jour le bloc « Vérifier les versions » de la section « Résolution des problèmes courants » (`node --version  # 26.x`, `pnpm --version  # 11.21.0`), puis vérifier le rendu avec `pnpm docs:build`
+- [x] 3.3 Ajouter l’installation explicite de Corepack (`npm install -g corepack`) avant `corepack enable`, car Node.js ne le fournit plus depuis la version 25, avec la consigne pour Volta et l’alternative `npm install -g pnpm@11.21.0`, retirer `corepack use` (qui modifie `package.json`), puis vérifier sur un Node.js 26 sans Corepack que la procédure fonctionne
 
 ## 4. Nettoyage
 
@@ -23,8 +24,8 @@
 
 ## 5. Vérification d’ensemble
 
-- [ ] 5.1 Lancer `pnpm lint` et `pnpm exec openspec validate --all --strict`, et vérifier que les deux passent
-- [ ] 5.2 Préparer le commit de `engines.node` en type `feat` (version mineure, voir `design.md` D3) et les autres en `ci`, `build` ou `docs`, puis vérifier avec `/commit-staged` que les messages respectent les conventions du projet
+- [x] 5.1 Lancer `pnpm lint` et `pnpm exec openspec validate --all --strict`, et vérifier que les deux passent
+- [x] 5.2 Préparer le commit de `engines.node` en type `feat` (version mineure, voir `design.md` D3) et les autres en `ci`, `build` ou `docs`, puis vérifier avec `/commit-staged` que les messages respectent les conventions du projet
 
 ## Workflow follow-up
 

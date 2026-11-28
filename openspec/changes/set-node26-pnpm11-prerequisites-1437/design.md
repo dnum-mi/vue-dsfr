@@ -67,7 +67,7 @@ Les cinq passages concernés du guide sont corrigés là où ils sont, sans rest
 - la liste des pré-requis ;
 - le script Nodesource (`setup_26.x`) ;
 - le résultat attendu avec Volta (`26.x.x`) ;
-- la commande Corepack (`corepack use pnpm@11.21.0`) ;
+- l’installation de pnpm par Corepack : installation explicite de Corepack (`npm install -g corepack`), qui n’est plus fourni avec Node.js depuis la version 25, puis `corepack enable`. L’ancienne étape `corepack use pnpm@…` est retirée, car elle réécrit `packageManager` (ajout d’un hash) dans `package.json`, alors que Corepack lit déjà cette version ;
 - le bloc « Vérifier les versions » de la section de dépannage.
 
 ## Risks / Trade-offs

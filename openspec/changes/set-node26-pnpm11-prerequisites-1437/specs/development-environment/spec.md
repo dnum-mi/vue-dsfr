@@ -25,6 +25,11 @@ Le dépôt SHALL utiliser la version de pnpm déclarée dans `packageManager` (p
 - **WHEN** un contributeur suit le guide pour installer pnpm avec Corepack
 - **THEN** la commande documentée installe la version déclarée dans `packageManager`
 
+#### Scenario: Installation neuve de Node.js 26
+- **GIVEN** une installation neuve de Node.js 26, qui ne fournit plus Corepack
+- **WHEN** un contributeur suit le guide pour installer pnpm
+- **THEN** le guide lui fait installer Corepack (`npm install -g corepack`) avant `corepack enable`, ou lui propose d’installer pnpm 11.21.0 directement
+
 #### Scenario: Version de pnpm en CI
 - **WHEN** un workflow GitHub Actions installe pnpm
 - **THEN** il installe la version déclarée dans `packageManager`
@@ -34,7 +39,7 @@ Le guide contributeur MUST indiquer les mêmes versions de Node.js et de pnpm qu
 
 #### Scenario: Lecture des pré-requis
 - **WHEN** un contributeur lit les pré-requis du guide contributeur
-- **THEN** il y trouve Node.js 26 et pnpm 11.21.0, et les commandes d’installation correspondantes (`setup_26.x`, `corepack use pnpm@11.21.0`)
+- **THEN** il y trouve Node.js 26 et pnpm 11.21.0, et les commandes d’installation correspondantes (`setup_26.x`, `npm install -g corepack`, `corepack enable`)
 
 #### Scenario: Recherche de versions obsolètes
 - **WHEN** on cherche dans les fichiers suivis une mention de Node.js 16, 22 ou 24, ou de pnpm 10, présentée comme pré-requis de développement

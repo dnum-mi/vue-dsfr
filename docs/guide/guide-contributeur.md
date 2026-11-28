@@ -216,18 +216,23 @@ Optionnel et fortement recommandé, installer `volta` pour gérer les version de
 
 ##### Installation de pnpm
 
-Une fois Node.js installé, installez pnpm avec Corepack (méthode recommandée) :
+Une fois Node.js installé, installez pnpm avec Corepack (méthode recommandée). Depuis Node.js 25, Corepack n’est plus fourni avec Node.js : il faut l’installer avant de l’activer.
 
 ```shell
+# Installer Corepack (il n’est plus fourni avec Node.js depuis la version 25)
+npm install -g corepack
+
 # Activer Corepack
 corepack enable
 
-# Utiliser la version spécifiée dans package.json
-corepack use pnpm@11.21.0
+# Vérifier la version : Corepack lit `packageManager` dans package.json
+pnpm --version  # 11.21.0
 
-# Ou installer pnpm globalement
-npm install -g pnpm
+# Ou, sans Corepack, installer pnpm globalement à la même version
+npm install -g pnpm@11.21.0
 ```
+
+Avec Volta, lancez `npm install -g corepack` depuis le dossier `vue-dsfr` : Volta associe alors Corepack, et donc pnpm, à la version de Node.js du projet. Installé depuis un autre dossier, Corepack s’exécuterait avec la version de Node.js par défaut de Volta.
 
 #### OpenSpec
 
