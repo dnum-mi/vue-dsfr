@@ -129,7 +129,7 @@ closes #1337
 
 ## 📋 Mettre à jour les projets GitHub après une Pull Request
 
-> Après la création d’une Pull Request, appliquer le workflow commun décrit dans [`../../../agent-instructions/create-pr.md`](../../../agent-instructions/create-pr.md).
+> Après la création d’une Pull Request, appliquer le workflow de la skill [`create-pr`](../create-pr/SKILL.md).
 >
 > - Découvrir les numéros des projets `VueDsfr` et `Vue Dsfr` avec `gh project list --owner dnum-mi --limit 200 --format json`.
 > - Ajouter la Pull Request par son URL avec `gh project item-add`.

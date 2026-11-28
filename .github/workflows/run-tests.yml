@@ -30,6 +30,12 @@ jobs:
           version: 11.21.0
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
+      - name: Validate OpenSpec changes and specs
+        env:
+          OPENSPEC_TELEMETRY: 0
+        run: |
+          pnpm exec openspec validate --all --strict --no-interactive
+          pnpm exec openspec validate --archived --no-interactive
       - name: Lint (show only errors)
         run: pnpm lint --quiet
       - name: Check exports
