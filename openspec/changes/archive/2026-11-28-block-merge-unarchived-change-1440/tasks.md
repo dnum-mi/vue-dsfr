@@ -11,7 +11,7 @@
 
 ## 3. Vérification sur la PR
 
-- [ ] 3.1 Sur la PR de ce change, vérifier que `check-openspec-archived` échoue tant que le change est actif, avec le message attendu
+- [x] 3.1 Sur la PR de ce change, vérifier que `check-openspec-archived` échoue tant que le change est actif, avec le message attendu
 
 ## Workflow follow-up
 
