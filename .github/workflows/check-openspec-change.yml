@@ -44,7 +44,9 @@ jobs:
               return
             }
             const type = titleMatch[1]
-            const isBreaking = Boolean(titleMatch[2]) || /BREAKING[ -]CHANGE/.test(body)
+            // `BREAKING CHANGE` ne compte que comme pied de message (début de ligne suivi de `:`),
+            // pas lorsqu’il est simplement cité dans la description.
+            const isBreaking = Boolean(titleMatch[2]) || /^BREAKING[ -]CHANGE:/m.test(body)
             const requiresChange = REQUIRED_TYPES.includes(type) || (BREAKING_REQUIRES_CHANGE && isBreaking)
 
             if (!requiresChange) {
