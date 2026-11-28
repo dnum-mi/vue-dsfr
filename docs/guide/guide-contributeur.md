@@ -18,6 +18,7 @@ Si vous cherchez à **utiliser** cette bibliothèque, veuillez vous référer au
 - une PR doit être faite avec une branche **à jour avec la branche `develop` en `rebase` (et sans `merge`) avant demande de fusion** ;
 - et **la fusion doit être demandée dans `develop`** ;
 - le nom de la branche doit être suffixé par le numéro de l’issue GitHub correspondante.
+- une nouvelle fonctionnalité (`feat`) ou un changement incompatible doit être accompagné d’un change OpenSpec (voir [Quand utiliser OpenSpec](#quand-utiliser-openspec)).
 
 Un commit qui répond à l’ajout d’une fonctionnalité doit contenir (à la fin, généralement) le mot-clé `closes` suivi de l’issue GitHub correspondante.
 
@@ -57,18 +58,70 @@ fix(DsfrRadioButton): 🐛 corrige le type des props
 fixes #1080
 ```
 
-### Commandes et prompts d’assistance
+### Quand utiliser OpenSpec
 
-Le dépôt fournit des aides communes pour automatiser les étapes GitHub courantes avec Codex, Claude Code et GitHub Copilot. Elles s’appuient sur les mêmes instructions sources dans `agent-instructions/`.
+Le projet utilise [OpenSpec](https://github.com/Fission-AI/OpenSpec) pour décrire une évolution avant de l’implémenter : pourquoi on la fait (proposition), ce que le système doit faire (specs), comment on s’y prend (design) et la liste des tâches.
 
-| Action | Codex | Claude Code | GitHub Copilot | Rôle |
-| --- | --- | --- | --- | --- |
-| Créer un commit depuis les fichiers indexés | `$commit-staged` | `/commit-staged` | `/commit-staged` | Analyse le diff indexé et crée un commit conforme aux conventions du projet. |
-| Créer une issue depuis les fichiers indexés | `$create-issue` | `/create-issue` | `/create-issue` | Rédige puis crée une issue GitHub en français à partir des changements indexés. |
-| Créer une branche depuis une issue | `$create-branch <numéro>` | `/create-branch <numéro>` | `/create-branch <numéro>` | Lit l’issue GitHub et crée une branche locale au format `type/description-numéro`. |
-| Créer une pull request | `$create-pr` | `/create-pr` | `/create-pr` | Crée la PR vers `develop`, ajoute le lien d’issue et met à jour les projets GitHub attendus. |
+Cette section est la **seule référence** sur le niveau d’obligation. Les autres documents du dépôt y renvoient.
 
-Dans Copilot, ces aides sont des prompts disponibles dans `.github/prompts/`. Dans Claude Code, ce sont des commandes slash dans `.claude/commands/`. Dans Codex, ce sont des commandes custom dans `.codex/commands/`.
+| Type de contribution | Change OpenSpec |
+| --- | --- |
+| `feat` (nouvelle fonctionnalité) | **obligatoire** |
+| Changement incompatible (`feat!`, `fix!`, `BREAKING CHANGE`) | **obligatoire** |
+| `fix`, `docs`, `chore` et autres | facultatif, mais conseillé et bienvenu |
+
+::: tip À venir
+
+D’ici quelques mois, un change OpenSpec sera aussi demandé pour les `fix` non triviaux.
+
+:::
+
+En attendant que tout le monde ait pris l’habitude, la CI se contente d’**avertir** lorsqu’une PR `feat` ou incompatible ne contient pas de change.
+
+### Workflow OpenSpec
+
+```text
+issue #1450 --> branche feat/dsfr-stepper-links-1450
+            --> change openspec/changes/dsfr-stepper-links-1450/
+                (proposal.md, design.md, specs/, tasks.md)
+            --> implémentation (tâches cochées au fur et à mesure)
+            --> PR vers develop
+            --> revue
+            --> dernier commit : archivage du change
+            --> fusion
+```
+
+1. **Une issue d’abord.** Aucun change ne se crée sans issue GitHub. Si vous explorez une idée sans issue, l’agent vous demandera son numéro ou vous proposera de la créer avec `/create-issue`.
+2. **Une branche** au format habituel, avec `/create-branch <numéro>`. Pour une `feat`, la skill vous propose de lancer `/openspec-propose`.
+3. **Un change** dont le nom se termine par le numéro de l’issue, comme la branche (ex. `dsfr-stepper-links-1450`). Pour réfléchir avant de vous lancer, utilisez `/openspec-explore`. Pour créer directement la proposition, le design, les specs et les tâches, utilisez `/openspec-propose`.
+4. **L’implémentation** avec `/openspec-apply-change` : l’agent suit `tasks.md` et coche chaque tâche terminée.
+5. **La PR** avec `/create-pr`, qui vérifie la présence du change et ajoute son chemin dans la description.
+6. **L’archivage**, une fois la revue terminée, en **dernier commit de la PR**, avec `/openspec-archive-change`. Les specs du change sont alors fusionnées dans `openspec/specs/`, et `develop` ne contient jamais de change terminé non archivé.
+
+Les artefacts sont rédigés **en français**, avec la typographie française du projet. Seuls les titres structurels d’OpenSpec (`## Why`, `### Requirement:`, `#### Scenario:`…) et les mots-clés `SHALL`/`MUST` restent en anglais, car le validateur les analyse. Ces règles sont dans `openspec/config.yaml`, que lisent toutes les skills OpenSpec.
+
+Exemple réel : le change [`adopt-openspec-for-contributors-1436`](https://github.com/dnum-mi/vue-dsfr/tree/develop/openspec/changes/archive), lié à l’issue [#1436](https://github.com/dnum-mi/vue-dsfr/issues/1436), qui a mis en place ce workflow.
+
+### Skills d’assistance (IA)
+
+Le dépôt fournit des skills pour Claude Code, Codex et GitHub Copilot. Ces trois agents transforment chaque skill en commande. Chaque skill n’existe qu’à un seul endroit, `.agents/skills/<nom>/SKILL.md`, et `.claude/skills/<nom>` n’est qu’un lien vers ce dossier pour Claude Code.
+
+| Action | Claude Code et Copilot | Codex | Rôle |
+| --- | --- | --- | --- |
+| Créer une issue | `/create-issue` | `$create-issue` | Rédige puis crée une issue GitHub en français. Elle part d’une description passée en argument, sinon de la discussion en cours, sinon des fichiers indexés ; à défaut, elle vous demande une description. Elle indique toujours la source utilisée. |
+| Créer une branche depuis une issue | `/create-branch <numéro>` | `$create-branch <numéro>` | Lit l’issue et crée une branche locale au format `type/description-numéro`. Pour une `feat`, propose de lancer `/openspec-propose`. |
+| Créer un commit depuis les fichiers indexés | `/commit-staged` | `$commit-staged` | Analyse le diff indexé et crée un commit conforme aux conventions du projet. |
+| Créer une pull request | `/create-pr` | `$create-pr` | Crée la PR vers `develop`, ajoute le lien d’issue et le chemin du change OpenSpec, et met à jour les projets GitHub. |
+| Explorer une idée | `/openspec-explore` | `$openspec-explore` | Réfléchit avec vous avant tout change, sans rien implémenter. |
+| Proposer un change | `/openspec-propose` | `$openspec-propose` | Crée le change et tous ses artefacts. |
+| Implémenter un change | `/openspec-apply-change` | `$openspec-apply-change` | Réalise les tâches de `tasks.md`. |
+| Réviser un change | `/openspec-update-change` | `$openspec-update-change` | Met à jour les artefacts d’un change en les gardant cohérents. |
+| Archiver un change | `/openspec-archive-change` | `$openspec-archive-change` | Archive le change et fusionne ses specs. |
+| Router une demande OpenSpec | `/openspec` | `$openspec` | Choisit la bonne skill OpenSpec à partir d’une demande libre. |
+
+Les skills `code-implementation`, `test-writing`, `documentation`, `commit-conventions` et `guide` regroupent les consignes du projet. Les agents les chargent d’eux-mêmes selon la tâche.
+
+Les skills `openspec*` sont **générées** par OpenSpec : ne les modifiez pas à la main (voir [Pré-requis OpenSpec](#openspec)).
 
 ### Langue et communication
 
@@ -99,6 +152,7 @@ git clone https://github.com/dnum-mi/vue-dsfr
 
 - pnpm : version 10.2.1
 - Node.js : version 22 minimum
+- OpenSpec : version 2.2.0 (voir [OpenSpec](#openspec))
 
 #### Installation des pré-requis (testé sous Ubuntu 24.04)
 
@@ -174,6 +228,35 @@ corepack use pnpm@10.2.1
 # Ou installer pnpm globalement
 npm install -g pnpm
 ```
+
+#### OpenSpec
+
+Le CLI OpenSpec est épinglé en `devDependency` (version `2.2.0`) : `pnpm install` l’installe pour la CI et pour `pnpm exec openspec`. Les skills des agents appellent cependant `openspec` directement, il faut donc aussi l’installer globalement, **à la même version** :
+
+```shell
+pnpm add -g @fission-ai/openspec@2.2.0
+
+# Vérifier la version
+openspec --version
+```
+
+Si la commande `openspec` est introuvable, les agents se rabattent sur `pnpm exec openspec`.
+
+Pour mettre OpenSpec à jour (mainteneurs) : modifier la version dans `package.json`, lancer `pnpm install`, puis régénérer les skills avec `pnpm exec openspec update`. Le résultat se commite dans une PR de type `chore`. Utilisez toujours `pnpm exec`, pour que les skills soient générées par la version épinglée et non par une version globale différente.
+
+#### Windows et liens symboliques
+
+`.claude/skills/` ne contient que des liens symboliques vers `.agents/skills/`. Avec la configuration par défaut de Git pour Windows (`core.symlinks=false`), ces liens deviennent de simples fichiers texte, et Claude Code ne voit plus aucune skill. Codex et Copilot ne sont pas concernés, car ils lisent `.agents/skills/` directement.
+
+Deux solutions :
+
+- activer le mode développeur de Windows, puis cloner avec les liens symboliques activés :
+
+    ```shell
+    git clone -c core.symlinks=true https://github.com/dnum-mi/vue-dsfr
+    ```
+
+- ou travailler depuis WSL.
 
 ### Commandes de développement
 
