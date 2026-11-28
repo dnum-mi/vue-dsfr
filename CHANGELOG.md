@@ -1,3 +1,16 @@
+## [9.1.0](https://github.com/dnum-mi/vue-dsfr/compare/v9.0.2...v9.1.0) (2026-11-28)
+
+### ✨ Nouvelles fonctionnalités
+
+* ✨ définit les versions de Node.js supportées (^24.22.1 || >=26.13.0) ([9a2b492](https://github.com/dnum-mi/vue-dsfr/commit/9a2b492b2bd94956324270e69d68d7e4d4b85f86)), closes [#1437](https://github.com/dnum-mi/vue-dsfr/issues/1437)
+
+### 📚 Documentation
+
+* 📝 aligne le guide contributeur sur Node.js 26 et pnpm 11.21.0 ([f88ad5b](https://github.com/dnum-mi/vue-dsfr/commit/f88ad5b01e758b36b36fc4fdf1f17bd3d09eb461)), closes [#1437](https://github.com/dnum-mi/vue-dsfr/issues/1437)
+* 📝 documente le workflow OpenSpec pour les contributeurs ([bcf4c47](https://github.com/dnum-mi/vue-dsfr/commit/bcf4c477d72ef84b1360a53e46b285767c74995f)), closes [#1436](https://github.com/dnum-mi/vue-dsfr/issues/1436)
+* 📝 explique le contrôle d’archivage OpenSpec dans le guide contributeur ([20bd8d3](https://github.com/dnum-mi/vue-dsfr/commit/20bd8d3ffe27cab09c48b0aa682b145b22dab9f8)), closes [#1440](https://github.com/dnum-mi/vue-dsfr/issues/1440)
+* 📝 installe Corepack explicitement dans le guide contributeur ([aaf44bf](https://github.com/dnum-mi/vue-dsfr/commit/aaf44bfb053721f7defe25f2c04dee08802bd786)), closes [#1437](https://github.com/dnum-mi/vue-dsfr/issues/1437)
+
 ## [9.0.2](https://github.com/dnum-mi/vue-dsfr/compare/v9.0.1...v9.0.2) (2026-11-25)
 
 ### 🐛 Corrections de bugs
