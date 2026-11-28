@@ -1,3 +1,8 @@
+---
+name: create-pr
+description: 'Crée une Pull Request vers develop depuis la branche courante, liée à son issue et ajoutée aux projets GitHub.'
+---
+
 # Create PR
 
 Goal:

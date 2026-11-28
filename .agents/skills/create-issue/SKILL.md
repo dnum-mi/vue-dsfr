@@ -1,3 +1,8 @@
+---
+name: create-issue
+description: 'Crée une issue GitHub à partir des fichiers déjà indexés.'
+---
+
 # Create Issue
 
 Goal:

@@ -6,24 +6,15 @@ Extensions spécifiques à Copilot pour le projet VueDsfr.
 
 Consulter [`AGENTS.md`](../AGENTS.md) pour le guide central agnostique.
 
-Les **Skills** du projet s'appliquent automatiquement :
-- `.agents/skills/code-implementation/` — implémentation & refactoring
-- `.agents/skills/test-writing/` — tests
-- `.agents/skills/documentation/` — documentation
-- `.agents/skills/commit-conventions/` — commits & PR (priorité absolue)
+## Skills
 
-## Commandes custom
+GitHub Copilot lit les skills directement dans `.agents/skills/` et les expose comme commandes slash :
 
-Les workflows communs vivent dans `agent-instructions/*`.
-
-Les commandes Copilot sont exposées comme prompt files dans `.github/prompts/*.prompt.md` :
-- `/commit-staged`
-- `/create-branch`
-- `/create-issue`
-- `/create-pr`
+- skills du projet : `/code-implementation`, `/test-writing`, `/documentation`, `/commit-conventions`, `/commit-staged`, `/create-branch`, `/create-issue`, `/create-pr`, `/guide` ;
+- skills OpenSpec : `/openspec`, `/openspec-explore`, `/openspec-propose`, `/openspec-apply-change`, `/openspec-update-change`, `/openspec-sync-specs`, `/openspec-archive-change`.
 
 ## Agent-only (Copilot)
 
-- Raison : GitHub Copilot expose les workflows réutilisables via des prompt files.
-- Impact : Copilot utilise les skills communes et les commandes custom de `.github/prompts/*`.
-- Fallback : consulter `.agents/*` et `AGENTS.md`
+- Raison : GitHub Copilot complète les skills par des fichiers d’instructions (`copilot-instructions.md`, `copilot-tasks.instructions.md`, `.copilot-commit-message-instructions.md`).
+- Impact : ces fichiers renvoient vers `AGENTS.md` et `.agents/*`, sans dupliquer les skills ni les règles.
+- Fallback : consulter `.agents/*` et `AGENTS.md`.

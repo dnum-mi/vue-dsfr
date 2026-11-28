@@ -1,3 +1,8 @@
+---
+name: create-branch
+description: 'Crée une branche locale à partir d’une issue GitHub, au format type/description-numéro.'
+---
+
 # Create Branch
 
 Goal:

@@ -1,3 +1,8 @@
+---
+name: commit-staged
+description: 'Crée un commit conforme aux conventions du projet à partir des fichiers déjà indexés.'
+---
+
 # Commit Staged
 
 Goal:

@@ -109,6 +109,12 @@ Avant de créer ou modifier un composant, inspecter un composant voisin comparab
   - Description détaillée du problème et de la solution
   - Branche cible : `develop` (sauf exceptions)
 
+### Workflow OpenSpec
+
+- **Quand l’utiliser** : voir la section « Quand utiliser OpenSpec » de `docs/guide/guide-contributeur.md`, seule référence sur le niveau d’obligation.
+- **Déroulé** : issue → branche → change `openspec/changes/<nom>-<numéro-issue>/` → implémentation (`openspec-apply-change`) → PR → archivage du change en dernier commit de la PR, après la revue.
+- **Règles de rédaction des changes** : `openspec/config.yaml`.
+
 ### Qualité du code et commits
 
 - **Commits** : Suivre les commits conventionnels (voir [`commit-message.md`](commit-message.md))
@@ -240,7 +246,7 @@ Les instructions destinées aux agents IA peuvent être rédigées en anglais lo
 
 **Seules exceptions (en anglais)** :
 
-- **Instructions IA et workflows internes** : fichiers de consignes, skills et commandes custom destinés aux agents
+- **Instructions IA et workflows internes** : fichiers de consignes et skills destinés aux agents
 - **Noms de branches** : en anglais au format `type/description-kebab-case-numéro-issue` (ex: `feat/add-new-feature-1337`)
 - **Noms de variables et fonctions** : camelCase/PascalCase (conventions dev internationales)
 - **Noms de fichiers** : kebab-case en anglais (ex: `button-group.vue`)
