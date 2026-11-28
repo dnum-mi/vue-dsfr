@@ -1,0 +1,43 @@
+schema: spec-driven
+githubCopilot:
+  cloudAgent: false
+
+# Contexte du projet, lu par toutes les skills OpenSpec.
+# N’y mettre que des contraintes qu’un agent ne peut pas déduire du code.
+# Le niveau d’obligation d’OpenSpec n’est pas ici : il est défini dans
+# docs/guide/guide-contributeur.md (section « Quand utiliser OpenSpec »).
+context: |
+  Langue : rédiger tous les artefacts (proposal, design, specs, tasks) en français.
+  Conserver en anglais les titres structurels d’OpenSpec (## Why, ## What Changes,
+  ## Capabilities, ## Impact, ## Purpose, ## ADDED Requirements, ### Requirement:,
+  #### Scenario:, **WHEN**, **THEN**, **GIVEN**, ## Context, ## Decisions…)
+  et les mots-clés SHALL / MUST, car le validateur les analyse.
+
+  Typographie française dans tout le texte rédigé :
+  - apostrophe courbe ’ (U+2019), jamais l’apostrophe ASCII ;
+  - espace insécable (U+00A0) avant « : », espace fine insécable (U+202F) avant « ; ! ? » ;
+  - guillemets français « » avec espaces insécables ;
+  - points de suspension … (U+2026).
+  Les identifiants, chemins, commandes et extraits de code gardent leur forme ASCII.
+
+  Issue obligatoire : tout change est rattaché à une issue GitHub de dnum-mi/vue-dsfr.
+  Si aucune issue n’a été mentionnée, ne pas créer le change : demander son numéro
+  au contributeur, ou lui proposer de la créer avec la skill create-issue
+  (/create-issue), puis attendre le numéro.
+
+  Nommage : le nom du change est en kebab-case et se termine par le numéro de l’issue,
+  comme le nom de la branche (ex. issue #1450 -> dsfr-stepper-links-1450).
+
+  CLI : si la commande `openspec` est introuvable, relancer la même commande avec
+  `pnpm exec openspec` (le CLI est épinglé en devDependency).
+
+# Règles par artefact.
+rules:
+  proposal:
+    - 'Commencer la proposition par la ligne « Issue : [#<numéro>](https://github.com/dnum-mi/vue-dsfr/issues/<numéro>) », juste sous le titre.'
+
+# Conseils par opération (facultatif).
+# operations:
+#   apply:
+#     guidance:
+#       - …
