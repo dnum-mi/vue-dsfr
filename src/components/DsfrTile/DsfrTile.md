@@ -67,7 +67,12 @@ Ce composant ne déclenche pas d'événements spécifiques.
 
 ::: code-group
 
+<llm-exclude>
+
 <<< DsfrTile.vue
+
+</llm-exclude>
+
 <<< DsfrTiles.types.ts
 
 :::

@@ -69,7 +69,12 @@ Exemple d'utilisation de `DsfrSideMenuListItem` dans une liste :
 
 ::: code-group
 
+<llm-exclude>
+
 <<< DsfrSideMenuListItem.vue
+
+</llm-exclude>
+
 <<< DsfrSideMenu.types.ts
 
 :::

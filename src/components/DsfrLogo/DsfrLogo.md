@@ -66,7 +66,12 @@ Résultat : Affiche le texte "République Française".
 
 ::: code-group
 
+<llm-exclude>
+
 <<< DsfrLogo.vue
+
+</llm-exclude>
+
 <<< DsfrLogo.types.ts
 
 :::

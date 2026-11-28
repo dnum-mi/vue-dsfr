@@ -54,7 +54,12 @@ Utiliser des objets pour les en-têtes vous permet d'ajouter des classes CSS ou 
 
 ::: code-group
 
+<llm-exclude>
+
 <<< DsfrTableHeader.vue
+
+</llm-exclude>
+
 <<< DsfrTable.types.ts
 
 :::

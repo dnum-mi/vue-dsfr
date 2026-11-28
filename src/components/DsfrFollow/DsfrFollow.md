@@ -94,7 +94,12 @@ Aucun événement spécifique n'est émis par ce composant. Les événements doi
 
 ::: code-group
 
+<llm-exclude>
+
 <<< DsfrFollow.vue
+
+</llm-exclude>
+
 <<< DsfrFollow.types.ts
 
 :::

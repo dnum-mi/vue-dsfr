@@ -72,7 +72,12 @@ Aucun slot disponible pour ce composant.
 
 ::: code-group
 
+<llm-exclude>
+
 <<< DsfrQuote.vue
+
+</llm-exclude>
+
 <<< DsfrQuote.types.ts
 
 :::

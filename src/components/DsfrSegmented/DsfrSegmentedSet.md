@@ -74,7 +74,12 @@ Assurez-vous d'importer `DsfrSegmentedSet` ainsi que `DsfrSegmented` dans votre 
 
 ::: code-group
 
+<llm-exclude>
+
 <<< DsfrSegmentedSet.vue
+
+</llm-exclude>
+
 <<< DsfrSegmented.types.ts
 
 :::

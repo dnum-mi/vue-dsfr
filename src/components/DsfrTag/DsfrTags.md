@@ -45,7 +45,12 @@ _(Aucun slot spécifique, chaque tag étant généré automatiquement en fonctio
 
 ::: code-group
 
+<llm-exclude>
+
 <<< DsfrTag.vue
+
+</llm-exclude>
+
 <<< DsfrTags.types.ts
 
 :::

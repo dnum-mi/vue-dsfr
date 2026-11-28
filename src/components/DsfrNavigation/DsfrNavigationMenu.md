@@ -77,7 +77,12 @@ Exemple d'utilisation de `DsfrNavigationMenu` dans une navigation :
 
 ::: code-group
 
+<llm-exclude>
+
 <<< DsfrNavigationMenu.vue
+
+</llm-exclude>
+
 <<< DsfrNavigation.types.ts
 
 :::

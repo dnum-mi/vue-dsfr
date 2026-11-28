@@ -45,7 +45,12 @@ Voici comment vous pourriez utiliser `DsfrFileUpload` :
 
 ::: code-group
 
+<llm-exclude>
+
 <<< DsfrFileUpload.vue
+
+</llm-exclude>
+
 <<< DsfrFileUpload.types.ts
 
 :::

@@ -76,7 +76,12 @@ Aucun slot disponible pour ce composant.
 
 ::: code-group
 
+<llm-exclude>
+
 <<< DsfrSocialNetworks.vue
+
+</llm-exclude>
+
 <<< DsfrFollow.types.ts
 
 :::

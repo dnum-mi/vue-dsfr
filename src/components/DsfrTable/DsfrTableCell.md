@@ -83,7 +83,12 @@ Utilisez la propriété component pour insérer des composants Vue personnalisé
 
 ::: code-group
 
+<llm-exclude>
+
 <<< DsfrTableCell.vue
+
+</llm-exclude>
+
 <<< DsfrTable.types.ts
 
 :::

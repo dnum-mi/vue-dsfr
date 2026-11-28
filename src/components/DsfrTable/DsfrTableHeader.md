@@ -69,7 +69,12 @@ Parfait pour ajouter du texte et des icônes personnalisées, ce composant est u
 
 ::: code-group
 
+<llm-exclude>
+
 <<< DsfrTableHeader.vue
+
+</llm-exclude>
+
 <<< DsfrTable.types.ts
 
 :::

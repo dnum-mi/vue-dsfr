@@ -64,7 +64,12 @@ Aucun slot disponible pour ce composant.
 
 ::: code-group
 
+<llm-exclude>
+
 <<< DsfrStepper.vue
+
+</llm-exclude>
+
 <<< DsfrStepper.types.ts
 
 :::

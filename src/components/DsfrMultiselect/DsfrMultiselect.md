@@ -143,7 +143,12 @@ Si DsfrMultiselect est placé dans une iframe, il n'aura pas accès aux clics ex
 
 ::: code-group
 
+<llm-exclude>
+
 <<< DsfrMultiselect.vue
+
+</llm-exclude>
+
 <<< DsfrMultiselect.types.ts
 
 :::

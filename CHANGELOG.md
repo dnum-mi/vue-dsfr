@@ -1,3 +1,5 @@
+# Notes de version
+
 ## [9.1.0](https://github.com/dnum-mi/vue-dsfr/compare/v9.0.2...v9.1.0) (2026-11-28)
 
 ### ✨ Nouvelles fonctionnalités

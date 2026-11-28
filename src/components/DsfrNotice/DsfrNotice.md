@@ -75,7 +75,12 @@ Slot(s) disponible(s):
 
 <<< docs-demo/DsfrNoticeExample.vue [Code de la démo]
 
+<llm-exclude>
+
 <<< DsfrNotice.vue
+
+</llm-exclude>
+
 :::
 
 <script setup lang="ts">

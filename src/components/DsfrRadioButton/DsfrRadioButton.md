@@ -81,7 +81,12 @@ Le composant [`DsfrRadioButtonSet`](./DsfrRadioButtonSet.md) utilise le composan
 
 ::: code-group
 
+<llm-exclude>
+
 <<< DsfrRadioButton.vue
+
+</llm-exclude>
+
 <<< DsfrRadioButton.types.ts
 
 :::

@@ -46,7 +46,12 @@ Avec DsfrTooltip, révélez des informations cachées comme un magicien sort un 
 
 ::: code-group
 
+<llm-exclude>
+
 <<< DsfrTooltip.vue
+
+</llm-exclude>
+
 <<< DsfrTooltip.types.ts
 
 :::

@@ -48,7 +48,12 @@ La barre de recherche se compose des éléments suivants :
 
 ::: code-group
 
+<llm-exclude>
+
 <<< DsfrSearchBar.vue
+
+</llm-exclude>
+
 <<< DsfrSearchBar.types.ts
 
 :::

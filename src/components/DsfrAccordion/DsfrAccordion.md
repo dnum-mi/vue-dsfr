@@ -46,7 +46,15 @@ Ce composant peut être utilisé uniquement avec [`DsfrAccordionsGroup`](/compos
 ## ⚙️Code source du composant
 
 ::: code-group
+
+<llm-exclude>
+
 <<< DsfrAccordion.vue
+
+</llm-exclude>
+
 <<< DsfrAccordion.types.ts
+
 <<< injection-key.ts
+
 :::

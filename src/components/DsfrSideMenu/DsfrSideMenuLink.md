@@ -68,7 +68,12 @@ Exemple d'utilisation de `DsfrSideMenuLink` dans un élément de menu :
 
 ::: code-group
 
+<llm-exclude>
+
 <<< DsfrSideMenuLink.vue
+
+</llm-exclude>
+
 <<< DsfrSideMenu.types.ts
 
 :::

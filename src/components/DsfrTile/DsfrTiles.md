@@ -49,7 +49,12 @@ Le composant `DsfrTiles` utilise une boucle pour rendre chaque tuile dans une gr
 
 ::: code-group
 
+<llm-exclude>
+
 <<< DsfrTiles.vue
+
+</llm-exclude>
+
 <<< DsfrTiles.types.ts
 
 :::

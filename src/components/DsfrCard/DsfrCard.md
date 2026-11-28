@@ -91,7 +91,12 @@ cf. DSFR : [Composant - Carte](https://www.systeme-de-design.gouv.fr/version-cou
 
 ::: code-group
 
+<llm-exclude>
+
 <<< DsfrCard.vue
+
+</llm-exclude>
+
 <<< DsfrCard.types.ts
 
 :::
