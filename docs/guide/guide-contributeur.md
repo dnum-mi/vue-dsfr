@@ -150,8 +150,8 @@ git clone https://github.com/dnum-mi/vue-dsfr
 
 ### Pré-requis
 
-- pnpm : version 10.2.1
-- Node.js : version 22 minimum
+- pnpm : version 11.21.0
+- Node.js : version 26 (26.13.1 recommandée, celle de `volta.node`)
 - OpenSpec : version 2.2.0 (voir [OpenSpec](#openspec))
 
 #### Installation des pré-requis (testé sous Ubuntu 24.04)
@@ -165,7 +165,7 @@ Suivez la procédure suivante en lançant les commandes détaillées ci-dessous 
 1. Mise à jour des dépôts :
 
     ```shell
-    wget -qO- https://deb.nodesource.com/setup_22.x | sudo -E bash -
+    wget -qO- https://deb.nodesource.com/setup_26.x | sudo -E bash -
     ```
 
 2. Installer `Node.js` :
@@ -212,7 +212,7 @@ Optionnel et fortement recommandé, installer `volta` pour gérer les version de
     node --version
     ```
 
-    Vous devriez voir 22.x.x
+    Vous devriez voir 26.x.x
 
 ##### Installation de pnpm
 
@@ -223,7 +223,7 @@ Une fois Node.js installé, installez pnpm avec Corepack (méthode recommandée)
 corepack enable
 
 # Utiliser la version spécifiée dans package.json
-corepack use pnpm@10.2.1
+corepack use pnpm@11.21.0
 
 # Ou installer pnpm globalement
 npm install -g pnpm
@@ -355,8 +355,8 @@ rm -rf node_modules pnpm-lock.yaml
 pnpm install
 
 # Vérifier les versions
-node --version  # >= 22.0.0
-pnpm --version  # 10.2.1
+node --version  # 26.x
+pnpm --version  # 11.21.0
 ```
 
 #### Tests qui échouent
