@@ -24,18 +24,19 @@ Expected behavior:
 3. Extract the issue ID from the final numeric suffix of the current branch name.
 4. Compare the current branch against the base branch.
 5. Read the commits that are present on the current branch and absent from the base branch.
-6. Draft a clear pull request title and body in French.
-7. Include a closing reference for the issue at the end of the PR body so the newly created PR links to the matching issue:
+6. Check the OpenSpec change (see « OpenSpec change » below).
+7. Draft a clear pull request title and body in French.
+8. Include a closing reference for the issue at the end of the PR body so the newly created PR links to the matching issue:
 
 ```text
 closes #<issue ID>
 ```
 
-8. Create the pull request with `gh pr create`.
-9. Verify that the pull request body contains the closing reference and inspect GitHub's linked-issue metadata when available.
-10. If it is visible to the current contributor, add the newly created PR to the private GitHub Project `VueDsfr`, in the `Revue de code en cours` column.
-11. Add the newly created PR to the public GitHub Project `Vue Dsfr`, in the `In progress` column.
-12. Show a summary with the PR URL, title, base branch, current branch, issue ID, whether the linked-issue metadata was available, and the result for each project.
+9. Create the pull request with `gh pr create`.
+10. Verify that the pull request body contains the closing reference and inspect GitHub's linked-issue metadata when available.
+11. If it is visible to the current contributor, add the newly created PR to the private GitHub Project `VueDsfr`, in the `Revue de code en cours` column.
+12. Add the newly created PR to the public GitHub Project `Vue Dsfr`, in the `In progress` column.
+13. Show a summary with the PR URL, title, base branch, current branch, issue ID, the OpenSpec change status, whether the linked-issue metadata was available, and the result for each project.
 
 Required title format:
 
@@ -61,8 +62,20 @@ Required body structure:
 - <élément de vérification 1>
 - <élément de vérification 2>
 
+Change OpenSpec : `<chemin du change>`
+
 closes #<issue ID>
 ```
+
+The `Change OpenSpec` line is present only when the branch contains an OpenSpec change for this issue.
+
+OpenSpec change:
+
+- Determine the commit type of the PR from its title (the main commit). A `feat` type, a `!` before the colon (e.g. `feat!:`, `fix(DsfrTabs)!:`), or a `BREAKING CHANGE` footer means the PR requires an OpenSpec change (see the « Quand utiliser OpenSpec » section of `docs/guide/guide-contributeur.md`, the only reference for this rule).
+- Look for a change whose name ends with `-<issue ID>`, either active in `openspec/changes/<name>/` or archived in `openspec/changes/archive/<date>-<name>/`.
+- If a change is found, whatever the PR type, add its path in the `Change OpenSpec` line of the PR body and report whether it is active or archived.
+- If the change is active, remind the contributor that it must be archived (`/openspec-archive-change`) in the last commit of the PR, once the review is done. Do not archive it yourself: the PR is opened before the review.
+- If the PR requires a change and none is found, warn the contributor, link the guide section above, and ask whether to create the PR anyway. Do not create the change yourself.
 
 Rules:
 

@@ -31,6 +31,9 @@ Expected behavior:
 
 6. Create and switch to the new branch.
 7. Show a summary with the issue URL, chosen branch type, branch name, and current branch.
+8. If the branch type is `feat` (or the issue describes a breaking change), suggest starting the OpenSpec change, without creating any file:
+   - propose `/openspec-propose <change-name>` (`$openspec-propose` in Codex), where `<change-name>` is the kebab-case title segment followed by the issue ID, like the branch (e.g. branch `feat/dsfr-stepper-links-1450` → change `dsfr-stepper-links-1450`);
+   - recall that the rule is described in the « Quand utiliser OpenSpec » section of `docs/guide/guide-contributeur.md`.
 
 Branch naming rules:
 
@@ -57,6 +60,7 @@ Rules:
 - Do not create a branch if the target branch name already exists locally.
 - Do not create a branch if the current working tree has unresolved merge conflicts.
 - Do not commit, push, edit files, stage files, or unstage files as part of this workflow.
+- Do not create the OpenSpec change yourself: only suggest the command.
 - Preserve the user's existing worktree changes.
 
 Implementation:
