@@ -1,5 +1,12 @@
 # Notes de version
 
+## [9.2.0](https://github.com/dnum-mi/vue-dsfr/compare/v9.1.0...v9.2.0) (2026-11-28)
+
+### ✨ Nouvelles fonctionnalités
+
+* **docs:** ✨ publie les notes de version sur le site de documentation ([d2216a8](https://github.com/dnum-mi/vue-dsfr/commit/d2216a8553400ed17a8b8ed0bd74f8407e63c21f)), closes [#1444](https://github.com/dnum-mi/vue-dsfr/issues/1444)
+* **docs:** ✨ publie llms.txt et llms-full.txt sur le site de documentation ([7160c0b](https://github.com/dnum-mi/vue-dsfr/commit/7160c0b096cde50b8772e43f98506d3edd02ba4e)), closes [#1444](https://github.com/dnum-mi/vue-dsfr/issues/1444)
+
 ## [9.1.0](https://github.com/dnum-mi/vue-dsfr/compare/v9.0.2...v9.1.0) (2026-11-28)
 
 ### ✨ Nouvelles fonctionnalités
