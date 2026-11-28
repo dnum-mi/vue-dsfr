@@ -8,7 +8,7 @@ Les assistants IA écrivent de plus en plus de code VueDsfr, mais le site de doc
 
 En vérifiant le plugin, on a trouvé deux défauts de la configuration actuelle, qui rendraient l’index faux s’ils n’étaient pas corrigés en même temps :
 
-- **Des fichiers internes sont publiés.** Faute de `srcExclude`, `AGENTS.md`, `CLAUDE.md`, `CHANGELOG.md`, `LICENSE.md`, `README.md` et tout `openspec/` sont publiés comme pages du site.
+- **Des fichiers internes sont publiés.** Faute de `srcExclude`, `AGENTS.md`, `CLAUDE.md`, `LICENSE.md`, `README.md` et tout `openspec/` sont publiés comme pages du site. `CHANGELOG.md` est aussi publié, mais il s’adresse aux utilisateurs et le reste.
 - **Le plugin interprète mal une règle de réécriture.** Il résout `'docs/:splat*': ':splat*'` autrement que VitePress : `docs/guide/icones.md` donnerait `guideicones.md` au lieu de `guide/icones.md`.
 
 ## What Changes
@@ -40,9 +40,9 @@ Aucune.
 ## Impact
 
 - **`.vitepress/config.ts`** : ajout du plugin dans `vite.plugins`, `srcExclude`, passage de `rewrites` à une fonction.
-- **`package.json`** et **`pnpm-lock.yaml`** : nouvelle devDependency `vitepress-plugin-llms`.
+- **`package.json`** et **`pnpm-lock.yaml`** : nouvelle devDependency `vitepress-plugin-llms`, et option `changelogTitle` de `@semantic-release/changelog`, pour que `CHANGELOG.md` garde un titre à chaque release.
 - **Pages de documentation** : lignes vides autour des `<<<` et balises `<llm-exclude>` autour des `<<< Xxx.vue` dans 87 fichiers `.md` de `src/` et de `docs/`, sans changement du rendu HTML. Titre ajouté à `DsfrCallout.md`, `DsfrCheckbox.md` et `DsfrCheckboxSet.md`.
 - **Documentation** : `docs/guide/pour-commencer.md` indique aux utilisateurs l’adresse des fichiers LLM.
 - **Site publié** : nouveaux fichiers `llms.txt`, `llms-full.txt` et `*.md` à côté des pages HTML. Chaque page reçoit une balise `<link rel="alternate" type="text/markdown">`, et la page d’accueil reçoit une indication à destination des LLM.
-- **Pages supprimées du site** : `/AGENTS`, `/CLAUDE`, `/CHANGELOG`, `/LICENSE`, `/README` et `/openspec/**`. Aucune page de la documentation ne pointe vers elles, mais d’éventuels liens externes seront cassés.
+- **Pages supprimées du site** : `/AGENTS`, `/CLAUDE`, `/LICENSE`, `/README` et `/openspec/**`. `/CHANGELOG` reste publié. Aucune page de la documentation ne pointe vers elles, mais d’éventuels liens externes seront cassés.
 - **Aucun impact** sur la bibliothèque (`src/`), son API ou son build.

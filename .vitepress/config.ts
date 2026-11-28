@@ -508,10 +508,10 @@ export default defineConfig({
   cleanUrls: true,
   appearance: { listenToStorageChanges: false }, // handling this in Story.vue itself to avoid flickering
 
-  // Fichiers Markdown internes au dépôt, qui ne sont pas des pages de la documentation
+  // Fichiers Markdown internes au dépôt, qui ne sont pas des pages de la documentation.
+  // CHANGELOG.md reste publié (/CHANGELOG) : il sert aux utilisateurs de la bibliothèque.
   srcExclude: [
     'AGENTS.md',
-    'CHANGELOG.md',
     'CLAUDE.md',
     'LICENSE.md',
     'README.md',

@@ -258,7 +258,12 @@
           }
         }
       ],
-      "@semantic-release/changelog",
+      [
+        "@semantic-release/changelog",
+        {
+          "changelogTitle": "# Notes de version"
+        }
+      ],
       "@semantic-release/npm",
       [
         "@semantic-release/git",

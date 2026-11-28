@@ -68,15 +68,22 @@ Pour chaque page de la documentation listée dans `llms.txt`, le build SHALL pub
 - **THEN** le site renvoie la documentation de `DsfrAlert` en Markdown, avec le code de la démo inclus
 
 ### Requirement: Fichiers internes au dépôt non publiés
-Le site de documentation MUST NOT publier comme pages les fichiers Markdown internes au dépôt : `AGENTS.md`, `CLAUDE.md`, `CHANGELOG.md`, `LICENSE.md`, `README.md` à la racine et tout le contenu de `openspec/`. Ces fichiers MUST NOT apparaître non plus dans `llms.txt` ni dans `llms-full.txt`.
+Le site de documentation MUST NOT publier comme pages les fichiers Markdown internes au dépôt : `AGENTS.md`, `CLAUDE.md`, `LICENSE.md`, `README.md` à la racine et tout le contenu de `openspec/`. Ces fichiers MUST NOT apparaître non plus dans `llms.txt` ni dans `llms-full.txt`.
 
 #### Scenario: Consignes des agents IA
 - **WHEN** le site est construit
 - **THEN** aucune page n’est produite pour `AGENTS.md`, `CLAUDE.md` ni pour un fichier de `openspec/`
 
 #### Scenario: Fichiers LLM
-- **WHEN** on cherche dans `llms.txt` et `llms-full.txt` un lien ou un contenu issu de `AGENTS.md`, `CLAUDE.md`, `CHANGELOG.md`, `LICENSE.md`, `README.md` ou `openspec/`
+- **WHEN** on cherche dans `llms.txt` et `llms-full.txt` un lien ou un contenu issu de `AGENTS.md`, `CLAUDE.md`, `LICENSE.md`, `README.md` ou `openspec/`
 - **THEN** on ne trouve aucun résultat
+
+### Requirement: Notes de version publiées
+Le fichier `CHANGELOG.md` à la racine du dépôt SHALL être publié comme page du site, à l’URL `/CHANGELOG`, et MUST figurer dans `llms.txt` et `llms-full.txt`.
+
+#### Scenario: Page des notes de version
+- **WHEN** le site est construit
+- **THEN** la page `/CHANGELOG` est produite, et `llms.txt` contient un lien vers `https://vue-ds.fr/CHANGELOG.md`, qui existe dans le site publié
 
 ### Requirement: Pages techniques absentes des fichiers LLM
 Les pages qui ne servent qu’au fonctionnement du site, comme le cadre des démonstrations (`/_frame`), MUST NOT apparaître dans `llms.txt` ni dans `llms-full.txt`, même si elles restent publiées.

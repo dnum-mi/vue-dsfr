@@ -7,7 +7,9 @@
 ## 2. Réécritures et exclusions
 
 - [x] 2.1 Remplacer l’objet `rewrites` de `.vitepress/config.ts` par une fonction équivalente (design D2), documentée par un JSDoc en français. Vérification : `pnpm docs:build` réussit, et la liste des pages HTML est identique à celle de la tâche 1.1.
-- [x] 2.2 Ajouter un `srcExclude` pour `AGENTS.md`, `CLAUDE.md`, `CHANGELOG.md`, `LICENSE.md`, `README.md` et `openspec/**` (design D3). Vérification : après `pnpm docs:build`, la différence avec la liste de la tâche 1.1 se limite aux pages `AGENTS`, `CLAUDE`, `CHANGELOG`, `LICENSE`, `README` et `openspec/**`.
+- [x] 2.2 Ajouter un `srcExclude` pour `AGENTS.md`, `CLAUDE.md`, `LICENSE.md`, `README.md` et `openspec/**` (design D3). Vérification : après `pnpm docs:build`, la différence avec la liste de la tâche 1.1 se limite aux pages `AGENTS`, `CLAUDE`, `LICENSE`, `README` et `openspec/**`.
+
+- [x] 2.3 Garder `CHANGELOG.md` publié, configurer `changelogTitle: '# Notes de version'` pour `@semantic-release/changelog` dans `package.json` et ajouter ce titre en tête de `CHANGELOG.md` (design D3). Vérification : après `pnpm docs:build`, `CHANGELOG.html` existe, `llms.txt` contient un lien vers `https://vue-ds.fr/CHANGELOG.md` et ce fichier existe dans le site construit, avec le titre « Notes de version ».
 
 ## 3. Génération des fichiers LLM
 

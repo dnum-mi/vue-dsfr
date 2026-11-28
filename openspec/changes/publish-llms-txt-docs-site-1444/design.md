@@ -62,7 +62,9 @@ sinon                           -> undefined (pas de réécriture)
 
 ### D3. `srcExclude` pour les fichiers internes, `ignoreFiles` pour les pages techniques
 
-- **`srcExclude`** : `AGENTS.md`, `CLAUDE.md`, `CHANGELOG.md`, `LICENSE.md`, `README.md`, `openspec/**`. Ces pages ne doivent pas exister sur le site : les exclure dès la source les retire à la fois du site et des fichiers LLM.
+- **`srcExclude`** : `AGENTS.md`, `CLAUDE.md`, `LICENSE.md`, `README.md`, `openspec/**`. Ces pages ne doivent pas exister sur le site : les exclure dès la source les retire à la fois du site et des fichiers LLM.
+- **`CHANGELOG.md` reste publié**, à `/CHANGELOG`, et figure dans les fichiers LLM. Contrairement aux autres, il s’adresse aux utilisateurs de la bibliothèque, et il est utile à un assistant IA pour savoir dans quelle version une fonctionnalité est apparue. Il ne pèse que 6 kB. Comme il n’est pas dans la barre latérale, `llms.txt` le range dans la section « Other ».
+- **Titre du changelog** : `@semantic-release/changelog` insère chaque nouvelle version en tête du fichier, sans titre, et la page apparaissait comme « Untitled ». On configure son option `changelogTitle` à `# Notes de version` : à chaque release, le plugin retire ce titre s’il est en tête, puis le replace au-dessus des nouvelles notes. Le titre est aussi ajouté dès maintenant à `CHANGELOG.md`.
 - **`ignoreFiles`** du plugin : `docs/_frame.md`. Cette page doit rester publiée pour whyframe, mais elle n’a pas sa place dans les fichiers LLM. Les motifs portent sur le chemin source, pas sur l’URL.
 - **Alternative écartée** : tout passer par `ignoreFiles`. Les pages internes resteraient alors publiées sur le site.
 
@@ -104,7 +106,7 @@ Résultat : 613 kB, environ 144 000 jetons.
 
 ## Risks / Trade-offs
 
-- **[Des liens externes vers `/CHANGELOG`, `/README`… seront cassés]** → Aucune page du site ne pointe vers eux. Le changelog reste consultable sur GitHub et dans les notes de version.
+- **[Des liens externes vers `/README`, `/LICENSE`… seront cassés]** → Aucune page du site ne pointe vers eux, et leur contenu reste consultable sur GitHub. `/CHANGELOG` reste publié.
 - **[La fonction `rewrites` peut diverger des règles actuelles]** → On compare la liste des pages HTML produites avant et après le changement : seules les pages exclues doivent disparaître.
 - **[Le plugin peut évoluer ou être abandonné]** → La dépendance ne concerne que le site. La retirer supprime les fichiers LLM sans affecter la documentation HTML.
 - **[`<<<` sur un fichier absent produit un avertissement, pas une erreur]** → On relit les avertissements `[remark-include]` du build pendant la vérification.
