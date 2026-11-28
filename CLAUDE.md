@@ -2,35 +2,13 @@
 @.agents/instructions.md
 @.agents/tasks.md
 @.agents/commit-message.md
-@.agents/skills/code-implementation/SKILL.md
-@.agents/skills/code-implementation/tasks.md
-@.agents/skills/test-writing/SKILL.md
-@.agents/skills/test-writing/tasks.md
-@.agents/skills/documentation/SKILL.md
-@.agents/skills/documentation/tasks.md
-@.agents/skills/commit-conventions/SKILL.md
-@.agents/skills/commit-conventions/tasks.md
 
 ## Règles communes
 
-Les **Skills** du projet s'appliquent automatiquement :
-- `.agents/skills/code-implementation/` — implémentation & refactoring
-- `.agents/skills/test-writing/` — tests
-- `.agents/skills/documentation/` — documentation
-- `.agents/skills/commit-conventions/` — commits & PR (priorité absolue)
-
-## Commandes custom
-
-Les workflows communs vivent dans `agent-instructions/*`.
-
-Les commandes Claude Code sont exposées dans `.claude/commands/*` :
-- `/commit-staged`
-- `/create-branch`
-- `/create-issue`
-- `/create-pr`
+Les règles ci-dessus s’appliquent en permanence. Les skills du projet et celles d’OpenSpec ne sont pas importées ici : Claude Code les découvre dans `.claude/skills/` et ne les charge qu’en cas de besoin.
 
 ## Agent-only (Claude)
 
-- Raison : Claude Code expose les workflows réutilisables via `.claude/commands/*`.
-- Impact : Claude utilise les skills communes et les commandes custom de `.claude/commands/*`.
-- Fallback : consulter `.agents/*` et `AGENTS.md`
+- Raison : Claude Code ne lit pas `.agents/skills/` ; il lit `.claude/skills/`, où chaque entrée est un lien relatif vers `.agents/skills/<nom>`.
+- Impact : toutes les skills du projet (`code-implementation`, `commit-conventions`, `create-pr`…) et d’OpenSpec (`openspec-propose`…) sont disponibles comme commandes slash (`/create-pr`, `/openspec-propose`…).
+- Fallback : si `.claude/skills/` est vide ou cassé (clone Windows sans liens symboliques), lire directement `.agents/skills/<nom>/SKILL.md` et consulter `AGENTS.md`.

@@ -48,7 +48,7 @@
     "types"
   ],
   "engines": {
-    "node": "^24.15.0 || >=26.0.0",
+    "node": "^24.22.1 || >=26.13.0",
     "pnpm": ">=10.0.0"
   },
   "scripts": {
@@ -100,6 +100,7 @@
     "@chromatic-com/storybook": "^5.3.0",
     "@commitlint/cli": "^21.2.1",
     "@commitlint/config-conventional": "^21.2.0",
+    "@fission-ai/openspec": "2.2.0",
     "@iconify/vue": "^5.0.1",
     "@playwright/test": "1.62.1",
     "@semantic-release/changelog": "^7.0.0",
@@ -272,6 +273,6 @@
     ]
   },
   "volta": {
-    "node": "24.19.0"
+    "node": "26.13.1"
   }
 }

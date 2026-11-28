@@ -37,6 +37,8 @@ Les commits doivent suivre la spécification des **[Commits Conventionnels](http
 Une PR doit être faite avec une branche **à jour avec la branche `develop` en `rebase` (et sans `merge`) avant demande de fusion**,
 et **la fusion doit être demandée dans `develop`.**
 
+Le projet utilise [OpenSpec](https://github.com/Fission-AI/OpenSpec) pour décrire les évolutions avant de les implémenter : les cas où un change OpenSpec est demandé sont décrits dans [Quand utiliser OpenSpec](https://vue-ds.fr/guide/guide-contributeur#quand-utiliser-openspec).
+
 ### Détails
 
 Cf [le site officiel](https://vue-ds.fr/guide/guide-contributeur)

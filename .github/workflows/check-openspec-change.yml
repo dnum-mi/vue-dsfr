@@ -1,0 +1,139 @@
+name: Check OpenSpec change
+
+# Vérifie qu’une PR qui en demande un contient bien un change OpenSpec.
+# La règle (types concernés) est décrite dans docs/guide/guide-contributeur.md,
+# section « Quand utiliser OpenSpec ». Ce workflow doit rester aligné sur elle.
+
+on:
+  pull_request:
+    types: [opened, edited, synchronize, reopened, ready_for_review]
+
+jobs:
+  check-openspec-change:
+    runs-on: ubuntu-latest
+    # Exception : les PR de develop vers main ne sont pas concernées
+    if: github.head_ref != 'develop' || github.base_ref != 'main'
+    steps:
+      - uses: actions/checkout@v7
+      - name: Check that the PR contains its OpenSpec change
+        uses: actions/github-script@v9
+        with:
+          script: |
+            // ---------------------------------------------------------------
+            // Réglages : à modifier quand le niveau d’obligation évolue.
+            // Types de commit (titre de la PR) qui demandent un change OpenSpec.
+            const REQUIRED_TYPES = ['feat']
+            // Un changement incompatible (`!` ou `BREAKING CHANGE`) en demande toujours un.
+            const BREAKING_REQUIRES_CHANGE = true
+            // 'warning' : avertit sans bloquer ; 'error' : fait échouer la PR.
+            const SEVERITY = 'warning'
+            const GUIDE_URL = 'https://vue-ds.fr/guide/guide-contributeur#quand-utiliser-openspec'
+            // ---------------------------------------------------------------
+
+            const fs = require('node:fs')
+            const path = require('node:path')
+
+            const pr = context.payload.pull_request
+            const title = pr.title || ''
+            const body = pr.body || ''
+            const branch = pr.head.ref
+
+            const titleMatch = title.match(/^(\w+)(?:\([^)]*\))?(!)?:/)
+            if (!titleMatch) {
+              core.info(`Titre non conventionnel (« ${title} ») : contrôle ignoré.`)
+              return
+            }
+            const type = titleMatch[1]
+            // `BREAKING CHANGE` ne compte que comme pied de message (début de ligne suivi de `:`),
+            // pas lorsqu’il est simplement cité dans la description.
+            const isBreaking = Boolean(titleMatch[2]) || /^BREAKING[ -]CHANGE:/m.test(body)
+            const requiresChange = REQUIRED_TYPES.includes(type) || (BREAKING_REQUIRES_CHANGE && isBreaking)
+
+            if (!requiresChange) {
+              core.info(`PR de type « ${type} » : aucun change OpenSpec n’est demandé.`)
+              return
+            }
+
+            const issueMatch = branch.match(/-(\d+)$/)
+            if (!issueMatch) {
+              core.info(`La branche « ${branch} » ne se termine pas par un numéro d’issue : contrôle ignoré (voir le contrôle d’issue liée).`)
+              return
+            }
+            const issueId = issueMatch[1]
+            const suffix = `-${issueId}`
+
+            const listDirs = (dir) => {
+              if (!fs.existsSync(dir)) {
+                return []
+              }
+              return fs.readdirSync(dir, { withFileTypes: true })
+                .filter(entry => entry.isDirectory() && entry.name !== 'archive')
+                .map(entry => path.join(dir, entry.name))
+            }
+
+            const candidates = [
+              ...listDirs('openspec/changes'),
+              ...listDirs('openspec/changes/archive'),
+            ].filter(dir => path.basename(dir).endsWith(suffix))
+
+            if (candidates.length > 0) {
+              core.info(`✅ Change OpenSpec trouvé pour l’issue #${issueId} : ${candidates.join(', ')}`)
+              return
+            }
+
+            const message = `Cette PR (${isBreaking ? 'changement incompatible' : `type « ${type} »`}) devrait contenir un change OpenSpec dont le nom se termine par « ${suffix} » (dans openspec/changes/ ou openspec/changes/archive/). Voir ${GUIDE_URL}`
+            if (SEVERITY === 'error') {
+              core.setFailed(`❌ ${message}`)
+            }
+            else {
+              core.warning(`⚠️ ${message}`)
+            }
+
+  # Échoue tant que la PR ajoute ou modifie un change OpenSpec encore actif.
+  # Le change s’archive en dernier commit de la PR, une fois la revue terminée :
+  # ce contrôle est donc rouge pendant la revue, c’est attendu.
+  # Pour bloquer la fusion, le marquer comme obligatoire dans la protection de `develop`.
+  check-openspec-archived:
+    runs-on: ubuntu-latest
+    if: github.head_ref != 'develop' || github.base_ref != 'main'
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: Check that the OpenSpec changes of the PR are archived
+        uses: actions/github-script@v9
+        with:
+          script: |
+            const { execFileSync } = require('node:child_process')
+            const git = (...args) => execFileSync('git', args, { encoding: 'utf8' })
+
+            const pr = context.payload.pull_request
+            const baseSha = pr.base.sha
+            const headSha = pr.head.sha
+
+            // Dossiers de changes touchés par la PR (hors archive)
+            const touched = new Set(
+              git('diff', '--name-only', `${baseSha}...${headSha}`)
+                .split('\n')
+                .map(file => file.match(/^openspec\/changes\/([^/]+)\//))
+                .filter(match => match && match[1] !== 'archive')
+                .map(match => match[1]),
+            )
+
+            // Parmi eux, ceux qui sont encore actifs dans la tête de la PR
+            const active = [...touched].filter((name) => {
+              try {
+                git('cat-file', '-e', `${headSha}:openspec/changes/${name}`)
+                return true
+              }
+              catch {
+                return false
+              }
+            })
+
+            if (active.length === 0) {
+              core.info('✅ Aucun change OpenSpec actif dans cette PR : rien à archiver.')
+              return
+            }
+
+            core.setFailed(`❌ Change(s) OpenSpec encore actif(s) : ${active.join(', ')}. À archiver en dernier commit de la PR, une fois la revue terminée, avant fusion (/openspec-archive-change). Ce contrôle est rouge pendant la revue : c’est attendu. Voir https://vue-ds.fr/guide/guide-contributeur#workflow-openspec`)
