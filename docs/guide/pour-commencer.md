@@ -12,6 +12,7 @@ Ceci est le guide d̛'utilisation de la bibliothèque. Si vous cherchez à contr
 - le [storybook](https://storybook.vue-ds.fr), il est ici : [storybook.vue-ds.fr](https://storybook.vue-ds.fr) (ou [sb.vue-ds.fr](https://sb.vue-ds.fr) ou [stories.vue-ds.fr](https://stories.vue-ds.fr)).
 - l’[application de demo](https://demo.vue-ds.fr) avec plusieurs composants utilisés dans une vraie app Vue 3, c’est ici : [demo.vue-ds.fr](https://demo.vue-ds.fr)
 - d’autres éléments de l’[écosystème VueDsfr](./ecosysteme.md), c’est ici : [vue-ds.fr/guide/ecosysteme](https://vue-ds.fr/guide/ecosysteme).
+- la documentation dans un format adapté aux assistants IA (LLM), pour les aider à écrire du code avec VueDsfr : l’index [vue-ds.fr/llms.txt](https://vue-ds.fr/llms.txt) et la documentation complète [vue-ds.fr/llms-full.txt](https://vue-ds.fr/llms-full.txt). Chaque page est aussi disponible en Markdown en ajoutant `.md` à son adresse (par exemple [vue-ds.fr/composants/DsfrAlert.md](https://vue-ds.fr/composants/DsfrAlert.md)).
 
 :::
 

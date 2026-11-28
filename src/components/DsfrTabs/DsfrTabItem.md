@@ -47,9 +47,17 @@ Ce composant **doit** s’utiliser dans un [`DsfrTabs`](/composants/DsfrTabs).
 ## ⚙️ Code source du composant
 
 ::: code-group
+
+<llm-exclude>
+
 <<< DsfrTabContent.vue
+
+</llm-exclude>
+
 <<< DsfrTabs.types.ts
+
 <<< injection-key.ts
+
 :::
 
 Le `DsfrTabItem` utilise `v-on:keydown` pour gérer les interactions clavier et permettre la navigation entre les onglets. Le composant utilise également `watch` pour gérer la mise au point automatique lorsque l'onglet est sélectionné, améliorant ainsi l'accessibilité et l'expérience utilisateur.

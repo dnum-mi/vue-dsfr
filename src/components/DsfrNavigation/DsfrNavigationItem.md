@@ -71,7 +71,12 @@ Exemple d'utilisation de `DsfrNavigationItem` dans une navigation :
 
 ::: code-group
 
+<llm-exclude>
+
 <<< DsfrNavigationItem.vue
+
+</llm-exclude>
+
 <<< DsfrNavigation.types.ts
 
 :::

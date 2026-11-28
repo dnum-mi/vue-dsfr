@@ -53,7 +53,12 @@ Voici un petit exemple pour vous montrer comment utiliser `DsfrBackToTop` dans v
 
 <<< docs-demo/DsfrBackToTopDemo.vue [Code de la démo]
 
+<llm-exclude>
+
 <<< DsfrBackToTop.vue
+
+</llm-exclude>
+
 :::
 
 <script setup lang="ts">

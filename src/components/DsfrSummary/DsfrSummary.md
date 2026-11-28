@@ -68,7 +68,12 @@ Aucun slot disponible pour ce composant.
 
 ::: code-group
 
+<llm-exclude>
+
 <<< DsfrSummary.vue
+
+</llm-exclude>
+
 <<< DsfrSummary.types.ts
 
 :::

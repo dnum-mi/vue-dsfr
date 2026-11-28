@@ -77,7 +77,12 @@ import svgSchool from '@gouvfr/dsfr/dist/artwork/pictograms/buildings/school.svg
 
 ::: code-group
 
+<llm-exclude>
+
 <<< DsfrPictogram.vue
+
+</llm-exclude>
+
 <<< DsfrPictogram.types.ts
 
 :::

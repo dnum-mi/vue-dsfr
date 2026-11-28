@@ -49,6 +49,7 @@ Un bouton large avec une icône 'maison' à gauche et le texte 'Accueil' :
 </Story>
 
 <<< docs-demo/DsfrButtonExample1.vue [Code de la démo]
+
 :::
 
 Un petit bouton avec le texte 'Aller plus loin', du contenu supplémentaire dans le slot par défaut, et une icône à droite :
@@ -60,6 +61,7 @@ Un petit bouton avec le texte 'Aller plus loin', du contenu supplémentaire dans
 </Story>
 
 <<< docs-demo/DsfrButtonExample2.vue [Code de la démo]
+
 :::
 
 ## 📝 (Presque) toutes les variantes 🌈 de boutons
@@ -78,7 +80,12 @@ Un petit bouton avec le texte 'Aller plus loin', du contenu supplémentaire dans
 
 ::: code-group
 
+<llm-exclude>
+
 <<< DsfrButton.vue
+
+</llm-exclude>
+
 <<< DsfrButton.types.ts
 
 :::

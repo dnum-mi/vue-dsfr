@@ -80,7 +80,12 @@ const files = ref([
 
 ::: code-group
 
+<llm-exclude>
+
 <<< DsfrFileDownloadList.vue
+
+</llm-exclude>
+
 <<< DsfrFileDownload.types.ts
 
 :::

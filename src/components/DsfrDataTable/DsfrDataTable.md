@@ -242,7 +242,12 @@ Vous pouvez utiliser `v-model` pour les propriétés suivantes :
 
 ::: code-group
 
+<llm-exclude>
+
 <<< DsfrDataTable.vue
+
+</llm-exclude>
+
 <<< DsfrDataTable.types.ts
 
 :::

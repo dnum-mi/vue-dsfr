@@ -50,7 +50,12 @@ Pas de slot.
 
 ::: code-group
 
+<llm-exclude>
+
 <<< DsfrFranceConnect.vue
+
+</llm-exclude>
+
 <<< DsfrFranceConnect.types.ts
 
 :::

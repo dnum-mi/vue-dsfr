@@ -103,7 +103,12 @@ Ce composant ne contient pas de slots.
 
 <<< docs-demo/VIconExample.vue [Code de la démo]
 
+<llm-exclude>
+
 <<< VIcon.vue
+
+</llm-exclude>
+
 :::
 
 <script setup lang="ts">

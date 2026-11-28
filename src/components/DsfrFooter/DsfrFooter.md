@@ -95,7 +95,12 @@ Aucun événement spécifique pour ce composant.
 
 ::: code-group
 
+<llm-exclude>
+
 <<< DsfrFooter.vue
+
+</llm-exclude>
+
 <<< DsfrFooter.types.ts
 
 :::

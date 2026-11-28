@@ -57,13 +57,19 @@ Voici comment vous pourriez utiliser `DsfrInputGroup` :
 </Story>
 
 <<< docs-demo/DsfrInputGroupDemo.vue [Code de la démo]
+
 :::
 
 ## ⚙️ Code source du composant
 
 ::: code-group
 
+<llm-exclude>
+
 <<< DsfrInputGroup.vue
+
+</llm-exclude>
+
 <<< DsfrInput.types.ts
 
 :::

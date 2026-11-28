@@ -35,7 +35,12 @@ Ce composant est utilisé en interne dans DsfrFooter, il n’y a pas de raison d
 
 ::: code-group
 
+<llm-exclude>
+
 <<< DsfrFooterLinkList.vue
+
+</llm-exclude>
+
 <<< DsfrFooter.types.ts
 
 :::

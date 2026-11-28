@@ -1,3 +1,5 @@
+# Case à cocher - `DsfrCheckbox`
+
 ## 🌟 Introduction
 
 Les cases à cocher permettent à l’utilisateur de sélectionner une ou plusieurs options dans une liste. Elles sont utilisées pour effectuer des sélections multiples (de 0 à N éléments) ou bien pour permettre un choix binaire, lorsque l’utilisateur peut sélectionner ou désélectionner une seule option.
@@ -70,7 +72,12 @@ Les cases à cocher n’ont pas, nativement, de possibilité d’être en lectur
 
 ::: code-group
 
+<llm-exclude>
+
 <<< DsfrCheckbox.vue
+
+</llm-exclude>
+
 <<< DsfrCheckbox.types.ts
 
 :::

@@ -62,7 +62,12 @@ La liste déroulante fournit une liste d’option parmi lesquelles l’utilisate
 
 ::: code-group
 
+<llm-exclude>
+
 <<< DsfrSelect.vue
+
+</llm-exclude>
+
 <<< DsfrSelect.types.ts
 
 :::

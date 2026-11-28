@@ -165,6 +165,7 @@
     "vite-node": "^6.0.0",
     "vite-plugin-full-reload": "^1.2.0",
     "vitepress": "^1.6.4",
+    "vitepress-plugin-llms": "1.15.0",
     "vitest": "^4.1.10",
     "vue-demi": "^0.14.10",
     "vue-tsc": "^3.3.9"
@@ -257,7 +258,12 @@
           }
         }
       ],
-      "@semantic-release/changelog",
+      [
+        "@semantic-release/changelog",
+        {
+          "changelogTitle": "# Notes de version"
+        }
+      ],
       "@semantic-release/npm",
       [
         "@semantic-release/git",

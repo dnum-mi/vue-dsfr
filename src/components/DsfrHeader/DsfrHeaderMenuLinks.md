@@ -33,7 +33,12 @@ Ce composant est utilisé en interne dans DsfrHeader. Il n’y a pas de raison d
 
 ::: code-group
 
+<llm-exclude>
+
 <<< DsfrHeaderMenuLinks.vue
+
+</llm-exclude>
+
 <<< DsfrHeader.types.ts
 
 :::

@@ -44,6 +44,7 @@ Ceci va récupérer la préférence au niveau de l’OS de l’utilisateur et ap
 <<< docs-demo/UseSchemeDemo.vue [Code de la démo]
 
 <<< useScheme.ts
+
 :::
 
 <script setup lang="ts">

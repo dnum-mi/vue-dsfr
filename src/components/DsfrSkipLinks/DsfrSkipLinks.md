@@ -66,7 +66,12 @@ Aucun slot disponible pour ce composant.
 
 ::: code-group
 
+<llm-exclude>
+
 <<< DsfrSkipLinks.vue
+
+</llm-exclude>
+
 <<< DsfrSkipLinks.types.ts
 
 :::

@@ -55,7 +55,12 @@ Le `DsfrBadge` est le super-héros des petites étiquettes ! Ce composant Vue es
 
 <<< docs-demo/DsfrBadgeExample.vue [Code de la démo]
 
+<llm-exclude>
+
 <<< DsfrBadge.vue
+
+</llm-exclude>
+
 :::
 
 Voilà, le DsfrBadge est prêt à illuminer vos interfaces comme les lumières de la Tour Eiffel illuminent Paris la nuit. Utilisez-le pour mettre en avant ces petits détails qui font toute la différence. À vos badges, prêts, partez ! 🚀💡

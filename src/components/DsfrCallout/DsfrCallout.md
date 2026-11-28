@@ -1,3 +1,5 @@
+# Mise en avant - `DsfrCallout`
+
 ## 🌟 Introduction
 
 Le composant `DsfrCallout` est un composant Vue.js qui permet de créer des encadrés de mise en avant avec un titre, un contenu, une icône optionnelle, et un bouton configurable. Il est conçu pour s'intégrer harmonieusement dans les projets utilisant le Design System Français (DSFR), tout en offrant une grande flexibilité grâce à la personnalisation des éléments visuels.
@@ -39,13 +41,19 @@ Ce composant ne déclenche pas d'événements personnalisés.
 </Story>
 
 <<< docs-demo/DsfrCalloutDemo.vue [Code de la démo]
+
 :::
 
 ## ⚙️ Code source du composant
 
 ::: code-group
 
+<llm-exclude>
+
 <<< DsfrCallout.vue
+
+</llm-exclude>
+
 <<< DsfrCallout.types.ts
 
 :::

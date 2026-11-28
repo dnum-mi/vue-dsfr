@@ -66,9 +66,14 @@ Aucune prop n’est obligatoire
 
 ::: code-group
 
+<llm-exclude>
+
 <<< DsfrToggleSwitchGroup.vue
 
+</llm-exclude>
+
 <<< DsfrToggleSwitch.types.ts
+
 :::
 
 Et voilà ! Vous êtes prêt à ajouter une touche de sophistication à votre interface avec DsfrToggleSwitchGroup. Bonne création ! 🎨✨

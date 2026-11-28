@@ -17,6 +17,7 @@ Ce composable permet de gérer simplement les props de [DsfrTabs](/composants/Ds
 <<< docs-demo/UseTabsDemo.vue [Code de la démo]
 
 <<< useTabs.ts
+
 :::
 
 <script setup lang="ts">

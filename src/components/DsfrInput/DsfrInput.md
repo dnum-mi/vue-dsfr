@@ -83,13 +83,19 @@ Exemple simple d'utilisation de `DsfrInput` :
 </Story>
 
 <<< docs-demo/DsfrInputDemo.vue [Code de la démo]
+
 :::
 
 ## ⚙️ Code source du composant
 
 ::: code-group
 
+<llm-exclude>
+
 <<< DsfrInput.vue
+
+</llm-exclude>
+
 <<< DsfrInput.types.ts
 
 :::

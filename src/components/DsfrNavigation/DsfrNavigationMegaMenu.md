@@ -79,7 +79,12 @@ Exemple d'utilisation de `DsfrNavigationMegaMenu` dans une navigation :
 
 ::: code-group
 
+<llm-exclude>
+
 <<< DsfrNavigationMegaMenu.vue
+
+</llm-exclude>
+
 <<< DsfrNavigation.types.ts
 
 :::

@@ -126,9 +126,17 @@ la modale apparaît ici **en bas de l’écran** et avec les **boutons d’actio
 ## ⚙️ Code source du composant
 
 ::: code-group
+
+<llm-exclude>
+
 <<< DsfrModal.vue
+
+</llm-exclude>
+
 <<< DsfrModal.types.ts
+
 <<< ../DsfrButton/DsfrButton.types.ts
+
 :::
 
 <script setup lang="ts">
