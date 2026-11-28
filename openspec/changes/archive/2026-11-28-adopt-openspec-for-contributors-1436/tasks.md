@@ -25,7 +25,7 @@
 
 - [x] 4.1 Ajouter dans `docs/guide/guide-contributeur.md` une section « Quand utiliser OpenSpec » : obligatoire pour `feat` et breaking change, facultatif mais conseillé pour `fix`, `docs` et `chore`, annonce de l’extension prévue aux `fix` non triviaux ; vérifier qu’aucun autre fichier du dépôt ne recopie ce niveau d’obligation (`grep`)
 - [x] 4.2 Ajouter une section « Workflow OpenSpec » (issue → branche → change suffixé → apply → PR → archivage au dernier commit après la revue), avec l’exemple de ce change, et la règle de langue (contenu en français, titres structurels et `SHALL`/`MUST` en anglais)
-- [ ] 4.3 Compléter « Pré-requis » avec l’installation globale du CLI à la version épinglée, la consigne `pnpm exec openspec update` pour les mises à jour, et le cas Windows (activer `core.symlinks` avant de cloner, ou utiliser WSL) ; vérifier que la commande documentée s’exécute telle qu’écrite
+- [x] 4.3 Compléter « Pré-requis » avec l’installation globale du CLI à la version épinglée, la consigne `pnpm exec openspec update` pour les mises à jour, et le cas Windows (activer `core.symlinks` avant de cloner, ou utiliser WSL) ; vérifier que la commande documentée s’exécute telle qu’écrite
 - [x] 4.4 Remplacer le tableau « Commandes et prompts d’assistance » par un tableau des skills (projet et OpenSpec) avec la syntaxe de chaque agent (`/nom`, `$nom`) et le nouveau comportement de `create-issue`, mettre à jour le TL;DR, puis vérifier le rendu avec `pnpm docs:dev`
 - [x] 4.5 Mettre à jour le TL;DR de `README.md` avec un renvoi vers la section « Quand utiliser OpenSpec », sans recopier la règle
 
@@ -46,11 +46,11 @@
 - [x] 7.1 Ajouter le bloc « OpenSpec » à `.github/pull_request_template.md` (chemin du change, change archivé, renvoi au guide pour le niveau d’obligation)
 - [x] 7.2 Ajouter à `.github/workflows/run-tests.yml`, après l’installation des dépendances, les étapes `pnpm exec openspec validate --all --strict --no-interactive` et `pnpm exec openspec validate --archived`, et vérifier qu’elles passent en local
 - [x] 7.3 Créer un workflow de contrôle de présence du change (sur le modèle de `check-pr-linked-issue.yml`) : titre `feat` ou avec `!`, numéro d’issue tiré du suffixe de branche, recherche dans `openspec/changes/*-<n>` et `openspec/changes/archive/*-<n>`, `core.warning` avec un lien vers le guide ; regrouper la liste des types concernés et la sévérité en tête du script
-- [ ] 7.4 Vérifier le contrôle sur la PR de ce change : la validation passe, et aucun avertissement de présence n’est émis puisque la PR est de type `docs`
+- [x] 7.4 Vérifier le contrôle sur la PR de ce change : la validation passe, et aucun avertissement de présence n’est émis puisque la PR est de type `docs`
 
 ## 8. Vérification d’ensemble
 
-- [ ] 8.1 Sur un clone propre, suivre le guide contributeur pas à pas (`pnpm install`, pré-requis CLI), puis vérifier que les skills du projet et d’OpenSpec apparaissent une seule fois comme commandes dans Claude Code, Codex et GitHub Copilot
+- [x] 8.1 Sur un clone propre, suivre le guide contributeur pas à pas (`pnpm install`, pré-requis CLI), puis vérifier que les skills du projet et d’OpenSpec apparaissent une seule fois comme commandes dans Claude Code, Codex et GitHub Copilot
 - [x] 8.2 Lancer `pnpm lint` et `pnpm exec openspec validate --all --strict`, et vérifier que les deux passent
 
 ## Workflow follow-up
