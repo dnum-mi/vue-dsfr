@@ -88,3 +88,52 @@ jobs:
             else {
               core.warning(`⚠️ ${message}`)
             }
+
+  # Échoue tant que la PR ajoute ou modifie un change OpenSpec encore actif.
+  # Le change s’archive en dernier commit de la PR, une fois la revue terminée :
+  # ce contrôle est donc rouge pendant la revue, c’est attendu.
+  # Pour bloquer la fusion, le marquer comme obligatoire dans la protection de `develop`.
+  check-openspec-archived:
+    runs-on: ubuntu-latest
+    if: github.head_ref != 'develop' || github.base_ref != 'main'
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: Check that the OpenSpec changes of the PR are archived
+        uses: actions/github-script@v9
+        with:
+          script: |
+            const { execFileSync } = require('node:child_process')
+            const git = (...args) => execFileSync('git', args, { encoding: 'utf8' })
+
+            const pr = context.payload.pull_request
+            const baseSha = pr.base.sha
+            const headSha = pr.head.sha
+
+            // Dossiers de changes touchés par la PR (hors archive)
+            const touched = new Set(
+              git('diff', '--name-only', `${baseSha}...${headSha}`)
+                .split('\n')
+                .map(file => file.match(/^openspec\/changes\/([^/]+)\//))
+                .filter(match => match && match[1] !== 'archive')
+                .map(match => match[1]),
+            )
+
+            // Parmi eux, ceux qui sont encore actifs dans la tête de la PR
+            const active = [...touched].filter((name) => {
+              try {
+                git('cat-file', '-e', `${headSha}:openspec/changes/${name}`)
+                return true
+              }
+              catch {
+                return false
+              }
+            })
+
+            if (active.length === 0) {
+              core.info('✅ Aucun change OpenSpec actif dans cette PR : rien à archiver.')
+              return
+            }
+
+            core.setFailed(`❌ Change(s) OpenSpec encore actif(s) : ${active.join(', ')}. À archiver en dernier commit de la PR, une fois la revue terminée, avant fusion (/openspec-archive-change). Ce contrôle est rouge pendant la revue : c’est attendu. Voir https://vue-ds.fr/guide/guide-contributeur#workflow-openspec`)
