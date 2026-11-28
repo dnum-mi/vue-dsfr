@@ -122,6 +122,14 @@ export default antfu({
     },
   },
   {
+    // Textes en français (typographie avec espaces insécables) dans du YAML
+    files: ['openspec/config.yaml', '.github/workflows/check-openspec-change.yml'],
+    rules: {
+      'no-irregular-whitespace': 'off',
+      'yaml/no-irregular-whitespace': 'off',
+    },
+  },
+  {
     files: ['**/*.md', '**/*.md/**'],
     rules: {
       'import-x/order': 'off',
