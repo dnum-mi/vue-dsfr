@@ -98,6 +98,14 @@ issue #1450 --> branche feat/dsfr-stepper-links-1450
 5. **La PR** avec `/create-pr`, qui vérifie la présence du change et ajoute son chemin dans la description.
 6. **L’archivage**, une fois la revue terminée, en **dernier commit de la PR**, avec `/openspec-archive-change`. Les specs du change sont alors fusionnées dans `openspec/specs/`, et `develop` ne contient jamais de change terminé non archivé.
 
+::: warning Contrôle d’archivage
+
+Le contrôle `check-openspec-archived` échoue tant que la PR ajoute ou modifie un change encore actif dans `openspec/changes/`. Il est donc **rouge pendant toute la revue, et c’est attendu** : il repasse au vert avec le commit d’archivage. Il ne regarde que les changes touchés par la PR.
+
+Pour qu’il bloque réellement la fusion, un mainteneur doit le marquer comme vérification obligatoire : *Settings* → *Branches* (ou *Rules*) → règle de la branche `develop` → *Require status checks to pass before merging* → ajouter `check-openspec-archived`.
+
+:::
+
 Les artefacts sont rédigés **en français**, avec la typographie française du projet. Seuls les titres structurels d’OpenSpec (`## Why`, `### Requirement:`, `#### Scenario:`…) et les mots-clés `SHALL`/`MUST` restent en anglais, car le validateur les analyse. Ces règles sont dans `openspec/config.yaml`, que lisent toutes les skills OpenSpec.
 
 Exemple réel : le change [`adopt-openspec-for-contributors-1436`](https://github.com/dnum-mi/vue-dsfr/tree/develop/openspec/changes/archive), lié à l’issue [#1436](https://github.com/dnum-mi/vue-dsfr/issues/1436), qui a mis en place ce workflow.
