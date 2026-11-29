@@ -37,6 +37,9 @@ export default mergeConfig(viteConfig, defineConfig({
           configDir: path.join(import.meta.dirname, '.storybook'),
         }),
       ],
+      optimizeDeps: {
+        include: ['@iconify/vue/offline', 'p-debounce', 'vue-router'],
+      },
       test: {
         name: 'storybook',
         browser: {
