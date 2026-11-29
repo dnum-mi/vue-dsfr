@@ -342,7 +342,7 @@ export const PiedDePageAvecLogoOperateurEtListeDeLiens: Story = {
       padding: '1rem',
       height: '150px',
     },
-    operatorImgSrc: '.svg',
+    operatorImgSrc: '/cat.svg',
     operatorImgAlt: 'Logo opérateur',
   },
   render: (args) => ({
