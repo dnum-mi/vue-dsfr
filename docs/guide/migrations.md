@@ -1,5 +1,114 @@
 # Migrations
 
+## Migration vers 9.x (depuis 8.x)
+
+La seule rupture de compatibilité de la version 9 concerne le composant [`DsfrDataTable`](/composants/DsfrDataTable). Deux autres changements de ce composant modifient un comportement visible. Ils sont présentés ci-dessous, du plus au moins susceptible de vous concerner.
+
+### `DsfrDataTable` : identification des lignes (`rowKey`)
+
+En 8.x, la prop `rowKey` valait `0` par défaut. Pour des lignes-tableaux, cette valeur désignait par accident la **première colonne**. En 9.x, `rowKey` n’a plus de valeur par défaut. Sans `rowKey`, chaque ligne est identifiée par sa position.
+
+Vous êtes concerné si :
+
+- vous utilisez `selectable-rows` (et `v-model:selection`) **sans** `row-key` ;
+- vos tests de bout en bout ou vos sélecteurs CSS ciblent l’attribut `data-row-key` des lignes.
+
+| | 8.x | 9.x |
+| --- | --- | --- |
+| Sélection, sans `row-key` (lignes-tableaux, en-têtes en chaînes) | valeurs de la 1re colonne (`[1, 2]`) | position (`['row-0', 'row-1']`) |
+| Sélection, avec `row-key` | valeurs de la colonne `row-key` | inchangé |
+| `data-row-key`, sans `row-key` | `"1"`, `"2"`… | `"row-0"`, `"row-1"`… |
+| `data-row-key`, avec `row-key` | `"1"`, `"2"`… | valeurs de la colonne `row-key` |
+| « Tout sélectionner », sans `row-key` (en-têtes objets ou lignes-objets) | tableau de `undefined` (bug) | `['row-0', 'row-1'…]` |
+
+::: warning Une erreur silencieuse
+
+Si votre code envoie la sélection à une API, il reçoit désormais des `'row-0'`, `'row-1'`… au lieu des identifiants attendus, sans aucune erreur. Vérifiez chaque tableau qui utilise `selectable-rows`.
+
+:::
+
+Pour retrouver le comportement 8.x, indiquez explicitement la colonne qui identifie les lignes. La valeur de `row-key` est la **clé d’une colonne**, et sa forme dépend de vos données.
+
+Avec des lignes-tableaux et des en-têtes en chaînes, les clés de colonnes sont leurs positions, c’est-à-dire des **nombres** :
+
+```diff
+ <DsfrDataTable
+   v-model:selection="selection"
+   :headers-row="['ID', 'Nom', 'Email']"
+   :rows="[[1, 'John Doe', 'john.doe@gmail.com'], [2, 'Jane Doe', 'jane.doe@gmail.com']]"
+   selectable-rows
++  :row-key="0"
+ />
+```
+
+::: danger `:row-key="0"`, pas `row-key="0"`
+
+Sans les deux-points, `row-key="0"` passe la **chaîne** `'0'`, qui ne correspond à aucune clé de colonne (le **nombre** `0`). La sélection continue alors de contenir des `'row-N'`.
+
+:::
+
+Avec des en-têtes objets (`headersRow` ou `columns`) qui ont une `key`, ou des lignes-objets, utilisez cette clé :
+
+```diff
+ <DsfrDataTable
+   v-model:selection="selection"
+   :headers-row="[{ key: 'id', label: 'ID' }, { key: 'name', label: 'Nom' }]"
+   :rows="[{ id: 1, name: 'John Doe' }, { id: 2, name: 'Jane Doe' }]"
+   selectable-rows
++  row-key="id"
+ />
+```
+
+Pour un exemple complet, voir la [démo complexe](/composants/DsfrDataTable#exemple-complexe) (lignes-tableaux) et la [démo plus complexe](/composants/DsfrDataTable#exemple-plus-complexe) (lignes-objets). Toutes deux affichent la sélection en direct.
+
+Pour vos tests, ciblez la valeur de la colonne choisie (par exemple `[data-row-key="1"]` avec `row-key="id"`) plutôt qu’une position.
+
+### `DsfrDataTable` : copie des cellules au clavier
+
+En 8.x, toutes les cellules recevaient `tabindex="0"` et pouvaient être copiées avec `Ctrl+C`/`Cmd+C`. Sur un tableau de 10 lignes et 4 colonnes, cela ajoutait 40 arrêts de tabulation avant la suite de la page. En 9.x, la copie au clavier est désactivée par défaut.
+
+Vous êtes concerné si vos utilisateurs copient une cellule au clavier. Activez alors la prop `copyable-cells` :
+
+```diff
+ <DsfrDataTable
+   :headers-row="headers"
+   :rows="rows"
++  copyable-cells
+ />
+```
+
+Voir la section [Accessibilité](/composants/DsfrDataTable#accessibilite) de la page du composant.
+
+### `DsfrDataTable` : slot `#cell` (facultatif)
+
+Le slot `#cell` reçoit maintenant, en plus de `colKey` et `cell` :
+
+- `row` : la ligne source complète, y compris les champs qui ne sont pas affichés dans une colonne ;
+- `rowIndex` : la position de la ligne.
+
+Si vous dupliquiez un identifiant dans une colonne affichée, ou si vous le retrouviez à partir de la valeur de la cellule, pour construire un lien par exemple, vous pouvez utiliser `row` à la place :
+
+```vue
+<DsfrDataTable
+  :headers-row="[{ key: 'name', label: 'Nom' }, { key: 'email', label: 'Email' }]"
+  :rows="[{ id: 1, name: 'John Doe', email: 'john.doe@gmail.com' }]"
+>
+  <template #cell="{ colKey, cell, row }">
+    <a
+      v-if="colKey === 'name'"
+      :href="`/utilisateurs/${row.id}`"
+    >{{ cell }}</a>
+    <template v-else>
+      {{ cell }}
+    </template>
+  </template>
+</DsfrDataTable>
+```
+
+La [démo complexe](/composants/DsfrDataTable#exemple-complexe) construit ainsi un lien à partir de la première colonne de la ligne.
+
+Enfin, pour une cellule vide, `cell` vaut désormais `''` au lieu de l’objet de la ligne. Seul le code qui testait `typeof cell === 'object'` pour détecter une cellule vide est concerné.
+
 ## Migration vers 8.x (depuis 7.x)
 
 Avant la v8, certaines fonctions qui ne devaient pas être dans le bundle final l’étaient : `vueDsfrComponentResolver` et `vueDsfrAutoimportPreset`.
@@ -12,8 +121,8 @@ Voici ce qui doit être changé dans votre `vite.config.ts` (uniquement si vous 
  import {
    vueDsfrAutoimportPreset,
    vueDsfrComponentResolver,
--} from '@laruiss/vue-dsfr'
-+} from '@laruiss/vue-dsfr/meta'
+-} from '@gouvminint/vue-dsfr'
++} from '@gouvminint/vue-dsfr/meta'
 ```
 
 Et c’est tout ce que vous devrez changer.

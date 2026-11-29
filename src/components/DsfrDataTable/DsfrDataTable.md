@@ -13,6 +13,12 @@ Si vous avez des propositions, veuillez lancer une [**discussion**](https://gith
 
 :::
 
+::: tip Vous passez de la version 8 à la version 9 ?
+
+L’identification des lignes (`rowKey`), et donc les valeurs de la sélection, la copie des cellules au clavier et le slot `#cell` ont changé. Consultez la [migration vers 9.x](/guide/migrations#migration-vers-9-x-depuis-8-x).
+
+:::
+
 🏅 La documentation sur le tableau sur le [DSFR](https://www.systeme-de-design.gouv.fr/version-courante/fr/composants/tableau/)
 
 <VIcon name="vi-file-type-storybook" /> La story sur le tableau de données sur le storybook de [VueDsfr](https://storybook.vue-ds.fr/?path=/docs/composants-dsfrdatatable--docs)
@@ -44,7 +50,7 @@ La copie de cellule au clavier (`Ctrl+C`/`Cmd+C`) est désactivée par défaut :
 | `headersRow`                | `Array<string \| DsfrDataTableHeaderCellObject>`     | `[]`                     |             | Les en-têtes de votre tableau. Peut être remplacé par le slot `thead`. Mutuellement exclusif avec `columns` : fournir les deux en même temps lève une erreur. |
 | `columns`                   | `Array<DsfrDataTableColumn>`                         | `undefined`              |             | Tableau de colonnes définissant pour chacune : la clé (optionnelle), le libellé, les attributs HTML (optionnels), si la colonne est fixe (`fixed`: `true` ou `sm`, `md`, `lg`) et si les cellules doivent être des en-têtes de ligne. Mutuellement exclusif avec `headersRow`. |
 | `rows`                      | `T[]`                                                | `[]`                     |             | Les données de chaque rangée dans le tableau.                                                                                                |
-| `rowKey`                    | `string \| number`                                   | `undefined`              |             | Une clé unique pour chaque rangée, utilisée pour optimiser la mise à jour du DOM.                                                           |
+| `rowKey`                    | `string \| number`                                   | `undefined`              |             | Clé de la colonne dont la valeur identifie chaque ligne (par exemple `'id'`). Cette valeur sert de clé Vue et d’attribut `data-row-key` à la ligne, et c’est elle que contient `selection`. Pour des lignes-tableaux avec des en-têtes en chaînes, les clés de colonnes sont des nombres : écrivez `:row-key="0"`, pas `row-key="0"`. Sans `rowKey`, ou si aucune colonne ne correspond, la ligne est identifiée par sa position (`'row-0'`, `'row-1'`…). |
 | `topActionsRow`             | `string[]`                                           | `undefined`              |             | Actions affichées en haut du tableau.                                                                                                        |
 | `bottomActionsRow`          | `string[]`                                           | `undefined`              |             | Actions affichées en bas du tableau.                                                                                                        |
 | `selectableRows`            | `boolean`                                            | `false`                  |             | Si `true`, permet la sélection des lignes via des cases à cocher.                                                                            |
