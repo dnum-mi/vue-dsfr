@@ -1,5 +1,11 @@
 # Notes de version
 
+## [9.2.1](https://github.com/dnum-mi/vue-dsfr/compare/v9.2.0...v9.2.1) (2026-11-29)
+
+### 📚 Documentation
+
+* **DsfrDataTable:** 📝 documente la migration vers la version 9 ([e530448](https://github.com/dnum-mi/vue-dsfr/commit/e530448873b8095176f148576d7c3836dce84153)), closes [#cell](https://github.com/dnum-mi/vue-dsfr/issues/cell) [#cell](https://github.com/dnum-mi/vue-dsfr/issues/cell) [#cell](https://github.com/dnum-mi/vue-dsfr/issues/cell) [#1448](https://github.com/dnum-mi/vue-dsfr/issues/1448)
+
 ## [9.2.0](https://github.com/dnum-mi/vue-dsfr/compare/v9.1.0...v9.2.0) (2026-11-28)
 
 ### ✨ Nouvelles fonctionnalités
