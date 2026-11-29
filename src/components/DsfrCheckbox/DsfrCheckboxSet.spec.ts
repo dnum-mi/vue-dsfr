@@ -88,6 +88,28 @@ describe('DsfrCheckboxSet', () => {
     expect(input.checked).toBe(false)
   })
 
+  it('should pass indeterminate only to the option that sets it', () => {
+    const { getAllByRole } = render(DsfrCheckboxSet, {
+      global: {
+        components: {
+          VIcon,
+        },
+      },
+      props: {
+        options: [
+          { id: 'option-1', label: 'Option 1', name: 'option-1', value: 'option-1' },
+          { id: 'option-2', label: 'Option 2', name: 'option-2', value: 'option-2', indeterminate: true },
+          { id: 'option-3', label: 'Option 3', name: 'option-3', value: 'option-3' },
+        ],
+        modelValue: [],
+      },
+    })
+
+    const inputs = getAllByRole('checkbox') as HTMLInputElement[]
+
+    expect(inputs.map(input => input.indeterminate)).toEqual([false, true, false])
+  })
+
   it('should render a group of checkboxes in fieldset', async () => {
     // Given
     const firstLabelText = 'Premier label'
