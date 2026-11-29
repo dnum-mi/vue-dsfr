@@ -271,6 +271,22 @@ Deux solutions :
 
 - ou travailler depuis WSL.
 
+#### CGU du DSFR
+
+Depuis la version 1.15, `@gouvfr/dsfr` vérifie à l’installation que ses Conditions Générales d’Utilisation (CGU) ont été acceptées. Sans cela, `pnpm install` échoue avec un message du type `[NO_YML] Le DSFR n'est pas installé dans ce projet`.
+
+Chaque contributeur accepte lui-même les CGU, une fois, à la racine du dépôt cloné, avant le premier `pnpm install` :
+
+```shell
+pnpm create @gouvfr/dsfr
+```
+
+L’assistant présente les CGU et écrit un fichier `.dsfr.yml`. Ce fichier est ignoré par git : ne le commitez jamais, l’acceptation des CGU est personnelle. Vérifiez avec `git status` que l’assistant n’a pas modifié de fichier suivi, et annulez ces modifications le cas échéant.
+
+Si une montée de version du DSFR change la version des CGU, `pnpm install` échoue de nouveau : relancez l’assistant.
+
+Le dépôt autorise déjà le script de `@gouvfr/dsfr` (`allowBuilds` dans `pnpm-workspace.yaml`) : `pnpm approve-builds` est inutile. La CI utilise `DSFR_ACCEPT_LICENSE=1` ; cette variable n’est pas destinée à l’installation locale.
+
 ### Commandes de développement
 
 Une fois le projet cloné et les dépendances installées :
@@ -315,7 +331,7 @@ et **la fusion doit être demandée dans `develop`.**
 
 ### Structure du projet
 
-```t
+```text
 vue-dsfr/
 ├── src/
 │   ├── components/        # Composants DSFR (DsfrButton/, DsfrCard/, etc.)

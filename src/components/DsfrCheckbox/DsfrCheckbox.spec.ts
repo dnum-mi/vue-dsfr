@@ -76,4 +76,82 @@ describe('DsfrCheckbox', () => {
     expect(inputCheckBox.getAttribute('type')).toBe('checkbox')
     expect(inputCheckBox).toHaveAttribute('disabled')
   })
+
+  it('should render an indeterminate checkbox', () => {
+    // Given
+    const label = 'Check box label'
+
+    // When
+    const { getByRole } = render(CheckBox, {
+      global: {
+        components: {
+          VIcon,
+        },
+      },
+      props: {
+        value: 1,
+        label,
+        modelValue: false,
+        name: 'label-1',
+        indeterminate: true,
+      },
+    })
+
+    const input = getByRole('checkbox') as HTMLInputElement
+
+    // Then
+    expect(input.indeterminate).toBe(true)
+    expect(input.checked).toBe(false)
+  })
+
+  it('should not render an indeterminate checkbox without the indeterminate prop', () => {
+    // When
+    const { getByRole } = render(CheckBox, {
+      global: {
+        components: {
+          VIcon,
+        },
+      },
+      props: {
+        value: 1,
+        label: 'Case ordinaire',
+        modelValue: false,
+        name: 'label-2',
+      },
+    })
+
+    const input = getByRole('checkbox') as HTMLInputElement
+
+    // Then
+    expect(input.indeterminate).toBe(false)
+  })
+
+  it('should keep a selected checkbox checked and leave modelValue untouched when indeterminate', () => {
+    // Given
+    const modelValue = [1]
+
+    // When
+    const { getByRole, emitted } = render(CheckBox, {
+      global: {
+        components: {
+          VIcon,
+        },
+      },
+      props: {
+        value: 1,
+        label: 'Case cochée et indéterminée',
+        modelValue,
+        name: 'label-3',
+        indeterminate: true,
+      },
+    })
+
+    const input = getByRole('checkbox') as HTMLInputElement
+
+    // Then
+    expect(input.indeterminate).toBe(true)
+    expect(input.checked).toBe(true)
+    expect(modelValue).toEqual([1])
+    expect(emitted('update:modelValue')).toBeUndefined()
+  })
 })
