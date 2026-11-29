@@ -51,9 +51,13 @@ const selection = ref<string[]>([])
         </div>
       </template>
 
-      <template #cell="{ colKey, cell }">
+      <template #cell="{ colKey, cell, row }">
         <template v-if="colKey === 'email'">
           <a :href="`mailto:${cell as string}`">{{ cell }}</a>
+        </template>
+        <!-- `row` donne accès aux autres colonnes de la ligne : ici, l’identifiant de la 1re colonne -->
+        <template v-else-if="colKey === 'name'">
+          <a :href="`#utilisateur-${row[0]}`">{{ cell }}</a>
         </template>
         <template v-else>
           {{ cell }} <em>({{ colKey }})</em>
