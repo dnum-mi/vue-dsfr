@@ -1,5 +1,11 @@
 # Notes de version
 
+## [9.2.2](https://github.com/dnum-mi/vue-dsfr/compare/v9.2.1...v9.2.2) (2026-12-01)
+
+### 🐛 Corrections de bugs
+
+* **meta:** 🐛 corrige le CLI vue-dsfr-icons sous Windows ([eae6b3d](https://github.com/dnum-mi/vue-dsfr/commit/eae6b3d1d7435c7cafdb835758149a1a656c9b89)), closes [#1451](https://github.com/dnum-mi/vue-dsfr/issues/1451)
+
 ## [9.2.1](https://github.com/dnum-mi/vue-dsfr/compare/v9.2.0...v9.2.1) (2026-11-29)
 
 ### 📚 Documentation
