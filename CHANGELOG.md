@@ -1,5 +1,12 @@
 # Notes de version
 
+## [9.2.3](https://github.com/dnum-mi/vue-dsfr/compare/v9.2.2...v9.2.3) (2026-12-01)
+
+### 🐛 Corrections de bugs
+
+* **icons:** 🐛 corrige la génération sous Windows ([7ab06e1](https://github.com/dnum-mi/vue-dsfr/commit/7ab06e1a4a2c8d2640f0903ff261dec28736d41e)), closes [#1454](https://github.com/dnum-mi/vue-dsfr/issues/1454)
+* **meta:** 🐛 supprime l’avertissement DEP0190 de vue-dsfr-icons sous Windows ([1252c63](https://github.com/dnum-mi/vue-dsfr/commit/1252c63eaaa10fabfcd7ba78c7c62e234fc47c39)), closes [#1455](https://github.com/dnum-mi/vue-dsfr/issues/1455) [#1455](https://github.com/dnum-mi/vue-dsfr/issues/1455) [#1454](https://github.com/dnum-mi/vue-dsfr/issues/1454)
+
 ## [9.2.2](https://github.com/dnum-mi/vue-dsfr/compare/v9.2.1...v9.2.2) (2026-12-01)
 
 ### 🐛 Corrections de bugs
