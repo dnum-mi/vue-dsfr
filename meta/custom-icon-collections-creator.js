@@ -4,15 +4,17 @@ import childProcess from 'node:child_process'
 import fs from 'node:fs/promises'
 import path from 'node:path'
 import process from 'node:process'
+import { pathToFileURL } from 'node:url'
 import util from 'node:util'
 
 const execPromise = util.promisify(childProcess.exec)
+const execFilePromise = util.promisify(childProcess.execFile)
 
 /**
  * Filtre les icônes d'une collection en fonction d'une liste de noms.
  * @function
  *
- * @param {string} sourcePath - Chemin vers le fichier source
+ * @param {string | URL} sourcePath - Chemin (absolu ou relatif au répertoire courant) ou URL `file://` vers le fichier source
  * @param {string} targetPath - Chemin vers le fichier destination
  *
  * @returns {Promise<{ status: 'COULD_NOT_GET_COLLECTIONS_ERROR' | 'COULD_NOT_WRITE_FILE_ERROR' | 'COULD_NOT_LINT_FILE_ERROR', error: Error } | undefined>} Le résultat si une erreur est survenue, undefined sinon
@@ -52,7 +54,7 @@ export default collections`
   }
 
   try {
-    await runShellCommand(`npx eslint ${path.resolve(process.cwd(), targetPath)} --fix`)
+    await lintFile(path.resolve(process.cwd(), targetPath))
   } catch (error) {
     if (error instanceof Error) {
       return {
@@ -72,9 +74,31 @@ export default collections`
  */
 
 /**
+ * Convertit un chemin de fichier en spécificateur utilisable par `import()`.
+ *
+ * Le chargeur ESM de Node.js n’accepte que des URL : sous Windows, un chemin absolu
+ * comme `C:\projet\icones.mjs` est lu comme une URL au protocole `c:` et l’import échoue
+ * (`ERR_UNSUPPORTED_ESM_URL_SCHEME`). Une URL `file://` déjà formée est conservée telle quelle.
  * @function
  *
- * @param {string} sourcePath - Chemin vers le fichier source
+ * @param {string | URL} sourcePath - Chemin (absolu ou relatif au répertoire courant) ou URL `file://`
+ *
+ * @returns {string} L’URL `file://` du fichier
+ */
+function toImportSpecifier (sourcePath) {
+  if (sourcePath instanceof URL) {
+    return sourcePath.href
+  }
+  if (sourcePath.startsWith('file:')) {
+    return sourcePath
+  }
+  return pathToFileURL(path.resolve(process.cwd(), sourcePath)).href
+}
+
+/**
+ * @function
+ *
+ * @param {string | URL} sourcePath - Chemin ou URL `file://` vers le fichier source
  *
  * @returns {Promise<[Error] | [null, [import('@iconify/vue').IconifyJSON, string[]][]]>}
  */
@@ -83,7 +107,7 @@ async function getCollectionsToFilter (sourcePath) {
     /**
      * @type {[import('@iconify/vue').IconifyJSON, string[]][]}
      */
-    const collectionsToFilter = await import(sourcePath).then(({ collectionsToFilter }) => collectionsToFilter)
+    const collectionsToFilter = await import(toImportSpecifier(sourcePath)).then(({ collectionsToFilter }) => collectionsToFilter)
     return [null, collectionsToFilter]
   } catch (error) {
     if (error instanceof Error) {
@@ -130,6 +154,34 @@ export async function runShellCommand (command) {
     console.log(stdout)
   } catch (error) {
     console.error('Erreur d’exécution :', error)
+  }
+}
+
+/**
+ * Lance ESLint avec `--fix` sur un fichier.
+ *
+ * Le chemin est passé comme argument distinct (et non concaténé dans une commande shell)
+ * pour supporter les chemins contenant des espaces, fréquents sous Windows
+ * (`C:\Users\Prénom Nom\…`). Sous Windows, `npx` est un script `.cmd` qui ne peut être
+ * lancé qu’à travers le shell : le chemin y est alors entouré de guillemets.
+ * @function
+ *
+ * @param {string} filePath - Chemin absolu du fichier à linter
+ *
+ * @returns {Promise<void>} Rejetée si ESLint échoue
+ */
+async function lintFile (filePath) {
+  const isWindows = process.platform === 'win32'
+  const { stdout, stderr } = await execFilePromise(
+    isWindows ? 'npx.cmd' : 'npx',
+    ['eslint', isWindows ? `"${filePath}"` : filePath, '--fix'],
+    { shell: isWindows },
+  )
+  if (stderr) {
+    console.error(stderr)
+  }
+  if (stdout) {
+    console.log(stdout)
   }
 }
 
