@@ -162,8 +162,8 @@ export async function runShellCommand (command) {
  *
  * Le chemin est passé comme argument distinct (et non concaténé dans une commande shell)
  * pour supporter les chemins contenant des espaces, fréquents sous Windows
- * (`C:\Users\Prénom Nom\…`). Sous Windows, `npx` est un script `.cmd` qui ne peut être
- * lancé qu’à travers le shell : le chemin y est alors entouré de guillemets.
+ * (`C:\\Users\\Prénom Nom\\…`). Sous Windows, `npx` est un script `.cmd` qui ne peut être
+ * lancé qu’à travers le shell : le chemin doit donc y être entouré de guillemets.
  * @function
  *
  * @param {string} filePath - Chemin absolu du fichier à linter
