@@ -36,6 +36,7 @@ const resultMessages = {
   }
 
   if (result.status === 'COULD_NOT_LINT_FILE_ERROR') {
+    console.error(result.error)
     console.log(chalk.green('Les icônes ont été générées'))
     console.log(chalk.yellow(resultMessages[result.status]))
     return
