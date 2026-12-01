@@ -160,10 +160,11 @@ export async function runShellCommand (command) {
 /**
  * Lance ESLint avec `--fix` sur un fichier.
  *
- * Le chemin est passé comme argument distinct (et non concaténé dans une commande shell)
- * pour supporter les chemins contenant des espaces, fréquents sous Windows
- * (`C:\\Users\\Prénom Nom\\…`). Sous Windows, `npx` est un script `.cmd` qui ne peut être
- * lancé qu’à travers le shell : le chemin doit donc y être entouré de guillemets.
+ * Le chemin peut contenir des espaces, fréquents sous Windows (`C:\Users\Prénom Nom\…`).
+ * Sous macOS et Linux, il est passé comme argument distinct à `execFile`, sans shell.
+ * Sous Windows, `npx` est un script `.cmd` qui ne peut être lancé qu’à travers le shell :
+ * la commande est alors passée en une seule chaîne, avec le chemin entre guillemets
+ * (passer un tableau d’arguments avec `shell: true` déclenche l’avertissement DEP0190 de Node).
  * @function
  *
  * @param {string} filePath - Chemin absolu du fichier à linter
@@ -171,12 +172,9 @@ export async function runShellCommand (command) {
  * @returns {Promise<void>} Rejetée si ESLint échoue
  */
 async function lintFile (filePath) {
-  const isWindows = process.platform === 'win32'
-  const { stdout, stderr } = await execFilePromise(
-    isWindows ? 'npx.cmd' : 'npx',
-    ['eslint', isWindows ? `"${filePath}"` : filePath, '--fix'],
-    { shell: isWindows },
-  )
+  const { stdout, stderr } = process.platform === 'win32'
+    ? await execPromise(`npx eslint "${filePath}" --fix`)
+    : await execFilePromise('npx', ['eslint', filePath, '--fix'])
   if (stderr) {
     console.error(stderr)
   }

@@ -12,7 +12,7 @@ const program = new Command()
 
 program
   .requiredOption('-s, --source <filepath>', 'Chemin vers le fichier de tuples [IconifyJSON, string[]]')
-  .option('-t, --target <filepath>', 'Chemin vers le fichier destination (src/icons.ts par défaut)', 'src/icons.ts')
+  .option('-t, --target <filepath>', 'Chemin vers le fichier destination', 'src/icons.ts')
   .parse(process.argv)
 
 const options = program.opts()
