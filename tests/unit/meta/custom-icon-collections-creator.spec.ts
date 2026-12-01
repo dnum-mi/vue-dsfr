@@ -130,4 +130,24 @@ describe('createCustomCollectionFile', () => {
     expect(result?.status).toBe('COULD_NOT_LINT_FILE_ERROR')
     await expectGeneratedFile()
   })
+
+  it('entoure le chemin cible de guillemets sous Windows quand il contient des espaces', async () => {
+    const sourceWithSpaces = path.join(workDir, 'source avec espaces.mjs')
+    const targetWithSpaces = path.join(workDir, 'cible avec espaces.ts')
+    await writeFile(sourceWithSpaces, sourceCode)
+
+    await createCustomCollectionFile(sourceWithSpaces, targetWithSpaces)
+
+    expect(execFileMock).toHaveBeenCalledOnce()
+    const [file, args, options] = execFileMock.mock.calls[0]
+    if (process.platform === 'win32') {
+      expect(file).toBe('npx.cmd')
+      expect(args).toEqual(['eslint', `"${targetWithSpaces}"`, '--fix'])
+      expect(options).toEqual({ shell: true })
+    } else {
+      expect(file).toBe('npx')
+      expect(args).toEqual(['eslint', targetWithSpaces, '--fix'])
+      expect(options).toEqual({ shell: false })
+    }
+  })
 })
