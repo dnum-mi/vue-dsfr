@@ -10,12 +10,14 @@ import { createCustomCollectionFile } from '../../../meta/custom-icon-collection
 type ExecFileCallback = (error: ExecFileException | null, result: { stdout: string, stderr: string }) => void
 
 const execFileMock = vi.hoisted(() => vi.fn())
+const execMock = vi.hoisted(() => vi.fn())
 
 vi.mock('node:child_process', async (importOriginal) => {
   const original = await importOriginal<typeof import('node:child_process')>()
   return {
     ...original,
-    default: { ...original, execFile: execFileMock },
+    default: { ...original, exec: execMock, execFile: execFileMock },
+    exec: execMock,
     execFile: execFileMock,
   }
 })
@@ -45,6 +47,7 @@ describe('createCustomCollectionFile', () => {
   let workDir: string
   let sourcePath: string
   let targetPath: string
+  const originalPlatform = process.platform
 
   beforeEach(async () => {
     await mkdir(tmpRoot, { recursive: true })
@@ -53,12 +56,17 @@ describe('createCustomCollectionFile', () => {
     targetPath = path.join(workDir, 'icones.ts')
     await writeFile(sourcePath, sourceCode)
     execFileMock.mockReset()
-    execFileMock.mockImplementation((_file: string, _args: string[], _options: object, callback: ExecFileCallback) => {
+    execFileMock.mockImplementation((_file: string, _args: string[], callback: ExecFileCallback) => {
+      callback(null, { stdout: '', stderr: '' })
+    })
+    execMock.mockReset()
+    execMock.mockImplementation((_command: string, callback: ExecFileCallback) => {
       callback(null, { stdout: '', stderr: '' })
     })
   })
 
   afterEach(async () => {
+    Object.defineProperty(process, 'platform', { value: originalPlatform })
     await rm(workDir, { recursive: true, force: true })
   })
 
@@ -104,24 +112,31 @@ describe('createCustomCollectionFile', () => {
     expect(execFileMock).not.toHaveBeenCalled()
   })
 
-  it('passe le chemin cible à ESLint comme un argument unique, même avec des espaces', async () => {
+  it('passe le chemin cible à ESLint comme un argument unique, sans shell, sous macOS et Linux', async () => {
+    Object.defineProperty(process, 'platform', { value: 'linux' })
+
     await createCustomCollectionFile(sourcePath, targetPath)
 
+    expect(execMock).not.toHaveBeenCalled()
     expect(execFileMock).toHaveBeenCalledOnce()
-    const [file, args, options] = execFileMock.mock.calls[0]
-    if (process.platform === 'win32') {
-      expect(file).toBe('npx.cmd')
-      expect(args).toEqual(['eslint', `"${targetPath}"`, '--fix'])
-      expect(options).toEqual({ shell: true })
-    } else {
-      expect(file).toBe('npx')
-      expect(args).toEqual(['eslint', targetPath, '--fix'])
-      expect(options).toEqual({ shell: false })
-    }
+    const [file, args] = execFileMock.mock.calls[0]
+    expect(file).toBe('npx')
+    expect(args).toEqual(['eslint', targetPath, '--fix'])
+  })
+
+  it('passe une commande unique avec le chemin cible entre guillemets sous Windows', async () => {
+    Object.defineProperty(process, 'platform', { value: 'win32' })
+
+    await createCustomCollectionFile(sourcePath, targetPath)
+
+    expect(execFileMock).not.toHaveBeenCalled()
+    expect(execMock).toHaveBeenCalledOnce()
+    expect(execMock.mock.calls[0][0]).toBe(`npx eslint "${targetPath}" --fix`)
   })
 
   it('renvoie COULD_NOT_LINT_FILE_ERROR si ESLint échoue, après avoir écrit le fichier', async () => {
-    execFileMock.mockImplementation((_file: string, _args: string[], _options: object, callback: ExecFileCallback) => {
+    Object.defineProperty(process, 'platform', { value: 'linux' })
+    execFileMock.mockImplementation((_file: string, _args: string[], callback: ExecFileCallback) => {
       callback(new Error('eslint introuvable'), { stdout: '', stderr: '' })
     })
 
