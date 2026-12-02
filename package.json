@@ -21,15 +21,14 @@
         "default": "./dist/vue-dsfr.js"
       }
     },
-    "./dist/vue-dsfr.css": {
-      "import": "./dist/vue-dsfr.css"
-    },
+    "./dist/vue-dsfr.css": "./dist/vue-dsfr.css",
     "./meta": {
       "types": "./meta-dts/index.d.ts",
       "import": "./meta/index.js"
     },
     "./styles": {
-      "import": "./dist/vue-dsfr.css"
+      "types": "./styles.d.ts",
+      "default": "./dist/vue-dsfr.css"
     }
   },
   "main": "./dist/vue-dsfr.umd.cjs",
@@ -45,6 +44,7 @@
     "lib",
     "meta",
     "meta-dts",
+    "styles.d.ts",
     "types"
   ],
   "engines": {
