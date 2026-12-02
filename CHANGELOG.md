@@ -1,5 +1,11 @@
 # Notes de version
 
+## [9.2.4](https://github.com/dnum-mi/vue-dsfr/compare/v9.2.3...v9.2.4) (2026-12-02)
+
+### 🐛 Corrections de bugs
+
+* 🐛 déclare les types de l’export @gouvminint/vue-dsfr/styles ([6de10a1](https://github.com/dnum-mi/vue-dsfr/commit/6de10a148fc96378b0ad60d4104855dec52ac503)), closes [#1458](https://github.com/dnum-mi/vue-dsfr/issues/1458)
+
 ## [9.2.3](https://github.com/dnum-mi/vue-dsfr/compare/v9.2.2...v9.2.3) (2026-12-01)
 
 ### 🐛 Corrections de bugs
