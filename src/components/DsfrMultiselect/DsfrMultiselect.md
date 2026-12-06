@@ -25,8 +25,8 @@ La liste déroulante fournit une liste d’option parmi lesquelles l’utilisate
 
      Une section de formulaire (fieldset) contenant :
 
-     6. Une légende - Optionnelle (qui peut être masquée à l’écran - prop `legend` ou slot `legend`)
-     7. Une description du groupe - Optionnelle (qui peut être masquée à l’écran)
+     6. Une légende - Optionnelle (qui peut être masquée à l’écran - prop `legend` ou slot `legend`, et prop `legendVisible`)
+     7. Une description du groupe - Optionnelle, affichée seulement avec une légende (qui peut être masquée à l’écran - props `legendHint` et `legendHintVisible`)
      8. Une liste d’options - Obligatoire (prop `options`)
 
 | nom                | type                                  | défaut                                        | obligatoire | Description                                                                   |
@@ -37,7 +37,10 @@ La liste déroulante fournit une liste d’option parmi lesquelles l’utilisate
 | `label`            | *`string`*                            |                                               | ✅          | Le libellé de l'input.                                                        |
 | `labelVisible`     | *`boolean`*                           | `true`                                        |             | Gére l'affichage du label ou non.                                             |
 | `labelClass`       | *`string`*                            | `''`                                          |             | Classe personnalisée pour le style du libellé.                                |
-| `legend`           | *`string`*                            | `''`                                          |             | Texte de legend.                                                              |
+| `legend`           | *`string`*                            | `''`                                          |             | Légende du groupe d’options.                                                  |
+| `legendHint`       | *`string`*                            | `''`                                          |             | Description du groupe d’options, affichée sous la légende (nécessite une légende). |
+| `legendVisible`    | *`boolean`*                           | `true`                                        |             | Affiche la légende à l’écran. À `false`, elle reste lue par les lecteurs d’écran. |
+| `legendHintVisible`| *`boolean`*                           | `true`                                        |             | Affiche la description du groupe à l’écran. À `false`, elle reste lue par les lecteurs d’écran. |
 | `hint`             | *`string`*                            | `''`                                          |             | Texte d'indice pour guider l'utilisateur.                                     |
 | `successMessage`   | *`string`*                            | `''`                                          |             | Message de validation à afficher en dessous du select.                        |
 | `errorMessage`     | *`string`*                            | `''`                                          |             | Message d'erreur à afficher en dessous du select.                             |
@@ -49,6 +52,7 @@ La liste déroulante fournit une liste d’option parmi lesquelles l’utilisate
 | `labelKey`         | *`keyof T`*                           | `label`                                       |             | Voir ci dessous.                                                              |
 | `filteringKeys`    | *`(keyof T)[]`*                       | `['label']`                                   |             | Voir ci dessous.                                                              |
 | `maxOverflowHeight`| *`CSSStyleDeclaration['maxHeight']`*  | `'400px'`                                     |             | Taille maximum du dropdown.                                                   |
+| `wrapperClass`     | *`string`*                            | `''`                                          |             | Classe(s) du conteneur `div.fr-select-group`. Les attributs comme `class` vont au bouton. |
 
 ## ⚠️ Cas particuliers
 
@@ -107,7 +111,7 @@ Si DsfrMultiselect est placé dans une iframe, il n'aura pas accès aux clics ex
 | `required-tip`     |                                                | Permet de changer le required-tip.                                      |
 | `hint`             |                                                | Permet de changer le hint.                                              |
 | `button-label`     |                                                | Permet de changer le label du bouton.                                   |
-| `legend`           |                                                | Permet de changer la legend du bouton.                                  |
+| `legend`           |                                                | Contenu de la légende du groupe d’options, rendu dans la `<legend>` (remplace la prop `legend`). |
 | `checkbox-label`   | *`(props: { option: T \| string \| number })`* | Permet de changer le label des checkboxs.                               |
 | `no-results`       |                                                | Permet de changer l'affichage lorsque la recherche donne aucun élément. |
 

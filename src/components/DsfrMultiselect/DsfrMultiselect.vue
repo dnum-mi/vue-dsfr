@@ -25,6 +25,10 @@ const props = withDefaults(
     labelClass: '',
     hint: '',
     legend: '',
+    legendHint: '',
+    legendVisible: true,
+    legendHintVisible: true,
+    wrapperClass: '',
     id: () => useRandomId('multiselect'),
     buttonLabel: '',
     selectAll: false,
@@ -369,7 +373,7 @@ const finalLabelClass = computed(() => [
 <template>
   <div
     class="fr-select-group"
-    :class="{ [`fr-select-group--${messageType}`]: message }"
+    :class="[{ [`fr-select-group--${messageType}`]: message }, wrapperClass]"
   >
     <label
       :class="finalLabelClass"
@@ -484,10 +488,19 @@ const finalLabelClass = computed(() => [
         :id="`${props.id}-checkboxes`"
         class="fr-multiselect__collapse__fieldset"
         :style="{ '--maxOverflowHeight': `${props.maxOverflowHeight}` }"
-        :legend="props.legend"
         :legend-id="`${props.id}-checkboxes-legend`"
+        :hint="props.legendHint"
+        :hint-class="props.legendHintVisible ? '' : 'fr-sr-only'"
       >
-        <slot name="legend" />
+        <!-- Légende dans un span masquable seul : masquer la <legend> masquerait aussi la description qu’elle contient -->
+        <template
+          v-if="props.legend || $slots.legend"
+          #legend
+        >
+          <span :class="{ 'fr-sr-only': !props.legendVisible }">
+            <slot name="legend">{{ props.legend }}</slot>
+          </span>
+        </template>
         <div
           v-for="option in filteredOptions"
           :key="`${generateId(option as T, id, props.idKey)}-checkbox`"
