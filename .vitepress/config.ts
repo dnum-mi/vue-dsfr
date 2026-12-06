@@ -160,6 +160,10 @@ const composants = [
     link: '/composants/DsfrConsent.md',
   },
   {
+    text: 'DsfrContainer',
+    link: '/composants/DsfrContainer.md',
+  },
+  {
     text: 'DsfrDataTable',
     link: '/composants/DsfrDataTable.md',
   },
@@ -220,6 +224,10 @@ const composants = [
         link: '/composants/DsfrFranceConnect.md',
       },
     ],
+  },
+  {
+    text: 'DsfrGrid',
+    link: '/composants/DsfrGrid.md',
   },
   {
     text: 'DsfrHeader',
