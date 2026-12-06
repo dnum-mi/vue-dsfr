@@ -1,4 +1,8 @@
-# Liste déroulante enrichie - `DsfrMultiselect`
+# Liste déroulante riche - `DsfrMultiselect`
+
+::: warning Composant bêta du DSFR
+`DsfrMultiselect` implémente la « Liste déroulante riche » du DSFR, un composant **en version bêta**. Le DSFR ne le fournit qu’en maquettes, sans code, et précise que son design et ses fonctionnalités peuvent encore évoluer. Ce composant pourra donc changer pour suivre les évolutions du DSFR.
+:::
 
 ## 🌟 Introduction
 
@@ -6,7 +10,7 @@ Le `DsfrMultiselect` est un composant Vue permettant à un utilisateur de choisi
 
 La liste déroulante fournit une liste d’option parmi lesquelles l’utilisateur peut choisir. L'utilisateur peut filtrer cette liste et utiliser un bouton pour sélectionner/déselectionner tous les éléments visibles
 
-🏅 La documentation sur **liste déroulante riche** sur le [DSFR](https://www.systeme-de-design.gouv.fr/composants-et-modeles/composants-beta/liste-deroulante-riche)
+🏅 La documentation sur la **liste déroulante riche** (bêta) sur le [DSFR](https://www.systeme-de-design.gouv.fr/version-courante/fr/composants/liste-deroulante-riche)
 
 ## 📐 Structure
 
