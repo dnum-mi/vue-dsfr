@@ -12,6 +12,12 @@ import DsfrInput from '../DsfrInput/DsfrInput.vue'
 
 import { useRandomId } from '@/utils/random-utils'
 
+defineOptions({
+  // Les attributs (`class`, `name`, `disabled`, `data-*`, `aria-*`…) ne vont qu’au bouton,
+  // et non plus aussi au conteneur `fr-select-group`
+  inheritAttrs: false,
+})
+
 const props = withDefaults(
   defineProps<DsfrMultiSelectProps<T>>(),
   {
