@@ -83,6 +83,12 @@ Le storybook est toujours disponible [ici](https://storybook.vue-ds.fr)
 - [DsfrSelect](./composants/DsfrSelect)
 - [DsfrToggleSwitch](./composants/DsfrToggleSwitch)
 
+## Grille et mise en page
+
+- [DsfrContainer](./composants/DsfrContainer)
+- [DsfrGrid](./composants/DsfrGrid)
+- [DsfrGridItem](./composants/DsfrGrid)
+
 ## Icône
 
 - [VIcon](./composants/VIcon)
