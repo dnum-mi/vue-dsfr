@@ -80,6 +80,10 @@ const guideItems = [
 
 const composables = [
   {
+    text: 'useAutocompleteSearch',
+    link: '/composables/useAutocompleteSearch.md',
+  },
+  {
     text: 'useScheme',
     link: '/composables/useScheme.md',
   },
@@ -97,6 +101,10 @@ const recipes = [
   {
     text: 'Bouton dans header',
     link: '/recettes/bouton-dans-header.md',
+  },
+  {
+    text: 'Champ avec suggestions',
+    link: '/recettes/autocompletion.md',
   },
 ]
 
@@ -478,6 +486,16 @@ const composants = [
   {
     text: 'VIcon',
     link: '/composants/VIcon.md',
+  },
+  {
+    // Composants qui ne font pas partie du DSFR (préfixe `Edsfr`)
+    text: 'Composants complémentaires (hors DSFR)',
+    items: [
+      {
+        text: 'EdsfrAutocomplete',
+        link: '/composants/EdsfrAutocomplete.md',
+      },
+    ],
   },
 ]
 

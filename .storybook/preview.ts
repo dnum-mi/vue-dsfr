@@ -77,7 +77,7 @@ const preview: Preview = {
     options: {
       storySort: {
         method: 'alphabetical',
-        order: ['Docs', 'Fondamentaux', 'Composables', 'Composants'],
+        order: ['Docs', 'Fondamentaux', 'Composables', 'Composants', 'Composants complémentaires'],
       },
     },
 

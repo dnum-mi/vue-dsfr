@@ -186,3 +186,9 @@ Conseillé pour des tableaux simples :
 
 - [DsfrFileDownload](./composants/DsfrFileDownload)
 - [DsfrFileDownloadList](./composants/DsfrFileDownload)
+
+## Composants complémentaires (hors DSFR)
+
+Ces composants ne font pas partie du DSFR : ce sont des compléments de VueDsfr, qui reprennent ses styles et ses règles d’accessibilité. Leur nom commence par `Edsfr`.
+
+- [EdsfrAutocomplete](./composants/EdsfrAutocomplete) (Champ avec suggestions)
