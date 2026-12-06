@@ -1,5 +1,11 @@
 # Notes de version
 
+## [9.3.0](https://github.com/dnum-mi/vue-dsfr/compare/v9.2.4...v9.3.0) (2026-12-06)
+
+### ✨ Nouvelles fonctionnalités
+
+* ✨ ajoute les composants DsfrContainer, DsfrGrid et DsfrGridItem ([86c4900](https://github.com/dnum-mi/vue-dsfr/commit/86c4900b6f6420d3e935b66ad9eb3b2a088f04dc)), closes [#1461](https://github.com/dnum-mi/vue-dsfr/issues/1461)
+
 ## [9.2.4](https://github.com/dnum-mi/vue-dsfr/compare/v9.2.3...v9.2.4) (2026-12-02)
 
 ### 🐛 Corrections de bugs
