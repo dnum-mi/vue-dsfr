@@ -66,6 +66,8 @@ Pour l'utilisation d'objets comme props, il peut être nécessaire de renseigner
 
 Toutes les props passées à `<DsfrMultiselect>` dans une template et qui ne sont pas définies dans les props seront passées à la balise `<button>` native du composant (cf. [Attributs implicitement déclarés (Fallthrough attributes)](https://fr.vuejs.org/guide/components/attrs.html) de la documentation officielle de Vue.js.). Comme par exemple `readonly`.
 
+C’est aussi le cas de `class` et de `style`, qui s’appliquent au bouton et non au conteneur `fr-select-group`. Aucun attribut n’est appliqué au conteneur.
+
 Voici une liste non-exhaustive:
 
 - `name`

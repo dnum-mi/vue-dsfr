@@ -268,6 +268,24 @@ describe('DsfrMultiselect', () => {
       expect(button.getAttribute('aria-describedby')).toBe(messageId)
     })
 
+    it('ne transmet les attributs, class compris, qu’au bouton', () => {
+      const { getByRole, container } = render(DsfrMultiselect, {
+        props: { label: 'Noms', modelValue: [], options, class: 'ma-classe', name: 'noms', disabled: true, 'data-testid': 'multiselect' },
+      })
+
+      const root = container.firstElementChild as HTMLElement
+      const button = getByRole('button')
+      expect(button).toHaveClass('fr-select', 'ma-classe')
+      expect(button).toHaveAttribute('name', 'noms')
+      expect(button).toBeDisabled()
+      expect(button).toHaveAttribute('data-testid', 'multiselect')
+      expect(root).toHaveClass('fr-select-group')
+      expect(root).not.toHaveClass('ma-classe')
+      for (const attribute of ['name', 'disabled', 'data-testid', 'aria-describedby']) {
+        expect(root).not.toHaveAttribute(attribute)
+      }
+    })
+
     it('rend le focus au bouton après Échap depuis la liste', async () => {
       const { getByRole, getAllByRole } = render(DsfrMultiselect, {
         props: { label: 'Noms', modelValue: [], options },
