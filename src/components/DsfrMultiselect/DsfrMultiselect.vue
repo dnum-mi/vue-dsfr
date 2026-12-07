@@ -12,6 +12,12 @@ import DsfrInput from '../DsfrInput/DsfrInput.vue'
 
 import { useRandomId } from '@/utils/random-utils'
 
+defineOptions({
+  // Les attributs (`class`, `name`, `disabled`, `data-*`, `aria-*`…) ne vont qu’au bouton,
+  // et non plus aussi au conteneur `fr-select-group`
+  inheritAttrs: false,
+})
+
 const props = withDefaults(
   defineProps<DsfrMultiSelectProps<T>>(),
   {
@@ -19,6 +25,10 @@ const props = withDefaults(
     labelClass: '',
     hint: '',
     legend: '',
+    legendHint: '',
+    legendVisible: true,
+    legendHintVisible: true,
+    wrapperClass: '',
     id: () => useRandomId('multiselect'),
     buttonLabel: '',
     selectAll: false,
@@ -119,6 +129,17 @@ const message = computed(() => {
 const messageType = computed(() => {
   return props.errorMessage ? 'error' : 'valid'
 })
+// Identifiant dérivé de `id` : unique même avec plusieurs multiselects dans la page
+const messageId = computed(() => message.value ? `${props.id}-${messageType.value}-message` : undefined)
+
+/**
+ * Description du bouton : `aria-describedby` transmis par le parent, puis le message.
+ * Appelée pendant le rendu, car la documentation de Vue ne garantit pas la réactivité
+ * de `$attrs` dans un `computed`.
+ */
+function getButtonDescribedBy (attrsDescribedBy: unknown): string | undefined {
+  return [attrsDescribedBy, messageId.value].filter(Boolean).join(' ') || undefined
+}
 
 const observations: (() => void)[] = []
 
@@ -138,7 +159,12 @@ const searchInput = ref('')
 
 function handleKeyDownEscape (event: KeyboardEvent) {
   if (event.key === 'Escape') {
+    // Sans cela, le focus se perd quand le contenu de la liste est retiré du DOM
+    const wasFocusInList = !!collapse.value?.contains(document.activeElement)
     close()
+    if (wasFocusInList) {
+      host.value?.$el.focus()
+    }
   }
 }
 
@@ -230,6 +256,18 @@ const filteredOptions = computed(() =>
     return `${option}`.toLowerCase().includes(searchInput.value.toLowerCase())
   }),
 )
+
+// Annonce du résultat du filtrage, sans relire toute la liste
+const searchStatus = computed(() => {
+  if (!props.search || !searchInput.value) {
+    return ''
+  }
+  const count = filteredOptions.value.length
+  if (count === 0) {
+    return 'Pas de résultat'
+  }
+  return `${count} résultat${count > 1 ? 's' : ''}`
+})
 
 const isAllSelected = computed(() => {
   if (props.modelValue.length < filteredOptions.value.length) {
@@ -326,7 +364,8 @@ const defaultButtonLabel = computed(() => {
 
 const finalLabelClass = computed(() => [
   'fr-label',
-  { invisible: !props.labelVisible },
+  // Masqué visuellement mais lu par les lecteurs d’écran
+  { 'fr-sr-only': !props.labelVisible },
   props.labelClass,
 ])
 </script>
@@ -334,7 +373,7 @@ const finalLabelClass = computed(() => [
 <template>
   <div
     class="fr-select-group"
-    :class="{ [`fr-select-group--${messageType}`]: message }"
+    :class="[{ [`fr-select-group--${messageType}`]: message }, wrapperClass]"
   >
     <label
       :class="finalLabelClass"
@@ -366,6 +405,7 @@ const finalLabelClass = computed(() => [
       class="fr-select fr-multiselect"
       :aria-expanded="expanded"
       :aria-controls="`${props.id}-collapse`"
+      :aria-describedby="getButtonDescribedBy($attrs['aria-describedby'])"
       :class="{
         'fr-multiselect--is-open': expanded,
         [`fr-select--${messageType}`]: message,
@@ -430,7 +470,6 @@ const finalLabelClass = computed(() => [
             v-model="searchInput"
             :aria-describedby="`${props.id}-text-hint`"
             :aria-controls="`${props.id}-checkboxes`"
-            aria-live="polite"
             placeholder="Rechercher"
             type="text"
             @keydown.down="handleFocusFirstCheckbox"
@@ -438,20 +477,30 @@ const finalLabelClass = computed(() => [
             @keydown.tab="handleFocusPreviousElement"
           />
         </div>
-        <div
-          class="fr-messages-group"
-          aria-live="assertive"
-        />
       </div>
+      <p
+        class="fr-sr-only"
+        role="status"
+      >
+        {{ searchStatus }}
+      </p>
       <DsfrFieldset
         :id="`${props.id}-checkboxes`"
         class="fr-multiselect__collapse__fieldset"
-        aria-live="polite"
         :style="{ '--maxOverflowHeight': `${props.maxOverflowHeight}` }"
-        :legend="props.legend"
         :legend-id="`${props.id}-checkboxes-legend`"
+        :hint="props.legendHint"
+        :hint-class="props.legendHintVisible ? '' : 'fr-sr-only'"
       >
-        <slot name="legend" />
+        <!-- Légende dans un span masquable seul : masquer la <legend> masquerait aussi la description qu’elle contient -->
+        <template
+          v-if="props.legend || $slots.legend"
+          #legend
+        >
+          <span :class="{ 'fr-sr-only': !props.legendVisible }">
+            <slot name="legend">{{ props.legend }}</slot>
+          </span>
+        </template>
         <div
           v-for="option in filteredOptions"
           :key="`${generateId(option as T, id, props.idKey)}-checkbox`"
@@ -491,7 +540,7 @@ const finalLabelClass = computed(() => [
     </div>
     <p
       v-if="message"
-      :id="`select-${messageType}-desc-${messageType}`"
+      :id="messageId"
       :class="`fr-${messageType}-text`"
     >
       {{ message }}

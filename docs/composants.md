@@ -76,7 +76,7 @@ Le storybook est toujours disponible [ici](https://storybook.vue-ds.fr)
 - [DsfrFileUpload](./composants/DsfrFileUpload)
 - [DsfrInput](./composants/DsfrInput)
 - [DsfrInputGroup](./composants/DsfrInputGroup)
-- [DsfrMultiselect](./composants/DsfrMultiselect)
+- [DsfrMultiselect](./composants/DsfrMultiselect) (Liste déroulante riche, bêta)
 - [DsfrRadioButton](./composants/DsfrRadioButton)
 - [DsfrRadioButtonSet](./composants/DsfrRadioButtonSet)
 - [DsfrRange](./composants/DsfrRange)
@@ -186,3 +186,9 @@ Conseillé pour des tableaux simples :
 
 - [DsfrFileDownload](./composants/DsfrFileDownload)
 - [DsfrFileDownloadList](./composants/DsfrFileDownload)
+
+## Composants complémentaires (hors DSFR)
+
+Ces composants ne font pas partie du DSFR : ce sont des compléments de VueDsfr, qui reprennent ses styles et ses règles d’accessibilité. Leur nom commence par `Edsfr`.
+
+- [EdsfrAutocomplete](./composants/EdsfrAutocomplete) (Champ avec suggestions)

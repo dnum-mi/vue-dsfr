@@ -1,4 +1,8 @@
-# Liste déroulante enrichie - `DsfrMultiselect`
+# Liste déroulante riche - `DsfrMultiselect`
+
+::: warning Composant bêta du DSFR
+`DsfrMultiselect` implémente la « Liste déroulante riche » du DSFR, un composant **en version bêta**. Le DSFR ne le fournit qu’en maquettes, sans code, et précise que son design et ses fonctionnalités peuvent encore évoluer. Ce composant pourra donc changer pour suivre les évolutions du DSFR.
+:::
 
 ## 🌟 Introduction
 
@@ -6,7 +10,7 @@ Le `DsfrMultiselect` est un composant Vue permettant à un utilisateur de choisi
 
 La liste déroulante fournit une liste d’option parmi lesquelles l’utilisateur peut choisir. L'utilisateur peut filtrer cette liste et utiliser un bouton pour sélectionner/déselectionner tous les éléments visibles
 
-🏅 La documentation sur **liste déroulante riche** sur le [DSFR](https://www.systeme-de-design.gouv.fr/composants-et-modeles/composants-beta/liste-deroulante-riche)
+🏅 La documentation sur la **liste déroulante riche** (bêta) sur le [DSFR](https://www.systeme-de-design.gouv.fr/version-courante/fr/composants/liste-deroulante-riche)
 
 ## 📐 Structure
 
@@ -21,8 +25,8 @@ La liste déroulante fournit une liste d’option parmi lesquelles l’utilisate
 
      Une section de formulaire (fieldset) contenant :
 
-     6. Une légende - Optionnelle (qui peut être masquée à l’écran - prop `legend` ou slot `legend`)
-     7. Une description du groupe - Optionnelle (qui peut être masquée à l’écran)
+     6. Une légende - Optionnelle (qui peut être masquée à l’écran - prop `legend` ou slot `legend`, et prop `legendVisible`)
+     7. Une description du groupe - Optionnelle, affichée seulement avec une légende (qui peut être masquée à l’écran - props `legendHint` et `legendHintVisible`)
      8. Une liste d’options - Obligatoire (prop `options`)
 
 | nom                | type                                  | défaut                                        | obligatoire | Description                                                                   |
@@ -33,7 +37,10 @@ La liste déroulante fournit une liste d’option parmi lesquelles l’utilisate
 | `label`            | *`string`*                            |                                               | ✅          | Le libellé de l'input.                                                        |
 | `labelVisible`     | *`boolean`*                           | `true`                                        |             | Gére l'affichage du label ou non.                                             |
 | `labelClass`       | *`string`*                            | `''`                                          |             | Classe personnalisée pour le style du libellé.                                |
-| `legend`           | *`string`*                            | `''`                                          |             | Texte de legend.                                                              |
+| `legend`           | *`string`*                            | `''`                                          |             | Légende du groupe d’options.                                                  |
+| `legendHint`       | *`string`*                            | `''`                                          |             | Description du groupe d’options, affichée sous la légende (nécessite une légende). |
+| `legendVisible`    | *`boolean`*                           | `true`                                        |             | Affiche la légende à l’écran. À `false`, elle reste lue par les lecteurs d’écran. |
+| `legendHintVisible`| *`boolean`*                           | `true`                                        |             | Affiche la description du groupe à l’écran. À `false`, elle reste lue par les lecteurs d’écran. |
 | `hint`             | *`string`*                            | `''`                                          |             | Texte d'indice pour guider l'utilisateur.                                     |
 | `successMessage`   | *`string`*                            | `''`                                          |             | Message de validation à afficher en dessous du select.                        |
 | `errorMessage`     | *`string`*                            | `''`                                          |             | Message d'erreur à afficher en dessous du select.                             |
@@ -45,6 +52,7 @@ La liste déroulante fournit une liste d’option parmi lesquelles l’utilisate
 | `labelKey`         | *`keyof T`*                           | `label`                                       |             | Voir ci dessous.                                                              |
 | `filteringKeys`    | *`(keyof T)[]`*                       | `['label']`                                   |             | Voir ci dessous.                                                              |
 | `maxOverflowHeight`| *`CSSStyleDeclaration['maxHeight']`*  | `'400px'`                                     |             | Taille maximum du dropdown.                                                   |
+| `wrapperClass`     | *`string`*                            | `''`                                          |             | Classe(s) du conteneur `div.fr-select-group`. Les attributs comme `class` vont au bouton. |
 
 ## ⚠️ Cas particuliers
 
@@ -61,6 +69,8 @@ Pour l'utilisation d'objets comme props, il peut être nécessaire de renseigner
 ::: warning Important
 
 Toutes les props passées à `<DsfrMultiselect>` dans une template et qui ne sont pas définies dans les props seront passées à la balise `<button>` native du composant (cf. [Attributs implicitement déclarés (Fallthrough attributes)](https://fr.vuejs.org/guide/components/attrs.html) de la documentation officielle de Vue.js.). Comme par exemple `readonly`.
+
+C’est aussi le cas de `class` et de `style`, qui s’appliquent au bouton et non au conteneur `fr-select-group`. Aucun attribut n’est appliqué au conteneur.
 
 Voici une liste non-exhaustive:
 
@@ -101,7 +111,7 @@ Si DsfrMultiselect est placé dans une iframe, il n'aura pas accès aux clics ex
 | `required-tip`     |                                                | Permet de changer le required-tip.                                      |
 | `hint`             |                                                | Permet de changer le hint.                                              |
 | `button-label`     |                                                | Permet de changer le label du bouton.                                   |
-| `legend`           |                                                | Permet de changer la legend du bouton.                                  |
+| `legend`           |                                                | Contenu de la légende du groupe d’options, rendu dans la `<legend>` (remplace la prop `legend`). |
 | `checkbox-label`   | *`(props: { option: T \| string \| number })`* | Permet de changer le label des checkboxs.                               |
 | `no-results`       |                                                | Permet de changer l'affichage lorsque la recherche donne aucun élément. |
 

@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/vue3-vite'
 
+import { expect, userEvent, within } from 'storybook/test'
 import { ref } from 'vue'
 
 import DsfrMultiSelect from './DsfrMultiselect.vue'
@@ -48,6 +49,22 @@ const meta = {
     labelVisible: {
       control: 'boolean',
       description: 'Affiche le label',
+    },
+    legendHint: {
+      control: 'text',
+      description: 'Description du groupe de cases à cocher, sous la légende (nécessite une légende)',
+    },
+    legendVisible: {
+      control: 'boolean',
+      description: 'Affiche la légende à l’écran (sinon, elle n’est lue que par les lecteurs d’écran)',
+    },
+    legendHintVisible: {
+      control: 'boolean',
+      description: 'Affiche la description du groupe à l’écran (sinon, elle n’est lue que par les lecteurs d’écran)',
+    },
+    wrapperClass: {
+      control: 'text',
+      description: 'Classe(s) du conteneur `div.fr-select-group`',
     },
   },
 } satisfies Meta<typeof DsfrMultiSelect>
@@ -233,4 +250,48 @@ export const AvecMessageDErreur: Story = {
       />
     `,
   }),
+}
+
+export const AvecLegendeEtDescription: Story = {
+  name: 'Avec légende et description du groupe',
+  args: {
+    label: 'Départements',
+    modelValue: [],
+    options: ['Ain', 'Aisne', 'Allier', 'Alpes-de-Haute-Provence', 'Hautes-Alpes'],
+    legend: 'Départements de la région',
+    legendHint: 'Plusieurs choix possibles',
+    legendVisible: true,
+    legendHintVisible: true,
+    wrapperClass: 'fr-mb-4w',
+  },
+  render: (args) => ({
+    components: { DsfrMultiSelect },
+    setup () {
+      const modelValue = ref(args.modelValue)
+      return {
+        args,
+        modelValue,
+      }
+    },
+    template: `
+      <DsfrMultiSelect
+        :label="args.label"
+        :options="args.options"
+        :legend="args.legend"
+        :legend-hint="args.legendHint"
+        :legend-visible="args.legendVisible"
+        :legend-hint-visible="args.legendHintVisible"
+        :wrapper-class="args.wrapperClass"
+        v-model="modelValue"
+      />
+    `,
+  }),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    await userEvent.click(canvas.getByRole('button'))
+    const legend = canvasElement.querySelector('fieldset legend')
+    expect(legend).toHaveTextContent('Départements de la région')
+    expect(legend?.querySelector('.fr-hint-text')).toHaveTextContent('Plusieurs choix possibles')
+    expect(canvasElement.querySelector('.fr-select-group')).toHaveClass('fr-mb-4w')
+  },
 }

@@ -346,6 +346,20 @@ vue-dsfr/
 - **Composables** pour la logique partagée dans `src/composables/`
 - **Nommage** : composants en PascalCase, props en camelCase
 
+#### Préfixe des composants
+
+Le préfixe d’un composant indique s’il fait partie du DSFR :
+
+- **`Dsfr`** : le composant implémente un composant ou un fondamental documenté par le [DSFR](https://www.systeme-de-design.gouv.fr/), y compris en bêta ou seulement sous forme de maquettes. Exemple : `DsfrMultiselect` implémente la « Liste déroulante riche », en bêta et sans code dans le DSFR.
+- **`Edsfr`** (« Extra DSFR ») : le composant est un complément de VueDsfr, que le DSFR ne documente pas. Exemple : `EdsfrAutocomplete`, champ texte avec suggestions.
+
+Un composant complémentaire ne doit jamais pouvoir passer pour un composant officiel du DSFR. Il reprend les styles et les règles d’accessibilité du DSFR, mais :
+
+- sa page de documentation commence par un avertissement indiquant qu’il ne fait pas partie du DSFR, et figure dans la section « Composants complémentaires (hors DSFR) » ;
+- ses stories sont classées dans la catégorie « Composants complémentaires » de Storybook.
+
+Le résolveur d’auto-import (`meta/component-resolver.js`) résout les deux préfixes.
+
 #### Tests
 
 - **Vitest** pour les tests unitaires (`*.spec.ts`)
