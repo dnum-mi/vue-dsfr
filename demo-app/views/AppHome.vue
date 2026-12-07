@@ -1,62 +1,44 @@
 <script setup lang="ts">
-import pDebounce from 'p-debounce'
-import { ref, watch } from 'vue'
+import { ref } from 'vue'
 
 import AsyncButton from '../components/AsyncButton.vue'
-import FdrAutoComplete from '../components/FdrAutoComplete.vue'
 import useToaster from '../composables/use-toaster'
+
+import EdsfrAutocomplete from '@/components/EdsfrAutocomplete/EdsfrAutocomplete.vue'
+import { useAutocompleteSearch } from '@/composables/useAutocompleteSearch'
 
 defineProps({})
 
 const toaster = useToaster()
 
-/**
- * @async
- * @function
- *
- * @params {string} query
- *
- * @returns {Promise.<CommuneResponse[]>} - Promesse contenant la liste des communes correspondant à la recherche
- */
-const getCityListByQuery = (query) =>
-  fetch(
-    `https://geo.api.gouv.fr/communes?nom=${query}&fields=codesPostaux`,
-  ).then((res) => res.json())
-
-/**
- * @async
- * @function
- *
- * @params {string} query
- *
- * @returns {Promise.<string[]>} - Promesse contenant la liste des communes associé à son code postal
- *                                 sous la forme "Nom (codePostal)". Une même ville peut apparaître plusieurs fois
- *                                 si elle a plusieurs codes postaux.
- */
-const getCityListWithZipCodeByQuery = async (query) =>
-  (await getCityListByQuery(query))
-    .map(({ nom, codesPostaux }) => {
-      if (codesPostaux.length === 1) {
-        return `${nom} (${codesPostaux[0]})`
-      }
-
-      return codesPostaux.map((codePostal) => `${nom} (${codePostal})`)
-    })
-    .flat()
-
-const cityList = ref([])
-const cityQuery = ref('')
-watch(
-  cityQuery,
-  pDebounce(async (query) => {
-    cityList.value =
-      cityQuery.value === '' ? [] : await getCityListWithZipCodeByQuery(query)
-  }, 300),
-)
-
-const selectAddress = (address) => {
-  console.log(address) // eslint-disable-line no-console
+interface Commune {
+  nom: string
+  code: string
+  codesPostaux: string[]
 }
+
+const MIN_LENGTH = 2
+
+/**
+ * Recherche les communes dont le nom correspond au texte saisi
+ *
+ * @param query - Texte saisi
+ * @param signal - Signal d’annulation, transmis à `fetch`
+ */
+async function searchCommunes (query: string, signal: AbortSignal): Promise<Commune[]> {
+  const response = await fetch(
+    `https://geo.api.gouv.fr/communes?nom=${encodeURIComponent(query)}&fields=nom,code,codesPostaux&limit=10`,
+    { signal },
+  )
+  return response.json()
+}
+
+const cityQuery = ref('')
+const selectedCommune = ref<Commune | null>(null)
+const { options: cityList, loading: isCityLoading } = useAutocompleteSearch(cityQuery, searchCommunes, { minLength: MIN_LENGTH })
+// Libellé court et recherchable : c’est lui qui est inséré dans le champ, puis renvoyé à l’API
+// si l’utilisateur modifie le texte. Les codes postaux sont affichés dans la liste par le slot `option`.
+const communeLabel = (commune: Commune) => commune.nom
 
 const isLoading = ref(false)
 const disabled = ref(false)
@@ -95,15 +77,24 @@ const rows = [
 </script>
 
 <template>
-  <FdrAutoComplete
+  <EdsfrAutocomplete
     v-model="cityQuery"
+    v-model:selection="selectedCommune"
     :options="cityList"
-    autocomplete="nothing"
-    label="Ville ou CP (autocompletion)"
+    :loading="isCityLoading"
+    :option-label="communeLabel"
+    :min-length="MIN_LENGTH"
+    label="Commune (champ avec suggestions)"
     label-visible
-    placeholder="Commencez à taper une ville ou un code postal..."
-    @update:model-value="selectAddress($event)"
-  />
+    placeholder="Commencez à taper le nom d’une commune…"
+  >
+    <template #option="{ option }">
+      {{ option.nom }} <span class="fr-text--sm">({{ option.codesPostaux.join(', ') }})</span>
+    </template>
+  </EdsfrAutocomplete>
+  <p v-if="selectedCommune">
+    Commune choisie&nbsp;: {{ selectedCommune.nom }} (code INSEE {{ selectedCommune.code }})
+  </p>
   <p>
     <a
       href="https://www.systeme-de-design.gouv.fr/comment-utiliser-le-dsfr/developpeurs/prise-en-main-du-dsfr"

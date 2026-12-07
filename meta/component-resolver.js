@@ -7,7 +7,8 @@
  * @returns {{ name: string, from: string } | undefined} Objet de retour pour le plugin unplugin-vue-components
  */
 export const vueDsfrComponentResolver = (componentName) => {
-  if (componentName.startsWith('Dsfr') || componentName === 'VIcon') {
+  // `Edsfr` : composants complémentaires de VueDsfr, qui ne font pas partie du DSFR
+  if (componentName.startsWith('Dsfr') || componentName.startsWith('Edsfr') || componentName === 'VIcon') {
     return {
       name: componentName,
       from: '@gouvminint/vue-dsfr',
