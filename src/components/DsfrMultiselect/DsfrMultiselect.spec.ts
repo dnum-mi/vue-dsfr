@@ -323,4 +323,78 @@ describe('DsfrMultiselect', () => {
       expect(container.querySelectorAll('[aria-live]')).toHaveLength(0)
     })
   })
+
+  describe('légende, description du groupe et conteneur', () => {
+    const options = ['Ain', 'Aisne', 'Allier']
+
+    async function renderOpen (props: Record<string, unknown> = {}, slots: Record<string, string> = {}) {
+      const utils = render(DsfrMultiselect, {
+        props: { label: 'Départements', modelValue: [], options, ...props },
+        slots,
+      })
+      await fireEvent.click(utils.getByRole('button'))
+      return { ...utils, legend: utils.container.querySelector('fieldset legend') }
+    }
+
+    it('rend la légende de la prop dans la <legend> du groupe', async () => {
+      const { legend } = await renderOpen({ legend: 'Choix des départements' })
+
+      expect(legend).toHaveTextContent('Choix des départements')
+    })
+
+    it('rend le slot legend dans la <legend>, et non avec les cases à cocher', async () => {
+      const { legend, container } = await renderOpen({}, { legend: '<em>Légende personnalisée</em>' })
+
+      expect(legend?.querySelector('em')).toHaveTextContent('Légende personnalisée')
+      expect(container.querySelector('.fr-fieldset__element > em')).toBeNull()
+    })
+
+    it('affiche la description du groupe dans la <legend>, après la légende', async () => {
+      const { legend } = await renderOpen({ legend: 'Choix', legendHint: 'Plusieurs choix possibles' })
+
+      const hint = legend?.querySelector('.fr-hint-text')
+      expect(hint).toHaveTextContent('Plusieurs choix possibles')
+      expect(legend?.firstElementChild).toHaveTextContent('Choix')
+      expect(legend?.firstElementChild).not.toBe(hint)
+    })
+
+    it('ne rend ni <legend> ni description sans légende', async () => {
+      const { legend, container } = await renderOpen({ legendHint: 'Plusieurs choix possibles' })
+
+      expect(legend).toBeNull()
+      expect(container.querySelector('fieldset .fr-hint-text')).toBeNull()
+    })
+
+    it('masque la légende sans masquer la description', async () => {
+      const { legend } = await renderOpen({ legend: 'Choix', legendHint: 'Plusieurs choix possibles', legendVisible: false })
+
+      expect(legend?.firstElementChild).toHaveClass('fr-sr-only')
+      expect(legend?.firstElementChild).toHaveTextContent('Choix')
+      expect(legend?.querySelector('.fr-hint-text')).not.toHaveClass('fr-sr-only')
+    })
+
+    it('masque la description sans masquer la légende', async () => {
+      const { legend } = await renderOpen({ legend: 'Choix', legendHint: 'Plusieurs choix possibles', legendHintVisible: false })
+
+      expect(legend?.querySelector('.fr-hint-text')).toHaveClass('fr-sr-only')
+      expect(legend?.firstElementChild).not.toHaveClass('fr-sr-only')
+    })
+
+    it('ajoute wrapperClass au conteneur et pas au bouton', () => {
+      const { container, getByRole } = render(DsfrMultiselect, {
+        props: { label: 'Départements', modelValue: [], options, wrapperClass: 'fr-mb-4w' },
+      })
+
+      expect(container.firstElementChild).toHaveClass('fr-select-group', 'fr-mb-4w')
+      expect(getByRole('button')).not.toHaveClass('fr-mb-4w')
+    })
+
+    it('garde le rendu habituel sans les nouvelles props', async () => {
+      const { legend, container } = await renderOpen({ legend: 'Choix' })
+
+      expect(legend?.firstElementChild).not.toHaveClass('fr-sr-only')
+      expect(container.querySelector('fieldset .fr-hint-text')).toBeNull()
+      expect(container.firstElementChild?.className).toBe('fr-select-group')
+    })
+  })
 })
