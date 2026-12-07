@@ -116,6 +116,26 @@ Quand une option est active, Entrée MUST la sélectionner (voir « Effets d’
 - **WHEN** l’utilisateur appuie sur Entrée
 - **THEN** `v-model` vaut toujours « Pantin » et l’événement n’est pas empêché
 
+### Requirement: Composition IME
+
+Pendant une composition IME (`isComposing` vrai, ou `keyCode` 229), le composant MUST NOT intercepter ni traiter les touches : les flèches et Entrée restent à l’éditeur de méthode d’entrée pour choisir et valider les candidats.
+
+#### Scenario: Validation d’un candidat
+
+- **GIVEN** la liste est ouverte avec une option active
+- **WHEN** l’utilisateur appuie sur Entrée pendant une composition IME
+- **THEN** l’événement n’est pas empêché, aucune suggestion n’est sélectionnée et le texte n’est pas remplacé
+
+### Requirement: Lecture seule
+
+Quand le champ porte `readonly` ou `disabled`, les flèches MUST NOT ouvrir la liste ni activer d’option, et la sélection d’une suggestion MUST être impossible : le texte, `v-model:selection` et l’événement `select` restent inchangés.
+
+#### Scenario: Flèche puis Entrée en lecture seule
+
+- **GIVEN** le champ porte `readonly`, contient « Pa » et a le focus
+- **WHEN** l’utilisateur appuie sur Flèche bas puis Entrée
+- **THEN** la liste reste fermée, `v-model` vaut toujours « Pa » et `select` n’est pas émis
+
 ### Requirement: Fermeture avec Échap
 
 Échap MUST fermer la liste sans modifier le texte du champ. Il MUST NOT vider le champ, même lors d’un second appui.
