@@ -1,5 +1,22 @@
 # Notes de version
 
+## [9.4.0](https://github.com/dnum-mi/vue-dsfr/compare/v9.3.0...v9.4.0) (2026-12-07)
+
+### ✨ Nouvelles fonctionnalités
+
+* ✨ ajoute le composant complémentaire EdsfrAutocomplete ([604efd1](https://github.com/dnum-mi/vue-dsfr/commit/604efd118358fc588f039abf775a00592a3cbbe5)), closes [#1464](https://github.com/dnum-mi/vue-dsfr/issues/1464)
+* **DsfrMultiselect:** ✨ ajoute légende masquable, description et wrapperClass ([098cfee](https://github.com/dnum-mi/vue-dsfr/commit/098cfee7b88cf09c884d0e72b9db2d7c3a4c2f07)), closes [#1470](https://github.com/dnum-mi/vue-dsfr/issues/1470) [#1468](https://github.com/dnum-mi/vue-dsfr/issues/1468)
+
+### 🐛 Corrections de bugs
+
+* **DsfrMultiselect:** ♿ corrige plusieurs défauts d’a11y ([d344aa8](https://github.com/dnum-mi/vue-dsfr/commit/d344aa8e222cddd0777dc19540a93a6dad7fe9d1)), closes [#1467](https://github.com/dnum-mi/vue-dsfr/issues/1467)
+* **DsfrMultiselect:** 🐛 ne transmet les attributs qu’au bouton ([8348f1c](https://github.com/dnum-mi/vue-dsfr/commit/8348f1c51a916ee10c0592fbdeedcce518607803)), closes [#1468](https://github.com/dnum-mi/vue-dsfr/issues/1468) [#1470](https://github.com/dnum-mi/vue-dsfr/issues/1470)
+* **EdsfrAutocomplete:** 🐛 bloque la sélection en lecture seule et en IME ([cf04bb4](https://github.com/dnum-mi/vue-dsfr/commit/cf04bb4cb8d7f7b012a6898fddb57439a047c952)), closes [#1475](https://github.com/dnum-mi/vue-dsfr/issues/1475)
+
+### 📚 Documentation
+
+* **DsfrMultiselect:** 📝 signale que le composant DSFR est en bêta ([a1a88a5](https://github.com/dnum-mi/vue-dsfr/commit/a1a88a53fb5bf3fabb53f61b23b9bdd15bfcb41d)), closes [#1466](https://github.com/dnum-mi/vue-dsfr/issues/1466)
+
 ## [9.3.0](https://github.com/dnum-mi/vue-dsfr/compare/v9.2.4...v9.3.0) (2026-12-06)
 
 ### ✨ Nouvelles fonctionnalités
