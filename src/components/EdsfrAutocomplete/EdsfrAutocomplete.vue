@@ -1,7 +1,7 @@
 <script lang="ts" setup generic="T">
 import type { EdsfrAutocompleteProps } from './EdsfrAutocomplete.types'
 
-import { computed, nextTick, ref, useTemplateRef, watch } from 'vue'
+import { computed, nextTick, ref, useAttrs, useTemplateRef, watch } from 'vue'
 
 import { useRandomId } from '../../utils/random-utils'
 import DsfrInput from '../DsfrInput/DsfrInput.vue'
@@ -85,7 +85,23 @@ function closeList () {
   activeIndex.value = -1
 }
 
+const attrs = useAttrs()
+
+/**
+ * Indique si l’utilisateur peut modifier la valeur : un champ en lecture seule reste focalisable,
+ * mais ne doit pas pouvoir sélectionner de suggestion.
+ * Lu au moment de l’événement, `$attrs` n’étant pas réactif d’après la documentation de Vue.
+ * Comme pour le DOM, une valeur `false`, `null` ou absente désactive l’attribut booléen.
+ */
+function isEditable (): boolean {
+  const isSet = (value: unknown) => value !== undefined && value !== null && value !== false
+  return !isSet(attrs.readonly) && !isSet(attrs.disabled)
+}
+
 function selectOption (option: T) {
+  if (!isEditable()) {
+    return
+  }
   text.value = props.optionLabel(option)
   selection.value = option
   emit('select', option)
@@ -125,10 +141,16 @@ function moveActiveOption (direction: 1 | -1) {
 }
 
 function onKeydown (event: KeyboardEvent) {
+  // Pendant une composition IME, les flèches et Entrée servent à choisir et valider les candidats.
+  // Safari envoie le `keydown` de validation avec `isComposing` à false, mais `keyCode` à 229.
+  if (event.isComposing || event.keyCode === 229) {
+    return
+  }
   switch (event.key) {
     case 'ArrowDown':
     case 'ArrowUp':
-      if (!props.options.length) {
+      // En lecture seule, la liste ne s’ouvre pas (Échap et Tab peuvent toujours la fermer)
+      if (!props.options.length || !isEditable()) {
         return
       }
       event.preventDefault()
@@ -136,7 +158,7 @@ function onKeydown (event: KeyboardEvent) {
       break
     case 'Enter':
       // Sans option active, Entrée n’est pas interceptée : le formulaire peut être envoyé
-      if (isOpen.value && hasActiveOption.value) {
+      if (isOpen.value && hasActiveOption.value && isEditable()) {
         event.preventDefault()
         selectOption(props.options[activeIndex.value])
       }

@@ -275,6 +275,69 @@ describe('EdsfrAutocomplete', () => {
     })
   })
 
+  describe('lecture seule et composition IME', () => {
+    function dispatchKey (target: Element, init: KeyboardEventInit) {
+      const event = new KeyboardEvent('keydown', { bubbles: true, cancelable: true, ...init })
+      target.dispatchEvent(event)
+      return event.defaultPrevented
+    }
+
+    it.each(['readonly', 'disabled'])('ne sélectionne rien avec %s', async (attribute) => {
+      const { input, text, selection, onSelect } = renderAutocomplete({ props: { [attribute]: true } })
+      text.value = 'Pa'
+      await nextTick()
+
+      input.focus()
+      expect(pressKey(input, 'ArrowDown')).toBe(false)
+      await nextTick()
+      expect(pressKey(input, 'Enter')).toBe(false)
+      await nextTick()
+
+      expect(isListOpen(input)).toBe(false)
+      expect(text.value).toBe('Pa')
+      expect(selection.value).toBeNull()
+      expect(onSelect).not.toHaveBeenCalled()
+    })
+
+    it('ne sélectionne rien si le champ passe en lecture seule liste ouverte', async () => {
+      const { input, user, text, onSelect, extraProps } = renderAutocomplete()
+
+      await user.type(input, 'Pa')
+      await user.keyboard('{ArrowDown}')
+      extraProps.value = { ...extraProps.value, readonly: true }
+      await nextTick()
+
+      expect(pressKey(input, 'Enter')).toBe(false)
+      expect(onSelect).not.toHaveBeenCalled()
+      expect(text.value).toBe('Pa')
+    })
+
+    it('laisse les flèches et Entrée à l’IME pendant une composition', async () => {
+      const { input, user, text, onSelect } = renderAutocomplete()
+
+      await user.type(input, 'Pa')
+      expect(dispatchKey(input, { key: 'ArrowDown', isComposing: true })).toBe(false)
+      await nextTick()
+      expect(input).not.toHaveAttribute('aria-activedescendant')
+
+      expect(dispatchKey(input, { key: 'Enter', isComposing: true })).toBe(false)
+      await nextTick()
+      expect(onSelect).not.toHaveBeenCalled()
+      expect(text.value).toBe('Pa')
+    })
+
+    it('laisse à l’IME la validation envoyée avec le keyCode 229', async () => {
+      const { input, user, onSelect } = renderAutocomplete()
+
+      await user.type(input, 'Pa')
+      await user.keyboard('{ArrowDown}')
+      expect(dispatchKey(input, { key: 'Enter', keyCode: 229 })).toBe(false)
+      await nextTick()
+
+      expect(onSelect).not.toHaveBeenCalled()
+    })
+  })
+
   describe('souris', () => {
     it('sélectionne une option au clic en gardant le focus dans le champ', async () => {
       const { input, user, onSelect } = renderAutocomplete()
