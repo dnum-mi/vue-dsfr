@@ -11,22 +11,22 @@ const horizontal = ref(false)
 const tiles: DsfrTileProps[] = [
   {
     title: 'Ma formidable tuile 1',
-    imgSrc: 'https://loremflickr.com/80/80/cat?random=1',
+    imgSrc: 'https://placekittens.com/80/80',
     description: 'Une tuile absolument formidable',
   },
   {
     title: 'Ma formidable tuile 2',
-    imgSrc: 'https://loremflickr.com/80/80/cat?random=2',
+    imgSrc: 'https://placekittens.com/80/80',
     description: 'Une tuile absolument formidable',
   },
   {
     title: 'Ma formidable tuile 3',
-    imgSrc: 'https://loremflickr.com/80/80/cat?random=3',
+    imgSrc: 'https://placekittens.com/80/80',
     description: 'Une tuile absolument formidable',
   },
   {
     title: 'Ma formidable tuile 4',
-    imgSrc: 'https://loremflickr.com/80/80/cat?random=4',
+    imgSrc: 'https://placekittens.com/80/80',
     description: 'Une tuile absolument formidable',
   },
 ]
