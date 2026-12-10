@@ -40,8 +40,6 @@ Le `DsfrTooltip` est un composant Vue versatile, conçu pour fournir des infobul
 
 :::
 
-Avec DsfrTooltip, révélez des informations cachées comme un magicien sort un lapin de son chapeau ! 🎩🐇✨
-
 ## ⚙️ Code source du composant
 
 ::: code-group

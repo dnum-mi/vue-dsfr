@@ -56,8 +56,6 @@ Si vous utilisez le slot, il faut bien envelopper chaque bouton dans une balise 
 
 :::
 
-Et voilà ! Vous êtes prêt à ajouter une touche de sophistication à votre interface avec DsfrButtonGroup. Bonne création ! 🎨✨
-
 <script setup lang="ts">
 import DsfrButtonGroupDemo from './docs-demo/DsfrButtonGroupDemo.vue'
 </script>

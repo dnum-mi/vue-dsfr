@@ -2,11 +2,11 @@
 
 ## 🌟 Introduction
 
-Bienvenue dans la documentation du composant `DsfrFileUpload`. Ce composant est l'équivalent numérique d'une balade dans les ruelles pittoresques de Montmartre, mais pour télécharger vos fichiers. Que ce soit pour des photos de vacances ou des documents importants, `DsfrFileUpload` rend le processus simple et élégant.
+Le composant `DsfrFileUpload` permet à l’utilisateur de sélectionner un ou plusieurs fichiers depuis son poste pour les joindre à un formulaire. Il affiche un libellé, un texte d’aide (formats et poids acceptés) et, le cas échéant, un message d’erreur ou de succès.
 
-🏅 La documentation sur le pied de page sur le [DSFR](https://www.systeme-de-design.gouv.fr/composants-et-modeles/composants/ajout-de-fichier)
+🏅 La documentation sur l’ajout de fichier sur le [DSFR](https://www.systeme-de-design.gouv.fr/composants-et-modeles/composants/ajout-de-fichier)
 
-<VIcon name="vi-file-type-storybook" /> La story sur le pied de page sur le storybook de [VueDsfr](https://storybook.vue-ds.fr/?path=/story/composants-dsfrfileupload--docs)
+<VIcon name="vi-file-type-storybook" /> La story sur l’ajout de fichier sur le storybook de [VueDsfr](https://storybook.vue-ds.fr/?path=/story/composants-dsfrfileupload--docs)
 
 ## 🛠️ Props
 

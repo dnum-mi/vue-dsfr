@@ -2,7 +2,7 @@
 
 ## 🌟 Introduction
 
-`DsfrTableCell`, c'est la cellule magique de vos tableaux Vue ! Ce composant flexible gère l'affichage de chaque cellule, avec la possibilité d'inclure du texte, des composants personnalisés, et plus encore. Découvrons ensemble comment l'utiliser au mieux.
+Le composant `DsfrTableCell` affiche une cellule de tableau. Son contenu peut être un texte ou un composant personnalisé.
 
 🏅 La documentation sur le tableau sur le [DSFR](https://www.systeme-de-design.gouv.fr/version-courante/fr/composants/tableau)
 

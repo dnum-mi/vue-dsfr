@@ -5,7 +5,7 @@ import DsfrBackToTop from '../DsfrBackToTop.vue'
 <template>
   <div>
     <DsfrBackToTop
-      label="Retour vers le futur !"
+      label="Retour en haut"
       position="left"
     />
   </div>

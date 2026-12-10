@@ -90,8 +90,6 @@ Un petit bouton avec le texte 'Aller plus loin', du contenu supplémentaire dans
 
 :::
 
-Et voilà ! Notre DsfrButton est prêt à illuminer votre interface avec style et fonctionnalité. N'oubliez pas d'appuyer sur ces boutons avec panache ! 🚀
-
 <script setup lang="ts">
 import DsfrButtonDemo from './docs-demo/DsfrButtonDemo.vue'
 import DsfrButtonExample1 from './docs-demo/DsfrButtonExample1.vue'
