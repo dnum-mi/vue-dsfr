@@ -2,7 +2,7 @@
 
 ## 🌟 Introduction
 
-Bonjour et bienvenue dans la documentation du composant DsfrErrorPage ! Ce composant est une merveilleuse façon de gérer les erreurs, spécialement les fameuses erreurs 404. Imaginez-vous en train de parcourir un charmant village français, mais soudain, vous vous retrouvez dans une impasse. Eh bien, DsfrErrorPage est là pour vous montrer le chemin de retour avec style et élégance !
+Le composant `DsfrErrorPage` affiche une page d’erreur (404, 500, etc.) avec un titre, une description et des boutons pour permettre à l’utilisateur de poursuivre sa navigation.
 
 ## 🛠️ Props
 
@@ -36,8 +36,6 @@ Voici un petit exemple pour illustrer comment utiliser `DsfrErrorPage` dans votr
 <<< docs-demo/DsfrErrorPageDemo.vue [Code de la démo]
 
 :::
-
-Et voilà ! Avec DsfrErrorPage, gérer les erreurs devient presque un plaisir. Bon codage ! 🎨👩‍💻🇫🇷
 
 <script setup>
 import DsfrErrorPageDemo from './docs-demo/DsfrErrorPageDemo.vue'

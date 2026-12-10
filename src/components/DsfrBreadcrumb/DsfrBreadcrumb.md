@@ -2,7 +2,7 @@
 
 ## 🌟 Introduction
 
-Bienvenue à la documentation du composant DsfrBreadcrumb ! Ce composant est un véritable GPS pour vos interfaces utilisateur, guidant les utilisateurs à travers les différents niveaux de votre application avec aisance et élégance. Utilisons TypeScript et Vue pour explorer ses fonctionnalités.
+Le composant `DsfrBreadcrumb` affiche un fil d’Ariane : la liste des pages parentes de la page courante, dans l’ordre hiérarchique.
 
 Le fil d’Ariane est un système de navigation secondaire qui permet à l’utilisateur de se situer sur le site qu’il consulte.
 

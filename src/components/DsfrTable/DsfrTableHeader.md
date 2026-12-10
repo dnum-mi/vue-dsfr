@@ -1,6 +1,6 @@
 # En-tête de tableau - `DsfrTableHeader`
 
-Enfant de `DsfrHeaders` (attention au pluriel), `DsfrHeader` (ici donc au singulier) permet de personnaliser complètement les en-tête de vos tableaux, et il va y mettre une touche de magie !
+Enfant de `DsfrHeaders` (attention au pluriel), `DsfrHeader` (ici donc au singulier) permet de personnaliser complètement les en-têtes de vos tableaux.
 
 Parfait pour ajouter du texte et des icônes personnalisées, ce composant est un incontournable pour un tableau élégant et fonctionnel.
 

@@ -1,6 +1,6 @@
 # Contrôle segmenté - `DsfrSegmentedSet`
 
-🌟 Bienvenue dans l'univers de `DsfrSegmentedSet`, le chef d'orchestre de vos composants radio boutonnés `DsfrSegmented`. Ce composant est là pour vous aider à organiser et afficher un ensemble de choix avec élégance et fonctionnalité. Préparez-vous, ça va être aussi sympa qu'une balade sur la Seine !
+Le composant `DsfrSegmentedSet` regroupe plusieurs composants `DsfrSegmented` pour former un contrôle segmenté : un ensemble d’options mutuellement exclusives dont la valeur sélectionnée est liée par `v-model`.
 
 Le composant « contrôle segmenté » incite l'utilisateur à choisir entre plusieurs options d'affichage disponibles (vues), mutuellement exclusives avec une valeur sélectionnée par défaut (Il faut toujours ramener un peu de sérieux dans l’affaire...).
 

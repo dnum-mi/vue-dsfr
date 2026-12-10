@@ -63,8 +63,6 @@ Rencontrez `DsfrTableRow`, le composant incontournable pour structurer les ligne
 
 :::
 
-Voilà ! `DsfrTableRow` est prêt à transformer vos données en un tableau visuellement attrayant et fonctionnel.
-
 <script setup lang="ts">
 import DsfrTableRowDemo from './docs-demo/DsfrTableRowDemo.vue'
 </script>

@@ -11,7 +11,7 @@ const details = [
 ]
 const source = 'Duckduckgo'
 const sourceUrl = 'https://www.duckduckgo.com'
-const quoteImage = 'https://loremflickr.com/g/150/150/cat?random=1'
+const quoteImage = 'https://placekittens.com/150/150'
 const size = 'lg'
 const accent = 'orange-terre-battue'
 </script>

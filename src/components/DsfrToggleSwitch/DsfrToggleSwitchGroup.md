@@ -76,8 +76,6 @@ Aucune prop n’est obligatoire
 
 :::
 
-Et voilà ! Vous êtes prêt à ajouter une touche de sophistication à votre interface avec DsfrToggleSwitchGroup. Bonne création ! 🎨✨
-
 <script setup lang="ts">
 import DsfrToggleSwitchGroupDemo from './docs-demo/DsfrToggleSwitchGroupDemo.vue'
 import DsfrToggleSwitchGroupDemoDisabled from './docs-demo/DsfrToggleSwitchGroupDemoDisabled.vue'

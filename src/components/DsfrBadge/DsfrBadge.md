@@ -2,7 +2,7 @@
 
 ## 🌟 Introduction
 
-Le `DsfrBadge` est le super-héros des petites étiquettes ! Ce composant Vue est idéal pour afficher des informations courtes et importantes, comme des catégories, des étiquettes ou des statuts. C'est comme le fromage sur votre pizza : petit mais essentiel !
+Le composant `DsfrBadge` affiche une information courte de statut, de catégorie ou d’étiquette sous forme de badge.
 
 🏅 La documentation sur le badge sur le [DSFR](https://www.systeme-de-design.gouv.fr/version-courante/fr/composants/badge)
 
@@ -62,8 +62,6 @@ Le `DsfrBadge` est le super-héros des petites étiquettes ! Ce composant Vue es
 </llm-exclude>
 
 :::
-
-Voilà, le DsfrBadge est prêt à illuminer vos interfaces comme les lumières de la Tour Eiffel illuminent Paris la nuit. Utilisez-le pour mettre en avant ces petits détails qui font toute la différence. À vos badges, prêts, partez ! 🚀💡
 
 <script setup lang="ts">
 import DsfrBadgeExample from './docs-demo/DsfrBadgeExample.vue'

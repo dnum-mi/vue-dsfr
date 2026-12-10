@@ -2,7 +2,7 @@
 
 ## 🌟 Introduction
 
-Le composant `DsfrInput`, outil essentiel dans l'arsenal de tout développeur Vue ! Que ce soit pour saisir votre nom de fromage préféré ou la date de votre dernière visite à la Tour Eiffel, `DsfrInput` est là pour rendre la saisie de données aussi douce qu'un croissant frais le matin 🥐 (oui, on aime bien les croissants par ici).
+Le composant `DsfrInput` affiche un champ de saisie (`input` ou `textarea`) avec son libellé et un texte d’aide facultatif. Il est compatible avec `v-model`.
 
 🏅 La documentation sur le champ de saisie sur le [DSFR](https://www.systeme-de-design.gouv.fr/version-courante/fr/composants/champ-de-saisie)
 
