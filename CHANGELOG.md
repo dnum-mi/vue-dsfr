@@ -1,5 +1,12 @@
 # Notes de version
 
+## [9.4.1](https://github.com/dnum-mi/vue-dsfr/compare/v9.4.0...v9.4.1) (2026-12-10)
+
+### 📚 Documentation
+
+* 📝 remplace les passages humoristiques par des descriptions factuelles ([0377046](https://github.com/dnum-mi/vue-dsfr/commit/0377046f77d67c64f453d8100d0472350e8c18ff)), closes [#1480](https://github.com/dnum-mi/vue-dsfr/issues/1480)
+* 📝 remplace loremflickr par placekittens pour les images d’exemple ([f2f7f1b](https://github.com/dnum-mi/vue-dsfr/commit/f2f7f1bd30227da636a25e37ef887fb25964561b)), closes [#1478](https://github.com/dnum-mi/vue-dsfr/issues/1478)
+
 ## [9.4.0](https://github.com/dnum-mi/vue-dsfr/compare/v9.3.0...v9.4.0) (2026-12-07)
 
 ### ✨ Nouvelles fonctionnalités
