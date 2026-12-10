@@ -2,9 +2,9 @@
 
 ## 🌟 Introduction
 
-Bienvenue dans la documentation du `DsfrRange`, un composant Vue qui va slider dans votre coeur comme un croissant bien chaud glisse dans votre petit déjeuner. Ce composant est un véritable couteau suisse pour les curseurs, capable de tout faire, de l'affichage simple à la gestion de valeurs doubles. Mettez vos ceintures, on décolle !
+Le composant `DsfrRange` affiche un curseur permettant de choisir une valeur, ou un intervalle de deux valeurs (en renseignant aussi la prop `lowerValue`), entre un minimum et un maximum.
 
-Les curseurs sont des entrées numériques qui permettent de voir graphiquement une sélection par rapport a une valeur minimale et maximale. Ils servent à montrer en temps réel les options choisies et éclairer la prise de décision. ("Why so serious?" 🦇🃏)
+Les curseurs sont des entrées numériques qui permettent de voir graphiquement une sélection par rapport a une valeur minimale et maximale. Ils servent à montrer en temps réel les options choisies et éclairer la prise de décision.
 
 🏅 La documentation sur le curseur importante sur le [DSFR](https://www.systeme-de-design.gouv.fr/version-courante/fr/composants/bandeau-d-information-importante)
 
@@ -65,5 +65,3 @@ Les curseurs sont des entrées numériques qui permettent de voir graphiquement 
 <script setup lang="ts">
 import DsfrRangeDemo from './docs-demo/DsfrRangeDemo.vue'
 </script>
-
-Et voilà ! Notre DsfrRange est prêt à être croqué dans vos interfaces comme une baguette bien croustillante. N'oubliez pas de l'assaisonner avec vos styles et logiques pour qu'il s'intègre parfaitement dans le festin visuel de votre application. Bon codage ! 🥖💻

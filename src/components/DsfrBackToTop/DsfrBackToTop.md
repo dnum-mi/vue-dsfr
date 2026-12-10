@@ -2,7 +2,7 @@
 
 ## 🌟 Introduction
 
-Bonjour et bienvenue à cette page de documentation incroyablement utile (et légèrement humoristique) pour notre composant `DsfrBackToTop`. Ce composant est votre meilleur ami pour permettre aux utilisateurs de remonter en haut de la page avec style et élégance. Et oui, même dans le monde du code, la classe, ça compte !
+Le composant `DsfrBackToTop` affiche un lien qui permet à l’utilisateur de revenir en haut de la page.
 
 Dans les pages de contenu longues, il est possible de proposer un bouton de retour en haut de page à la fin du contenu.
 
@@ -65,4 +65,4 @@ Voici un petit exemple pour vous montrer comment utiliser `DsfrBackToTop` dans v
 import DsfrBackToTopDemo from './docs-demo/DsfrBackToTopDemo.vue'
 </script>
 
-Dans cet exemple, notre bouton indique « Retour vers le futur ! » et l’icône se trouve à gauche. Simple, élégant et efficace, comme un croissant bien cuit.
+Dans cet exemple, le libellé est personnalisé avec la prop `label` (« Retour en haut ») et le lien est aligné à gauche avec `position="left"`.

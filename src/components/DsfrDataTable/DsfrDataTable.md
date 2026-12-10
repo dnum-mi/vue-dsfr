@@ -3,7 +3,7 @@
 ## 🌟 Introduction
 
 Le composant `DsfrDataTable` est un élément puissant et polyvalent pour afficher des données sous forme de tableaux dans vos applications Vue avec une intégration facile du **tri** et de la **pagination**, entre autres.
-Il a été enrichi pour remplacer complètement DsfrTable (qui n’est plus maintenu mais toujours présent dans la bibliothèque) et pour répondre à la version [1.14.3 du DSFR](https://github.com/GouvernementFR/dsfr/releases/tag/v1.14.3).  Utilisant une combinaison de slots, de props, et d'événements personnalisés, ce composant offre une flexibilité remarquable. Plongeons dans les détails !
+Il a été enrichi pour remplacer complètement DsfrTable (qui n’est plus maintenu mais toujours présent dans la bibliothèque) et pour répondre à la version [1.14.3 du DSFR](https://github.com/GouvernementFR/dsfr/releases/tag/v1.14.3).  Utilisant une combinaison de slots, de props, et d'événements personnalisés, ce composant offre une grande flexibilité.
 
 ::: warning Prudence
 
@@ -257,8 +257,6 @@ Vous pouvez utiliser `v-model` pour les propriétés suivantes :
 <<< DsfrDataTable.types.ts
 
 :::
-
-C'est tout, amis développeurs ! Avec DsfrDataTable, donnez vie à vos données comme jamais auparavant ! 🎉
 
 <script setup lang="ts">
 import DsfrDataTableDemoSimple from './docs-demo/DsfrDataTableDemoSimple.vue'

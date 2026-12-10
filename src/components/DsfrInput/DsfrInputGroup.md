@@ -2,7 +2,7 @@
 
 ## 🌟 Introduction
 
-Bienvenue dans la documentation du composant `DsfrInputGroup`, conçu pour envelopper vos champs de saisie avec une élégance à la française. Que vous composiez un message d'amour ou remplissiez un formulaire administratif, ce composant est là pour apporter de l'ordre et de la clarté à vos interfaces utilisateur.
+Le composant `DsfrInputGroup` enveloppe un ou plusieurs champs de saisie et leur associe un message d’erreur ou de succès commun.
 
 Ce composant est très utile si vous souhaitez afficher un message d’erreur ou de succès pour un ou plusieurs champs de saisie `DsfrInput`.
 

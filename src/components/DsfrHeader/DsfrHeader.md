@@ -2,7 +2,7 @@
 
 ## 🌟 Introduction
 
-Salut les développeurs ! Découvrez `DsfrHeader`, le composant d'en-tête ultra-flexible pour vos applications Vue. Conçu pour mettre en valeur votre service et vos partenaires avec style, il intègre une barre de recherche, des liens rapides, et même un emplacement pour un logo personnalisé. Préparez-vous à donner à votre application une tête bien pensée !
+Le composant `DsfrHeader` affiche l’en-tête d’un site : bloc-marque, nom et description du service, logo de l’opérateur, liens d’accès rapide, barre de recherche et sélecteur de langue.
 
 🏅 La documentation sur l’en-tête sur le [DSFR](https://www.systeme-de-design.gouv.fr/version-courante/fr/composants/en-tete)
 
