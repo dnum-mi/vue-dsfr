@@ -1,0 +1,160 @@
+# Design
+
+## Context
+
+Voir `proposal.md`, section « Why », pour la motivation.
+
+État actuel utile à la conception :
+
+- La bibliothèque est construite par Vite en mode `lib`, avec une seule entrée (`src/index.ts`) au format ES. `vue`, `vue-router` et `@iconify/vue` sont externalisés, mais pas `@gouvfr/dsfr`.
+- `@gouvfr/dsfr` (`~1.14.4`) est une dépendance. Son `package.json` n’a pas de champ `exports`, ce qui autorise l’import de `dist/core/core.module.min.js` et de `dist/analytics/analytics.module.min.js`. Ces fichiers sont des scripts à effet de bord : ils n’exportent rien et remplissent `window.dsfr`.
+- `src/init-dsfr.ts` affecte `window.dsfr = { verbose: false, mode: 'vue' }`. Dans la 1.14.4, le mode `vue` ne fait qu’une chose : il empêche le démarrage automatique du moteur. Le drapeau `preventManipulation` qu’il active n’est lu par aucun module.
+- Le module `analytics` lit sa configuration dans `window.dsfr.analytics` au chargement. Il s’appuie sur `api.core` et `api.internals`, et protège chaque intégration propre à un composant par un test (`if (api.accordion)`, `if (api.modal)`…). Les intégrations génériques (`.fr-btn`, `.fr-link`, `.fr-card`, `.fr-tile`, `.fr-tag`…) passent par `api.internals.register(selecteur, Classe)`.
+- Au démarrage, `core` enregistre lui-même `Collapse` sur `.fr-collapse`, ainsi que `InjectSvg`, `Ratio` et `AssessFile`. VueDsfr utilise `.fr-collapse` dans DsfrAccordion, la navigation et le menu latéral.
+
+## Goals / Non-Goals
+
+**Goals :**
+
+- Aucun octet ajouté à `dist/vue-dsfr.js` pour les applications qui n’activent pas le plugin.
+- Une seule copie du JS du DSFR chez le consommateur, à la version qu’il a installée.
+- Une page vue exacte par navigation réussie, y compris la première.
+- Une API publique typée, alors que le DSFR ne fournit pas de types.
+
+**Non-Goals :**
+
+- Réimplémenter le marqueur Eulerian ou le modèle de données du module `analytics`.
+- Gérer le consentement à la place de l’application ou du module DSFR (bandeau, stockage du choix).
+- Prendre en charge une autre solution de mesure (Matomo…).
+- Suivre les ouvertures et fermetures de composants (palier 2).
+
+## Decisions
+
+### D1. Entrée séparée et `@gouvfr/dsfr` laissé au consommateur
+
+Ajouter une seconde entrée de build (`src/analytics/index.ts`, publiée sous `./analytics`). Les imports `@gouvfr/dsfr/dist/…` sont déclarés externes dans la configuration Rollup.
+
+- **Pourquoi** : le bundler de l’application résout ces fichiers depuis sa propre copie de `@gouvfr/dsfr`, en fait un chunk chargé à la demande et garde le JS aligné sur le CSS déjà utilisé.
+- **Alternatives écartées** :
+  - inclure le JS du DSFR dans un chunk de `dist/` : risque de doublon et de décalage de version avec le CSS ;
+  - balise `<script>` vers un CDN : dépendance réseau tierce, CSP à adapter, version non maîtrisée.
+
+### D2. Séquence d’initialisation
+
+```text
+install(app)
+  |
+  +-- pas de window ? --> retour (SSR)
+  |
+  +-- window.dsfr = { ...window.dsfr, analytics: { ...config, collection: 'manual' } }
+  |
+  +-- window.dsfr.core déjà présent ? --> on ne réimporte pas core
+  |
+  +-- await import(core) ; await import(analytics)
+  |
+  +-- démarrage du moteur (dsfr.start(), modalité fixée par le spike)
+  |
+  +-- await window.dsfr.analytics.readiness
+  |
+  +-- await router.isReady() --> collecte de la page courante
+  |
+  +-- router.afterEach(to, from, failure) --> collecte si pas d’échec
+```
+
+- La configuration est **fusionnée** dans `window.dsfr` et ne le remplace jamais, pour rester compatible avec `init-dsfr.ts`, quel que soit l’ordre d’import.
+- L’installation ne bloque pas le montage de l’application : le chargement est asynchrone. Les appels faits avant la fin du chargement attendent la promesse de disponibilité.
+
+### D3. Collecte en mode `manual`, pilotée par le routeur
+
+Le plugin impose `collection: 'manual'` et appelle `collect()` après chaque navigation réussie.
+
+- **Pourquoi** : les modes `load`, `full` et `hash` du DSFR raisonnent en chargements de document ou en ancres. Ils comptent mal, ou en double, les navigations d’une SPA.
+- Les navigations annulées ou redirigées (`failure` non nul) ne déclenchent aucune collecte.
+
+### D4. Description de la page
+
+Ordre de priorité, du plus faible au plus fort :
+
+```text
+document.title  <  route.meta.title + route.meta.analytics  <  getPage(to, page)
+```
+
+- `meta` reste **statique**. Tous les cas dynamiques (paramètres de route, libellés métier) passent par la fonction facultative `getPage(to, page)` des options, qui reçoit la page déjà construite et renvoie la page finale.
+- `path` vient par défaut de `to.path` (sans requête ni ancre). L’option `pagePath` du plugin (`'path'` par défaut, ou `'fullPath'`) permet d’inclure la requête et l’ancre. `getPage` peut toujours remplacer `path` dans les cas particuliers.
+- Une navigation ne déclenche une collecte que si la valeur retenue pour `path` change. Avec la valeur par défaut, une navigation qui ne modifie que la requête ou l’ancre ne compte pas comme une nouvelle page. Avec `'fullPath'`, elle compte.
+- **Alternative écartée** : accepter des fonctions dans `meta`. On aurait deux mécanismes pour le même besoin, et `RouteMeta.title` ne serait plus une simple `string`, ce qui entrerait en conflit avec les applications qui l’utilisent déjà.
+
+### D5. Types
+
+- Les types de l’API utilisée (page, site, utilisateur, recherche, tunnel, consentement, `collect`) sont écrits à la main dans l’entrée `analytics`. Ils se limitent à ce que le plugin expose, sans couvrir tout le module DSFR.
+- L’extension de `RouteMeta` (`title?: string`, `analytics?: DsfrAnalyticsPageMeta`) vit dans les types de l’entrée `analytics`. Seules les applications qui importent ce sous-chemin la voient.
+
+### D6. Composable `useDsfrAnalytics()`
+
+Il renvoie l’instance fournie par le plugin (`provide`/`inject`, avec une clé dans `injection-key.ts`) : une promesse de disponibilité et des méthodes typées qui la prennent en compte. Hors du plugin, une erreur explicite est levée, en français.
+
+### D7. Conflit avec `Collapse` du `core`
+
+La décision est **suspendue au spike**, première tâche du change. Le spike charge `core` et `analytics` dans `demo-app` et vérifie DsfrAccordion, DsfrNavigation et DsfrSideMenu (ouverture, fermeture, animation, attributs ARIA). Selon le résultat :
+
+1. aucun effet visible : on documente et on garde un test de non-régression ;
+2. conflit : on neutralise l’enregistrement de `Collapse` avant le démarrage, si l’API interne le permet, ou on retarde ou restreint le démarrage du moteur ;
+3. conflit impossible à neutraliser proprement : on revient à cette conception avant d’implémenter.
+
+### D8. Validation réelle sur l’application de démonstration
+
+Un compte Eulerian de test existe pour l’application de démonstration publiée sur <https://demo.vue-ds.fr>. `demo-app` sert donc à la fois de terrain pour le spike et de site de validation de bout en bout : on vérifie la réception des pages vues et des clics dans l’interface Eulerian, et pas seulement les appels réseau.
+
+- Le domaine Eulerian est fourni par une variable d’environnement de build (par exemple `VITE_DSFR_ANALYTICS_DOMAIN`) et n’est pas écrit en dur.
+- Si la variable est absente, `demo-app` n’installe pas le plugin. Le développement local, les forks et les aperçus de PR n’envoient donc aucune donnée au compte de test.
+- <https://demo.vue-ds.fr> est déployé par Netlify à chaque fusion dans `main`. Pour valider avant une release, Netlify publie aussi la branche `demo` (« Branch deploy »). Les premiers travaux de ce change y sont fusionnés pour être testés sur le compte Eulerian.
+- La variable est déclarée dans Netlify pour le contexte « Production » et pour le déploiement de la branche `demo`. Les « Deploy Previews » et les autres branches ne la reçoivent pas et n’envoient donc rien.
+- L’adresse du déploiement de branche (de la forme `demo--<site>.netlify.app`) n’est pas `demo.vue-ds.fr` : elle doit être déclarée comme site autorisé dans le compte Eulerian si celui-ci filtre par domaine.
+- La branche `demo` sert uniquement à la validation : chaque PR de fonctionnalité vise d’abord `demo`, puis `develop` une fois validée. `demo` n’est jamais fusionnée dans `develop`, pour ne pas y faire remonter de travaux expérimentaux.
+- `demo-app` sert d’exemple de référence : routes décrites par `meta.title` et `meta.analytics`, et au moins un cas dynamique via `getPage`.
+
+### D9. Suivi des clics : le défaut du DSFR est conservé
+
+Dans le module `analytics`, l’option `isActionEnabled` vaut `false` quand elle n’est pas renseignée. Aucun clic n’est alors envoyé, seules les pages vues le sont. Le plugin transmet cette option telle quelle, sans changer ce défaut.
+
+- **Pourquoi** : rester aligné sur le DSFR et ne pas envoyer plus de données que ce que l’application a choisi.
+- `demo-app` active `isActionEnabled` pour démontrer et valider le suivi des clics.
+- **Alternative écartée** : activer les clics par défaut dans le plugin. Ce serait un écart silencieux avec le DSFR, qui augmente le volume de données envoyé.
+
+### D10. Outils et procédure de vérification
+
+Tous les envois du module passent par `window.EA_push(type, données)` : `'collector'` pour une page vue, `'action'` et `'actionparam'` pour un clic. La vérification se fait sur quatre niveaux.
+
+| Niveau | Ce qu’on vérifie | Compte Eulerian |
+| --- | --- | --- |
+| 1. Tests unitaires (Vitest) | Construction de la page, moment et nombre de collectes | non |
+| 2. Test de bout en bout (Playwright, sur le build de `demo-app`) | `EA_push` remplacé par un espion : nombre et contenu des appels pendant un parcours réel | non |
+| 3. Navigateur (console et onglet Réseau) | Appels journalisés et requêtes réellement envoyées au domaine de collecte | non |
+| 4. Interface Eulerian | Données reçues et visibles dans les rapports | oui |
+
+Aides au débogage :
+
+- `window.dsfr.verbose = true` affiche chaque envoi dans la console (`analytics collector {…}`). `demo-app` l’active via une variable d’environnement facultative (par exemple `VITE_DSFR_ANALYTICS_VERBOSE`).
+- `dsfr.analytics.isDebugging = true` active le débogueur du marqueur Eulerian (`window._oEa.debug(1)`). Ce qu’il affiche reste à découvrir pendant le spike.
+
+Liste de vérification des niveaux 3 et 4, à suivre en tâches 1.2 et 8.2 :
+
+1. Au chargement de `/` : un seul `analytics collector` dans la console, avec le bon chemin et le bon titre. Dans l’onglet Réseau, le script Eulerian est chargé, puis une requête part vers le domaine de collecte.
+2. Navigation vers une autre page : un nouveau `collector` avec le nouveau chemin, et une nouvelle requête de collecte.
+3. Changement de requête seul (par exemple `?q=a` puis `?q=b`) : aucun nouveau `collector`.
+4. Clic sur un bouton, un lien et une carte : un envoi `action` pour chacun.
+5. Avec `isDebugging` activé : noter ce que le débogueur Eulerian affiche et le comparer aux envois de la console.
+6. Dans l’interface Eulerian : retrouver les pages vues et les clics du parcours, et noter le délai d’apparition des données ainsi que l’existence d’une vue en temps réel.
+
+## Risks / Trade-offs
+
+- [Conflit entre `Collapse` du `core` et les composants VueDsfr] → spike en première tâche, voir D7, et tests de non-régression sur les composants concernés.
+- [Dépendance à l’API interne du DSFR (`api.internals`, `readiness`), qui peut changer] → `@gouvfr/dsfr` reste épinglé en `~1.14`, le périmètre utilisé est réduit et typé, et la vérification fait partie de chaque montée de version du DSFR.
+- [Application qui charge déjà le JS du DSFR] → détection de `window.dsfr.core` et pas de double chargement. Cette situation est documentée comme non recommandée.
+- [Poids : environ 127 Ko de JS minifié, plus le script Eulerian] → payé seulement par les applications qui activent le plugin, dans un chunk asynchrone.
+- [Confidentialité et consentement] → le plugin ne fait que transmettre la configuration : le choix de l’exemption ou du consentement reste à l’application. La documentation renvoie aux règles du DSFR et d’Eulerian.
+- [Titre de repli périmé : `document.title` peut encore être celui de la page précédente au moment de `afterEach`] → documenté, `meta.title` est recommandé.
+
+## Migration Plan
+
+Changement additif, sans migration. Pour revenir en arrière, il suffit de retirer `app.use(createDsfrAnalytics(…))` côté application. Côté bibliothèque, retirer l’entrée `./analytics` serait une rupture à annoncer.
