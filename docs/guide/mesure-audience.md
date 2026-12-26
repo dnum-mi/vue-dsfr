@@ -209,6 +209,22 @@ Le plugin ne fait que transmettre la configuration au module du DSFR : le choix
 2. Dans l’onglet Réseau du navigateur, vérifiez que le script Eulerian est chargé depuis votre domaine de collecte. Un script d’environ 2 Ko, composé de fonctions vides, signifie que votre compte Eulerian n’est pas encore actif pour la collecte.
 3. Retrouvez enfin vos pages vues et vos clics dans l’interface Eulerian.
 
+::: tip Aucun envoi dans la console ?
+Le DSFR affiche beaucoup de messages en mode `verbose` : filtrez la console sur `analytics`. Si rien n’apparaît, ni au chargement ni au clic, le module analytics n’est sans doute jamais devenu prêt. Dans ce cas, le plugin reste volontairement silencieux. Collez cette ligne dans la console pour en trouver la cause :
+
+```js
+({ ready: dsfr.analytics?.isReady, eulerian: performance.getEntriesByType('resource').filter(r => r.name.includes('eulerian')).map(r => r.name), optOut: localStorage.getItem('_EA_') })
+```
+
+| Résultat | Cause | Solution |
+| --- | --- | --- |
+| `ready: false`, `eulerian: []` | le script Eulerian est bloqué par une extension (uBlock Origin, AdGuard…) ou par le navigateur (Brave, protection renforcée de Firefox) | désactiver le blocage pour le site, puis recharger |
+| `ready: false`, `optOut: '1'` | la mesure a été refusée dans ce navigateur (`disable()`) | `localStorage.removeItem('_EA_')`, puis recharger |
+| `ready: true` | la mesure fonctionne | vérifier que le niveau « Infos » de la console est affiché |
+
+Les bloqueurs concernent aussi une partie de vos visiteurs : leurs visites ne sont pas mesurées, sans erreur pour eux.
+:::
+
 ## Limites
 
 - Les ouvertures et fermetures de composants (accordéons, modales, onglets, navigation, menu latéral) ne sont pas encore mesurées.
