@@ -172,6 +172,28 @@ Le composable `useDsfrAnalytics` MUST donner accès, une fois le module `analyti
 - **WHEN** un composant appelle `useDsfrAnalytics` dans une application qui n’a pas installé le plugin
 - **THEN** une erreur est levée, dont le message en français indique d’installer `createDsfrAnalytics`
 
+### Requirement: Messages du DSFR masqués en production
+
+Lorsque le plugin charge lui-même le `core` du DSFR et que `site.environment` vaut `production`, il MUST activer l’option `production` du DSFR, qui masque ses messages de console (dont l’avertissement sur les éléments suivis sans attribut `id`). Une valeur `production` déjà définie dans `window.dsfr` par l’application MUST être conservée.
+
+#### Scenario: Site en production
+
+- **GIVEN** le plugin est installé avec `site.environment` égal à `production`, sans `production` dans `window.dsfr`
+- **WHEN** le `core` du DSFR est chargé
+- **THEN** la configuration lue par le `core` contient `production: true`
+
+#### Scenario: Site hors production
+
+- **GIVEN** le plugin est installé sans `site.environment`, ou avec une autre valeur que `production`
+- **WHEN** le `core` du DSFR est chargé
+- **THEN** la configuration lue par le `core` ne contient pas `production: true`, et les messages du DSFR restent visibles
+
+#### Scenario: Choix explicite de l’application
+
+- **GIVEN** `window.dsfr` contient `production: false` et `site.environment` vaut `production`
+- **WHEN** le `core` du DSFR est chargé
+- **THEN** la configuration lue par le `core` contient `production: false`
+
 ### Requirement: Suivi des clics sur les éléments génériques
 
 Lorsque l’option `isActionEnabled` est activée, les clics sur les éléments DSFR génériques rendus par VueDsfr et suivis par le module `analytics` (boutons, liens, cartes, tuiles, tags…) MUST être transmis à la mesure d’audience. Lorsque l’option est absente ou désactivée, comme dans le DSFR, le plugin MUST NOT transmettre de clic.

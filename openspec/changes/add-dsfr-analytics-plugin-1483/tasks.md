@@ -17,6 +17,7 @@
 - [x] 3.2 Implémenter `createDsfrAnalytics` : garde SSR, fusion de la configuration dans `window.dsfr` avec `collection: 'manual'`, chargement asynchrone de `core` (sauf s’il est déjà présent) puis de `analytics`, démarrage selon le spike. Vérification : tests Vitest (imports dynamiques simulés) pour « Configuration existante conservée », « Core déjà présent », « Montage non bloqué », « Rendu côté serveur » et « Script Eulerian bloqué ».
 - [x] 3.3 Appliquer la neutralisation du conflit `Collapse` retenue en 1.1, si nécessaire. Vérification : test de non-régression sur DsfrAccordion avec le plugin actif (« Accordéon avec le plugin actif »).
 - [x] 3.4 Transmettre `isActionEnabled` au module sans changer son défaut. Vérification : tests Vitest montrant que l’option absente donne `false` et que `true` est bien transmis.
+- [x] 3.5 Activer l’option `production` du DSFR quand `site.environment` vaut `production`, sans écraser une valeur déjà définie dans `window.dsfr`. Vérification : tests Vitest pour « Site en production », « Site hors production » et « Choix explicite de l’application ».
 
 ## 4. Pages vues liées au routeur
 
@@ -31,6 +32,7 @@
 ## 6. Documentation
 
 - [x] 6.1 Rédiger la page VitePress de la mesure d’audience : installation, options (`pagePath`, `getPage`…), description des pages via `route.meta`, API du composable, limites (palier 2 non couvert, titre de repli, application qui charge déjà le JS du DSFR, consentement à la charge de l’application, avertissement du DSFR pour les éléments suivis sans attribut `id`). L’ajouter à la barre latérale dans `.vitepress/config.ts`. Vérification : `pnpm docs:build` réussit et la page est accessible depuis la barre latérale.
+- [x] 6.2 Documenter les `id` des éléments suivis (voir D11) : uniques dans la page, stables d’une version et d’un parcours à l’autre, posés explicitement sur les composants, sans `useId()` ni `useRandomId()`, avec des exemples (élément isolé, liste construite à partir d’un identifiant métier), et l’effet de l’option `production`. Vérification : `pnpm docs:build` réussit et la section est présente.
 
 ## 7. Application de démonstration
 
@@ -47,4 +49,3 @@
 
 - Archiver le change en dernier commit de la PR vers `develop`, après la revue.
 - Le suivi des ouvertures et fermetures de composants (palier 2) fera l’objet d’une nouvelle issue et d’un nouveau change.
-- Créer une issue pour ajouter un `id` par défaut aux composants suivis par le module analytics (cartes, tuiles, boutons, barre de recherche…), afin de supprimer l’avertissement « Analytics API requires an id ».

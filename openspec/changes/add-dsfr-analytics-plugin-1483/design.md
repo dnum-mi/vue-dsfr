@@ -179,6 +179,16 @@ Constats de la tâche 1.2 avec le vrai domaine de collecte (`o753f24o.eulerian.i
 - Le script Eulerian se charge et le module devient prêt, mais le script servi est **inactif** : 2 353 octets de fonctions vides (`EA_collector`, `EA_button`… qui renvoient `1`), identiques avec un référent `localhost` ou `https://demo.vue-ds.fr`. Aucune requête de collecte ne part, et `window._oEa` (le débogueur) est absent. Le compte Eulerian, encore « en attente de validation » de l’installation du tag, n’est pas actif côté collecte. Les points 1 (requête de collecte) et 5 (débogueur) restent donc à vérifier quand Eulerian servira le vrai script. Un script de plusieurs dizaines de Ko au lieu de 2 Ko en sera le signe.
 - La console affiche `Analytics API requires an id to be set on tracked element` pour chaque élément suivi sans attribut `id` (bouton de recherche de l’en-tête, lien d’évitement, barre de recherche, cartes, tuiles…). Les envois partent quand même (l’action de la carte est bien rattachée à la page suivante), mais l’`id` sert au DSFR à identifier l’élément dans les actions. La documentation doit le signaler, et l’ajout d’un `id` par défaut aux composants concernés est à envisager dans un change ultérieur.
 
+### D11. Pas d’`id` automatique sur les éléments suivis
+
+Le DSFR ajoute l’`id` d’un élément suivi au nom de l’action envoyée à Eulerian (`(click)_libelle_[id]`), et les rapports regroupent les actions par nom. Un `id` doit donc être **unique dans la page** et **stable** d’une version à l’autre de l’application comme d’un parcours à l’autre.
+
+- **Décision** : VueDsfr ne génère pas d’`id` automatique sur les éléments suivis. Les composants concernés (`DsfrButton`, `DsfrCard`, `DsfrTile`, `DsfrTag`…) transmettent déjà l’attribut `id` à leur élément racine : l’application pose des `id` explicites là où elle veut analyser les clics. Sans `id`, le DSFR nomme l’action d’après le libellé et le contexte de l’élément, ce qui reste stable et lisible.
+- Le plugin active l’option `production` du DSFR quand `site.environment` vaut `production` (sans écraser un choix explicite de l’application) : l’avertissement « Analytics API requires an id » reste visible en développement, où il aide à repérer les éléments à identifier, et disparaît en production.
+- **Alternatives écartées** :
+  - `id` générés avec `useId()` (ou `useRandomId()`) : ils dépendent de l’ordre de création des composants, donc du parcours dans la SPA et de l’arbre de composants. Le même élément produirait des noms d’action différents, et ses statistiques seraient éclatées ;
+  - `id` dérivés du libellé : stables, mais deux éléments au même libellé auraient le même `id`, ce qui rend le HTML invalide et casse les références d’accessibilité (`aria-controls`, `label for`).
+
 ## Risks / Trade-offs
 
 - [Conflit entre `Collapse` du `core` et les composants VueDsfr] → spike en première tâche, voir D7, et tests de non-régression sur les composants concernés.

@@ -129,7 +129,45 @@ Avec la valeur par défaut, une recherche ou un filtre qui ne modifie que la req
 Comme dans le DSFR, le suivi des clics est **désactivé par défaut** : seules les pages vues sont envoyées. Avec `isActionEnabled: true`, le module du DSFR suit les clics sur les éléments génériques rendus par VueDsfr (boutons, liens, cartes, tuiles, tags…). Avec `isActionEnabled: 'reduce'`, il ne suit que les éléments qui portent l’attribut `data-fr-analytics-action`.
 
 - Un clic sur un lien interne (une carte qui mène à une autre page, par exemple) n’est pas envoyé immédiatement : le DSFR le rattache à la page vue suivante.
-- Le DSFR affiche dans la console l’avertissement `Analytics API requires an id to be set on tracked element` pour chaque élément suivi sans attribut `id`. Le clic est tout de même envoyé, mais l’`id` sert à identifier l’élément : renseignez-le sur les composants dont vous voulez analyser les clics.
+
+### Identifier les éléments suivis
+
+Le DSFR ajoute l’`id` d’un élément suivi au nom de l’action envoyée à Eulerian, et les rapports regroupent les clics par nom d’action :
+
+```text
+sans id : (click)_envoyer_la_demande
+avec id : (click)_envoyer_la_demande_[btn-envoyer-demande]
+```
+
+Sans `id`, le DSFR nomme l’action d’après le libellé et le contexte de l’élément (titres, pied de page…). Ce nom est stable, mais deux éléments au même libellé dans un même contexte sont confondus. Posez un `id` sur les éléments dont vous voulez analyser les clics. Cet `id` doit être :
+
+- **unique dans la page**, comme tout `id` HTML. Un `id` en double rend le HTML invalide et casse les références d’accessibilité (`aria-controls`, `label for`…) ;
+- **stable** : le même élément doit garder le même `id` d’une version à l’autre de l’application, et quel que soit le parcours du visiteur. Sinon, ses statistiques sont éclatées entre plusieurs noms d’action ;
+- **parlant**, puisqu’il apparaît dans les rapports.
+
+::: warning N’utilisez pas `useId()` ni `useRandomId()` pour ces `id`
+Les `id` générés par `useId()` (`v-16`, `v-50`…) dépendent de l’ordre de création des composants : dans une SPA, le même bouton change d’`id` selon les pages visitées avant lui, et à chaque évolution de l’arbre de composants. Ceux de `useRandomId()` changent à chaque affichage. Dans les deux cas, chaque clic produirait un nom d’action différent. C’est pour cette raison que VueDsfr ne génère pas d’`id` automatique sur les éléments suivis.
+:::
+
+Les composants suivis (`DsfrButton`, `DsfrCard`, `DsfrTile`, `DsfrTag`…) transmettent l’attribut `id` à leur élément principal :
+
+```vue
+<DsfrButton id="btn-envoyer-demande" label="Envoyer la demande" />
+```
+
+Dans une liste, construisez l’`id` à partir d’un identifiant métier stable, jamais à partir de l’index :
+
+```vue
+<DsfrCard
+  v-for="demarche in demarches"
+  :id="`carte-demarche-${demarche.code}`"
+  :key="demarche.code"
+  :title="demarche.titre"
+  :link="demarche.lien"
+/>
+```
+
+Tant qu’un élément suivi n’a pas d’`id`, le DSFR affiche dans la console l’avertissement `Analytics API requires an id to be set on tracked element`. Le clic est tout de même envoyé. Quand `site.environment` vaut `production`, le plugin active l’option `production` du DSFR, qui masque ses messages de console : l’avertissement n’est donc visible qu’en développement, où il aide à repérer les éléments à identifier. Pour garder les messages en production, définissez `window.dsfr = { production: false }` avant d’installer le plugin.
 
 ## API de mesure
 
