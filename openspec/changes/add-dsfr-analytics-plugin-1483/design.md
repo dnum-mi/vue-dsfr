@@ -134,11 +134,12 @@ Le `core` enregistre aussi `InjectSvg` (`[data-fr-inject-svg]`), `Ratio` (`.fr-r
 Un compte Eulerian de test existe pour l’application de démonstration publiée sur <https://demo.vue-ds.fr>. `demo-app` sert donc à la fois de terrain pour le spike et de site de validation de bout en bout : on vérifie la réception des pages vues et des clics dans l’interface Eulerian, et pas seulement les appels réseau.
 
 - Le domaine Eulerian est fourni par une variable d’environnement de build (par exemple `VITE_DSFR_ANALYTICS_DOMAIN`) et n’est pas écrit en dur.
-- Si la variable est absente, `demo-app` n’installe pas le plugin. Le développement local, les forks et les aperçus de PR n’envoient donc aucune donnée au compte de test.
-- <https://demo.vue-ds.fr> est déployé par Netlify à chaque fusion dans `main`. Pour valider avant une release, Netlify publie aussi la branche `demo` (« Branch deploy »). Les premiers travaux de ce change y sont fusionnés pour être testés sur le compte Eulerian.
-- La variable est déclarée dans Netlify pour le contexte « Production » et pour le déploiement de la branche `demo`. Les « Deploy Previews » et les autres branches ne la reçoivent pas et n’envoient donc rien.
-- L’adresse du déploiement de branche (de la forme `demo--<site>.netlify.app`) n’est pas `demo.vue-ds.fr` : elle doit être déclarée comme site autorisé dans le compte Eulerian si celui-ci filtre par domaine.
-- La branche `demo` sert uniquement à la validation : chaque PR de fonctionnalité vise d’abord `demo`, puis `develop` une fois validée. `demo` n’est jamais fusionnée dans `develop`, pour ne pas y faire remonter de travaux expérimentaux.
+- Si la variable est absente, `demo-app` n’installe pas le plugin : le développement local et les forks n’envoient aucune donnée au compte de test.
+- <https://demo.vue-ds.fr> est déployé par Netlify à chaque fusion dans `main`, et chaque PR dispose d’un aperçu Netlify (« Deploy Preview », `deploy-preview-<numéro>--demo-vue-dsfr.netlify.app`).
+- La variable est déclarée dans Netlify pour la production **et** pour les « Deploy Previews ». La validation se fait donc directement sur l’aperçu de la PR, mis à jour à chaque push, avant la revue et la fusion dans `develop`. Pour voir les envois dans la console d’un aperçu construit en production, on ajoute `?verbose=true` à l’adresse.
+- Contrepartie acceptée : les aperçus de toutes les PR du dépôt envoient des données au compte Eulerian de test. Le domaine de collecte n’est pas un secret, puisqu’il figure dans les pages publiées.
+- Si le compte Eulerian filtre par domaine, les adresses des aperçus (`*.netlify.app`) doivent y être autorisées.
+- **Alternative écartée** : une branche `demo` dédiée, avec son propre déploiement Netlify. Elle imposait deux PR par fonctionnalité et une branche à ne jamais fusionner dans `develop`, pour un résultat équivalent à l’aperçu.
 - `demo-app` sert d’exemple de référence : routes décrites par `meta.title` et `meta.analytics`, et au moins un cas dynamique via `getPage`.
 
 ### D9. Suivi des clics : le défaut du DSFR est conservé

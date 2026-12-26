@@ -37,13 +37,12 @@
 ## 7. Application de démonstration
 
 - [x] 7.1 Installer le plugin dans `demo-app` uniquement si `VITE_DSFR_ANALYTICS_DOMAIN` est définie, avec `isActionEnabled` activé et `verbose` piloté par `VITE_DSFR_ANALYTICS_VERBOSE`, décrire les routes avec `meta.title` et `meta.analytics`, et ajouter un cas dynamique via `getPage`. Vérification : `pnpm build:demo` réussit sans la variable (aucun appel vers Eulerian en local) et avec la variable définie dans un `.env.local`.
-- [ ] 7.2 Écrire un test de bout en bout Playwright sur le build de `demo-app`, où `window.EA_push` est remplacé par un espion (aucun appel réseau vers Eulerian). Il couvre une collecte au chargement, une par changement de page, aucune pour un changement de requête seul, et un envoi `action` pour un clic sur un bouton, un lien et une carte. Vérification : le test passe en local et dans la CI.
+- [x] 7.2 Écrire un test de bout en bout Playwright sur le build de `demo-app`, où `window.EA_push` est remplacé par un espion (aucun appel réseau vers Eulerian). Il couvre une collecte au chargement, une par changement de page, aucune pour un changement de requête seul, et un envoi `action` pour un clic sur un bouton, un lien et une carte. Vérification : le test passe en local et dans la CI.
 
-## 8. Validation sur la branche `demo`
+## 8. Validation sur l’aperçu Netlify de la PR
 
-- [ ] 8.1 Avec le mainteneur : créer la branche distante `demo` depuis `develop`, activer son déploiement de branche sur Netlify, déclarer `VITE_DSFR_ANALYTICS_DOMAIN` pour la production et pour cette branche uniquement, et autoriser l’adresse du déploiement de branche dans le compte Eulerian si nécessaire. Vérification : la branche `demo` est publiée par Netlify et la variable n’est pas visible dans les « Deploy Previews ».
-- [ ] 8.2 Ouvrir une PR de cette branche vers `demo`, la fusionner, puis dérouler toute la liste de vérification de D10 (points 1 à 6) sur le déploiement de la branche `demo`. Vérification : constats notés dans la PR vers `demo`, et D10 complété avec ce qu’on a appris du débogueur et des rapports Eulerian.
-- [ ] 8.3 Ouvrir la PR de cette branche vers `develop` une fois la validation faite, sans fusionner `demo` dans `develop`. Vérification : PR ouverte vers `develop`, liée à #1483.
+- [x] 8.1 Vérifier que l’aperçu Netlify de la PR vers `develop` contient la mesure d’audience (variable `VITE_DSFR_ANALYTICS_DOMAIN` appliquée aux « Deploy Previews ») et, si le compte Eulerian filtre par domaine, que les adresses `*.netlify.app` y sont autorisées. Vérification : le bundle de l’aperçu contient le domaine de collecte et les chunks `core` et `analytics` du DSFR.
+- [ ] 8.2 Dérouler toute la liste de vérification de D10 (points 1 à 6) sur l’aperçu de la PR, avec `?verbose=true`. Vérification : constats notés dans la PR, et D10 complété avec ce qu’on a appris du débogueur et des rapports Eulerian.
 
 ## Workflow follow-up
 
