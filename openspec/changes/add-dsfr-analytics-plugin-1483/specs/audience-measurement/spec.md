@@ -55,6 +55,16 @@ Le plugin MUST NOT accéder à `window` ni à `document`, ni charger de module, 
 - **WHEN** l’application est rendue côté serveur avec le plugin installé
 - **THEN** le rendu réussit sans erreur et aucune collecte n’est déclenchée
 
+### Requirement: Mesure indisponible sans erreur
+
+Si le script Eulerian ne peut pas être chargé (bloqueur, domaine incorrect, refus de la mesure par le visiteur), le plugin MUST NOT lever d’erreur ni perturber l’application. Aucune collecte n’est alors déclenchée, et les appels faits via `useDsfrAnalytics` MUST être ignorés sans erreur.
+
+#### Scenario: Script Eulerian bloqué
+
+- **GIVEN** le chargement du script Eulerian échoue
+- **WHEN** le visiteur navigue dans l’application et qu’un composant renseigne une recherche via `useDsfrAnalytics`
+- **THEN** aucune erreur n’est levée, aucune collecte n’est déclenchée et l’application fonctionne normalement
+
 ### Requirement: Page vue au chargement initial
 
 Le plugin MUST déclencher une collecte pour la route courante quand le routeur a résolu la navigation initiale et que le module `analytics` est prêt.

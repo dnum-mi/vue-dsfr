@@ -64,6 +64,22 @@ install(app)
 - La configuration est **fusionnée** dans `window.dsfr` et ne le remplace jamais, pour rester compatible avec `init-dsfr.ts`, quel que soit l’ordre d’import.
 - L’installation ne bloque pas le montage de l’application : le chargement est asynchrone. Les appels faits avant la fin du chargement attendent la promesse de disponibilité.
 
+**Modalité de démarrage, validée par le spike (tâche 1.2) :**
+
+1. Fusionner la configuration dans `window.dsfr`, avec `mode: 'vue'`, **avant** d’importer `core`. Le `core` lit `window.dsfr` une seule fois, à son chargement, et c’est cette copie (`dsfr.internals.configuration.analytics`) que lit le module `analytics`.
+2. Importer `core`, puis `analytics`. En mode `vue`, le moteur ne démarre pas tout seul.
+3. Retirer l’enregistrement de `Collapse` (voir D7), puis appeler `dsfr.start()`. Comme les imports sont asynchrones, le démarrage a lieu après le montage de l’application, et l’observateur de mutations du `core` prend en charge les éléments rendus plus tard. Le premier rendu n’attend donc pas le JS du DSFR.
+4. Attendre `dsfr.analytics.readiness`. La promesse est résolue au chargement du script Eulerian. Elle est **rejetée** si ce script ne se charge pas (domaine incorrect, bloqueur de publicité, refus de la mesure via `_EA_disabled`). Le plugin traite ce rejet sans lever d’erreur : la mesure reste simplement inactive, et les appels faits via `useDsfrAnalytics` sont ignorés.
+
+Constats du spike, faits avec un faux script Eulerian servi par Playwright et un espion sur `window.EA_push` :
+
+- Le module est prêt quelques millisecondes après le chargement du script, sans erreur.
+- En simulant le plugin par un `router.afterEach` qui renseigne `page.path` et `page.title` avant `collect()` : une collecte au chargement, une par changement de page, aucune pour un changement de requête seul.
+- Avec `isActionEnabled`, un clic sur un bouton `.fr-btn` ou sur un lien externe envoie une `action`. Un clic sur un lien interne (carte, `RouterLink`) n’envoie pas d’`action` immédiate : le DSFR rattache cette action à la collecte de la page d’arrivée. Il est donc indispensable que la collecte suive la navigation, ce que garantit `afterEach`.
+- Le module crée ses instances de suivi (`ButtonActionee`, `LinkActionee`, `CardActionee`, `TileActionee`, `TagActionee`, `FooterActionee`…) sur les éléments rendus par VueDsfr, sans aucun module de composant du DSFR.
+- Le DSFR normalise les données de page (`page_title` en minuscules, par exemple) et ajoute ses propres valeurs par défaut (`page_template` et `pagegroup` à `autres`, `site_environment` à `dev`, `page_components`…). La documentation devra indiquer quelles valeurs renseigner via `meta.analytics` et les options du site.
+- `Ratio` crée une instance sur `.fr-responsive-img` mais n’écrit aucun style dans un navigateur qui gère `aspect-ratio`. Il est conservé.
+
 ### D3. Collecte en mode `manual`, pilotée par le routeur
 
 Le plugin impose `collection: 'manual'` et appelle `collect()` après chaque navigation réussie.
@@ -100,6 +116,18 @@ La décision est **suspendue au spike**, première tâche du change. Le spike ch
 1. aucun effet visible : on documente et on garde un test de non-régression ;
 2. conflit : on neutralise l’enregistrement de `Collapse` avant le démarrage, si l’API interne le permet, ou on retarde ou restreint le démarrage du moteur ;
 3. conflit impossible à neutraliser proprement : on revient à cette conception avant d’implémenter.
+
+**Résultat du spike (tâche 1.1) : option 2 retenue.**
+
+Le spike (script Playwright non versionné, sur `demo-app`, DSFR 1.14.4, fenêtre de 1 280 px) compare trois situations : sans JS du DSFR, avec `core` et `analytics`, et avec `core` et `analytics` après retrait de l’enregistrement de `Collapse`. Les parcours testés sont un accordéon seul, un groupe de trois accordéons (ouvrir le deuxième ferme le premier, sans clic sur celui-ci), les menus de la navigation principale et les sous-rubriques du menu latéral.
+
+- Au démarrage, le `core` crée des instances `Collapse` et `CollapseButton` sur **tous** les `.fr-collapse` de la page (sélecteur de langue, navigation, méga-menu, fil d’Ariane, accordéons, transcription, menu latéral) et leur ajoute l’attribut `data-fr-js-collapse`.
+- Avec ces instances, `aria-expanded`, la classe `fr-collapse--expanded` et la hauteur finale restent identiques à chaque étape, y compris dans les séquences de groupe pilotées par Vue. En revanche, la variable CSS `--collapse`, qui sert à l’animation, est réécrite par le `core` avec une valeur différente (écart de 4 px pour la navigation et le menu latéral). Deux moteurs écrivent donc dans le même DOM.
+- Après retrait de l’enregistrement de `Collapse` avant `dsfr.start()`, le résultat est strictement identique à la situation sans JS du DSFR, aucune instance n’est créée sur ces pages et aucune erreur n’apparaît.
+
+Mise en œuvre : avant `dsfr.start()`, le plugin parcourt `dsfr.internals.state.getModule('register').collection` et retire, avec `remove()`, les enregistrements dont `InstanceClass` est `dsfr.core.Collapse`.
+
+Le `core` enregistre aussi `InjectSvg` (`[data-fr-inject-svg]`), `Ratio` (`.fr-ratio*`, `.fr-responsive-img*`, `.fr-responsive-vid*`), `AssessFile` et `AssessDetail` (`[data-fr-assess-file]`). Aucun n’a créé d’instance sur les pages testées. `Ratio` peut agir sur les images responsives de VueDsfr (cartes, contenus médias) : son effet est à vérifier en tâche 1.2, avant de décider s’il faut aussi le retirer. Vérifié en tâche 1.2 : aucun effet, il est conservé (voir D2).
 
 ### D8. Validation réelle sur l’application de démonstration
 
@@ -145,6 +173,11 @@ Liste de vérification des niveaux 3 et 4, à suivre en tâches 1.2 et 8.2 :
 4. Clic sur un bouton, un lien et une carte : un envoi `action` pour chacun.
 5. Avec `isDebugging` activé : noter ce que le débogueur Eulerian affiche et le comparer aux envois de la console.
 6. Dans l’interface Eulerian : retrouver les pages vues et les clics du parcours, et noter le délai d’apparition des données ainsi que l’existence d’une vue en temps réel.
+
+Constats de la tâche 1.2 avec le vrai domaine de collecte (`o753f24o.eulerian.io`), depuis `localhost` :
+
+- Le script Eulerian se charge et le module devient prêt, mais le script servi est **inactif** : 2 353 octets de fonctions vides (`EA_collector`, `EA_button`… qui renvoient `1`), identiques avec un référent `localhost` ou `https://demo.vue-ds.fr`. Aucune requête de collecte ne part, et `window._oEa` (le débogueur) est absent. Le compte Eulerian, encore « en attente de validation » de l’installation du tag, n’est pas actif côté collecte. Les points 1 (requête de collecte) et 5 (débogueur) restent donc à vérifier quand Eulerian servira le vrai script. Un script de plusieurs dizaines de Ko au lieu de 2 Ko en sera le signe.
+- La console affiche `Analytics API requires an id to be set on tracked element` pour chaque élément suivi sans attribut `id` (bouton de recherche de l’en-tête, lien d’évitement, barre de recherche, cartes, tuiles…). Les envois partent quand même (l’action de la carte est bien rattachée à la page suivante), mais l’`id` sert au DSFR à identifier l’élément dans les actions. La documentation doit le signaler, et l’ajout d’un `id` par défaut aux composants concernés est à envisager dans un change ultérieur.
 
 ## Risks / Trade-offs
 
