@@ -180,6 +180,12 @@ Constats de la tâche 1.2 avec le vrai domaine de collecte (`o753f24o.eulerian.i
 - Le script Eulerian se charge et le module devient prêt, mais le script servi est **inactif** : 2 353 octets de fonctions vides (`EA_collector`, `EA_button`… qui renvoient `1`), identiques avec un référent `localhost` ou `https://demo.vue-ds.fr`. Aucune requête de collecte ne part, et `window._oEa` (le débogueur) est absent. Le compte Eulerian, encore « en attente de validation » de l’installation du tag, n’est pas actif côté collecte. Les points 1 (requête de collecte) et 5 (débogueur) restent donc à vérifier quand Eulerian servira le vrai script. Un script de plusieurs dizaines de Ko au lieu de 2 Ko en sera le signe.
 - La console affiche `Analytics API requires an id to be set on tracked element` pour chaque élément suivi sans attribut `id` (bouton de recherche de l’en-tête, lien d’évitement, barre de recherche, cartes, tuiles…). Les envois partent quand même (l’action de la carte est bien rattachée à la page suivante), mais l’`id` sert au DSFR à identifier l’élément dans les actions. La documentation doit le signaler, et l’ajout d’un `id` par défaut aux composants concernés est à envisager dans un change ultérieur.
 
+Constats de la tâche 8.2 sur l’aperçu de la PR #1484 (<https://deploy-preview-1484--demo-vue-dsfr.netlify.app/?verbose=true>), le 26 décembre 2026 :
+
+- Points 1 à 4 **conformes** dans le navigateur du mainteneur : une collecte au chargement avec les données de `meta`, une par changement de page, aucune pour un changement de requête seul, une `action` pour un bouton et pour un lien externe, l’action d’une carte rattachée à la page d’arrivée, et le titre dynamique produit par `getPage`.
+- Avec uBlock Origin actif, **rien** n’est envoyé, ni au chargement ni au clic : le script Eulerian est bloqué, le module ne devient jamais prêt et le plugin reste silencieux, comme prévu. La documentation donne une commande de diagnostic pour ce cas.
+- Le compte Eulerian sert toujours le script inactif de 2 353 octets : les points 5 (débogueur) et 6 (rapports Eulerian) restent à vérifier après son activation.
+
 ### D11. Pas d’`id` automatique sur les éléments suivis
 
 Le DSFR ajoute l’`id` d’un élément suivi au nom de l’action envoyée à Eulerian (`(click)_libelle_[id]`), et les rapports regroupent les actions par nom. Un `id` doit donc être **unique dans la page** et **stable** d’une version à l’autre de l’application comme d’un parcours à l’autre.
