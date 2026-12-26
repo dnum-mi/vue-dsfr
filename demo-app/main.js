@@ -15,10 +15,14 @@ import '@gouvfr/dsfr/dist/utility/icons/icons.main.min.css'
 
 import './main.css'
 
-// Configuration du DSFR, à définir avant l’installation du plugin de mesure d’audience
+// Configuration du DSFR, à définir avant l’installation du plugin de mesure d’audience.
+// `production: false` garde les messages visibles : sinon, l’option `production` activée par le plugin
+// pour un site en production l’emporterait sur `verbose`.
+const verbose = import.meta.env.VITE_DSFR_ANALYTICS_VERBOSE === 'true'
 window.dsfr = {
   ...window.dsfr,
-  verbose: import.meta.env.VITE_DSFR_ANALYTICS_VERBOSE === 'true',
+  verbose,
+  ...(verbose && { production: false }),
 }
 
 const app = createApp(App)
