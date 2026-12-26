@@ -62,6 +62,7 @@ install(app)
 ```
 
 - La configuration est **fusionnée** dans `window.dsfr` et ne le remplace jamais, pour rester compatible avec `init-dsfr.ts`, quel que soit l’ordre d’import.
+- Le chargement est **mutualisé** au niveau du module : des installations successives (application démontée puis recréée dans le même document) ou simultanées obtiennent le même module analytics. Si `window.dsfr.analytics` est déjà le module (application qui charge le JS du DSFR, ou installation précédente), il est réutilisé sans être remplacé par un objet de configuration : les imports dynamiques étant en cache, le DSFR ne serait pas réexécuté et la mesure resterait inactive. Le DSFR ne lit sa configuration qu’au chargement : celle de la première installation est conservée. Un chargement qui échoue n’est pas mémorisé, pour qu’une installation suivante puisse réessayer. Ce point a été relevé par la revue automatique de la PR.
 - L’installation ne bloque pas le montage de l’application : le chargement est asynchrone. Les appels faits avant la fin du chargement attendent la promesse de disponibilité.
 
 **Modalité de démarrage, validée par le spike (tâche 1.2) :**

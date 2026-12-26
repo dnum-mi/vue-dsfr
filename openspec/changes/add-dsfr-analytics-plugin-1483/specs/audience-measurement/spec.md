@@ -36,6 +36,23 @@ La mesure d’audience MUST être fournie par le sous-chemin `@gouvminint/vue-ds
 - **WHEN** le plugin est installé
 - **THEN** seul le module `analytics` est chargé
 
+### Requirement: Chargement partagé
+
+Si le module `analytics` du DSFR est déjà présent dans la page, le plugin MUST le réutiliser tel quel, sans le remplacer ni le recharger. Plusieurs installations du plugin dans le même document, successives ou simultanées, MUST partager le même chargement.
+
+#### Scenario: Module analytics déjà présent
+
+- **GIVEN** une page où `window.dsfr.analytics` est déjà le module analytics du DSFR
+- **WHEN** le plugin est installé
+- **THEN** aucun module du DSFR n’est chargé et le plugin utilise ce module
+
+#### Scenario: Application recréée
+
+- **GIVEN** une application qui a installé le plugin, puis a été démontée
+- **WHEN** une nouvelle application installe le plugin dans le même document
+- **THEN** elle réutilise le module déjà chargé et envoie ses pages vues
+- **AND** la configuration de la première installation est conservée, car le DSFR ne la lit qu’au chargement
+
 ### Requirement: Configuration transmise au module DSFR
 
 Le plugin MUST transmettre au module `analytics` du DSFR la configuration fournie dans `DsfrAnalyticsOptions` (domaine Eulerian, site, utilisateur…) en mode de collecte manuel. Il MUST fusionner cette configuration avec un `window.dsfr` existant, sans écraser ses autres propriétés.

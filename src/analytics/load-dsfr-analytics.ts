@@ -140,21 +140,50 @@ function isAnalyticsModule (value: DsfrGlobal['analytics']): value is DsfrAnalyt
 }
 
 /**
+ * Chargement en cours ou terminé, partagé par toutes les installations du plugin dans le document.
+ */
+let loading: Promise<DsfrAnalyticsModule | undefined> | undefined
+
+/**
  * Charge à la demande le `core` et le module analytics du DSFR, puis démarre le moteur.
  *
+ * - Si le module analytics est déjà présent (application qui charge le JS du DSFR, ou application
+ *   démontée puis recréée dans le même document) : il est réutilisé tel quel. Le DSFR ne lit sa
+ *   configuration qu’au chargement : celle de la première installation est conservée.
  * - Si le `core` n’est pas présent : la configuration est fusionnée dans `window.dsfr` (en mode `vue`,
  *   pour empêcher le démarrage automatique) avant l’import du `core`, qui la lit à son chargement.
  *   `Collapse` est retiré avant le démarrage.
- * - Si le `core` est déjà présent (application qui charge le JS du DSFR) : il n’est pas rechargé,
+ * - Si le `core` est déjà présent sans le module analytics : il n’est pas rechargé,
  *   la configuration est passée via `window.dsfr.analytics` et le moteur n’est pas modifié.
+ *
+ * Le chargement est mutualisé : des installations successives ou simultanées obtiennent le même module.
+ * Un chargement qui échoue n’est pas mémorisé, pour qu’une installation suivante puisse réessayer.
  *
  * @returns le module analytics une fois chargé (pas forcément prêt), ou `undefined` si le chargement
  * échoue. Ne lève jamais d’erreur.
  */
-export async function loadDsfrAnalyticsModule (options: DsfrAnalyticsOptions): Promise<DsfrAnalyticsModule | undefined> {
-  const config = buildAnalyticsConfig(options)
+export function loadDsfrAnalyticsModule (options: DsfrAnalyticsOptions): Promise<DsfrAnalyticsModule | undefined> {
+  if (!loading) {
+    const current = importDsfrAnalyticsModule(options)
+    loading = current
+    current.then((analytics) => {
+      if (!analytics && loading === current) {
+        loading = undefined
+      }
+    })
+  }
+  return loading
+}
+
+async function importDsfrAnalyticsModule (options: DsfrAnalyticsOptions): Promise<DsfrAnalyticsModule | undefined> {
   try {
     const existing = getDsfrGlobal()
+    const loadedAnalytics = existing?.analytics
+    if (isAnalyticsModule(loadedAnalytics)) {
+      return loadedAnalytics
+    }
+
+    const config = buildAnalyticsConfig(options)
     const hasCore = existing?.core !== undefined
 
     if (hasCore) {

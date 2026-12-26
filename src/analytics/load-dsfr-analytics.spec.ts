@@ -12,6 +12,9 @@ const env = {
   coreLoads: 0,
   analyticsLoads: 0,
   coreGate: undefined as Promise<void> | undefined,
+  coreFailures: 0,
+  collects: 0,
+  starts: 0,
   readinessFails: false,
   receivedConfig: undefined as unknown,
   registrationsAtStart: [] as string[],
@@ -25,6 +28,10 @@ const testWindow = () => window as TestWindow
 async function fakeCoreModule () {
   if (env.coreGate) {
     await env.coreGate
+  }
+  if (env.coreFailures > 0) {
+    env.coreFailures--
+    throw new Error('chunk loading error')
   }
   env.coreLoads++
   const configuration = (window as TestWindow).dsfr ?? {}
@@ -43,6 +50,7 @@ async function fakeCoreModule () {
     core: { Collapse },
     internals: { configuration, state: { getModule: () => register } },
     start: () => {
+      env.starts++
       env.registrationsAtStart = collection.map(({ InstanceClass }) => (InstanceClass as { name: string }).name)
     },
   } as TestWindow['dsfr']
@@ -63,7 +71,9 @@ function fakeAnalyticsModule () {
       search: {},
       funnel: {},
       opt: { enable: () => {}, disable: () => {} },
-      collect: () => {},
+      collect: () => {
+        env.collects++
+      },
     }
   }
   return {}
@@ -83,6 +93,9 @@ beforeEach(() => {
     coreLoads: 0,
     analyticsLoads: 0,
     coreGate: undefined,
+    coreFailures: 0,
+    collects: 0,
+    starts: 0,
     readinessFails: false,
     receivedConfig: undefined,
     registrationsAtStart: [],
@@ -145,6 +158,53 @@ describe('loadDsfrAnalytics', () => {
     const { loadDsfrAnalytics } = await loadModule()
 
     await expect(loadDsfrAnalytics(options)).resolves.toBeUndefined()
+  })
+})
+
+describe('installations répétées', () => {
+  it('réutilise le module déjà chargé pour une installation suivante (« Application recréée »)', async () => {
+    const { loadDsfrAnalytics } = await loadModule()
+
+    const first = await loadDsfrAnalytics(options)
+    const second = await loadDsfrAnalytics({ ...options, domain: 'autre.eulerian.io' })
+
+    expect(first).toBeDefined()
+    expect(second).toBe(first)
+    expect(env.coreLoads).toBe(1)
+    expect(env.analyticsLoads).toBe(1)
+    expect(env.starts).toBe(1)
+    expect(env.receivedConfig).toMatchObject({ domain: 'test.eulerian.io' })
+  })
+
+  it('mutualise des installations simultanées', async () => {
+    const { loadDsfrAnalytics } = await loadModule()
+
+    const [first, second] = await Promise.all([loadDsfrAnalytics(options), loadDsfrAnalytics(options)])
+
+    expect(first).toBeDefined()
+    expect(second).toBe(first)
+    expect(env.coreLoads).toBe(1)
+    expect(env.starts).toBe(1)
+  })
+
+  it('réutilise le module analytics chargé par l’application sans le remplacer (« Module analytics déjà présent »)', async () => {
+    const analytics = { readiness: Promise.resolve() } as NonNullable<DsfrGlobal['analytics']>
+    testWindow().dsfr = { core: { Collapse: class {} }, analytics }
+    const { loadDsfrAnalytics } = await loadModule()
+
+    await expect(loadDsfrAnalytics(options)).resolves.toBe(analytics)
+    expect(testWindow().dsfr?.analytics).toBe(analytics)
+    expect(env.coreLoads).toBe(0)
+    expect(env.analyticsLoads).toBe(0)
+  })
+
+  it('réessaie le chargement après un échec', async () => {
+    env.coreFailures = 1
+    const { loadDsfrAnalytics } = await loadModule()
+
+    await expect(loadDsfrAnalytics(options)).resolves.toBeUndefined()
+    await expect(loadDsfrAnalytics(options)).resolves.toBeDefined()
+    expect(env.coreLoads).toBe(1)
   })
 })
 
@@ -219,6 +279,19 @@ describe('createDsfrAnalytics', () => {
     expect(env.coreLoads).toBe(0)
     openGate()
     await vi.waitFor(() => expect(env.analyticsLoads).toBe(1))
+  })
+
+  it('envoie une page vue depuis une application démontée puis recréée (« Application recréée »)', async () => {
+    const { createDsfrAnalytics } = await import('./create-dsfr-analytics')
+
+    for (const expectedCollects of [1, 2]) {
+      const router = createRouter({ history: createMemoryHistory(), routes: [{ path: '/', component: App }] })
+      const app = createApp(App).use(router).use(createDsfrAnalytics({ ...options, router }))
+      app.mount(document.createElement('div'))
+      await vi.waitFor(() => expect(env.collects).toBe(expectedCollects))
+      app.unmount()
+    }
+    expect(env.coreLoads).toBe(1)
   })
 
   it('ne fait rien côté serveur (« Rendu côté serveur »)', async () => {
