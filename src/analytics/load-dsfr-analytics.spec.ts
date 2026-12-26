@@ -148,6 +148,41 @@ describe('loadDsfrAnalytics', () => {
   })
 })
 
+describe('option production du DSFR', () => {
+  it('est activée pour un site en production (« Site en production »)', async () => {
+    const { loadDsfrAnalytics } = await loadModule()
+
+    await loadDsfrAnalytics({ ...options, site: { environment: 'production' } })
+
+    expect(testWindow().dsfr?.internals?.configuration).toMatchObject({ production: true })
+  })
+
+  it('n’est pas activée hors production (« Site hors production »)', async () => {
+    const { loadDsfrAnalytics } = await loadModule()
+
+    await loadDsfrAnalytics(options)
+
+    expect(testWindow().dsfr?.internals?.configuration).not.toHaveProperty('production')
+  })
+
+  it('n’est pas activée sans environnement renseigné (« Site hors production »)', async () => {
+    const { loadDsfrAnalytics } = await loadModule()
+
+    await loadDsfrAnalytics({ router: {} as never, domain: 'test.eulerian.io' })
+
+    expect(testWindow().dsfr?.internals?.configuration).not.toHaveProperty('production')
+  })
+
+  it('conserve un choix explicite de l’application (« Choix explicite de l’application »)', async () => {
+    testWindow().dsfr = { production: false }
+    const { loadDsfrAnalytics } = await loadModule()
+
+    await loadDsfrAnalytics({ ...options, site: { environment: 'production' } })
+
+    expect(testWindow().dsfr?.internals?.configuration).toMatchObject({ production: false })
+  })
+})
+
 describe('isActionEnabled', () => {
   it('n’est pas transmis quand l’option est absente, pour garder le défaut du DSFR (désactivé)', async () => {
     const { buildAnalyticsConfig } = await loadModule()

@@ -47,6 +47,8 @@ interface DsfrRegistration {
  */
 export interface DsfrGlobal {
   mode?: string
+  /** Masque les messages de console du DSFR */
+  production?: boolean
   verbose?: boolean
   analytics?: DsfrAnalyticsConfig | DsfrAnalyticsModule
   core?: {
@@ -121,6 +123,18 @@ export function removeCollapseRegistration (dsfr: DsfrGlobal) {
   }
 }
 
+/**
+ * Active l’option `production` du DSFR pour un site en production, qui masque ses messages de console
+ * (dont l’avertissement sur les éléments suivis sans `id`, utile seulement en développement).
+ * Un choix explicite de l’application dans `window.dsfr` est conservé.
+ */
+export function getProductionSetting (existing: DsfrGlobal | undefined, options: DsfrAnalyticsOptions): Pick<DsfrGlobal, 'production'> {
+  if (existing?.production !== undefined) {
+    return { production: existing.production }
+  }
+  return options.site?.environment === 'production' ? { production: true } : {}
+}
+
 function isAnalyticsModule (value: DsfrGlobal['analytics']): value is DsfrAnalyticsModule {
   return value !== undefined && 'readiness' in value
 }
@@ -146,7 +160,7 @@ export async function loadDsfrAnalyticsModule (options: DsfrAnalyticsOptions): P
     if (hasCore) {
       existing.analytics = config
     } else {
-      setDsfrGlobal({ ...existing, mode: 'vue', analytics: config })
+      setDsfrGlobal({ ...existing, ...getProductionSetting(existing, options), mode: 'vue', analytics: config })
       await import('@gouvfr/dsfr/dist/core/core.module.min.js')
     }
     await import('@gouvfr/dsfr/dist/analytics/analytics.module.min.js')
