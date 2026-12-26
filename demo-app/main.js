@@ -3,6 +3,7 @@ import { createApp } from 'vue'
 import App from './App.vue'
 import router from './router.js'
 
+import { createDsfrAnalytics } from '@/analytics'
 import VueDsfr from '@/index'
 import '@gouvfr/dsfr/dist/core/core.main.min.css'
 import '@gouvfr/dsfr/dist/scheme/scheme.min.css'
@@ -14,12 +15,33 @@ import '@gouvfr/dsfr/dist/utility/icons/icons.main.min.css'
 
 import './main.css'
 
-createApp(App)
+// Configuration du DSFR, à définir avant l’installation du plugin de mesure d’audience
+window.dsfr = {
+  ...window.dsfr,
+  verbose: import.meta.env.VITE_DSFR_ANALYTICS_VERBOSE === 'true',
+}
+
+const app = createApp(App)
   .use(router)
   .use(VueDsfr)
-  .mount('#app')
 
-window.dsfr = {
-  verbose: true,
-  mode: 'manual',
+// Mesure d’audience : seulement si le domaine de collecte Eulerian est fourni (production et branche `demo`)
+const analyticsDomain = import.meta.env.VITE_DSFR_ANALYTICS_DOMAIN
+if (analyticsDomain) {
+  app.use(createDsfrAnalytics({
+    router,
+    domain: analyticsDomain,
+    site: {
+      environment: import.meta.env.PROD ? 'production' : 'development',
+      entity: 'VueDsfr',
+      language: 'fr',
+    },
+    isActionEnabled: true,
+    // Cas dynamique : le titre des rubriques du menu latéral reprend le dernier segment du chemin
+    getPage: (to, page) => to.path.startsWith('/side-menu/')
+      ? { ...page, title: `${page.title} – ${to.path.split('/').at(-1)}` }
+      : page,
+  }))
 }
+
+app.mount('#app')
