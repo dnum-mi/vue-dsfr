@@ -74,6 +74,7 @@
     "test-storybook": "cross-env test-storybook --url ${TEST_STORYBOOK_URL:-http://localhost:6006} --browsers chromium",
     "test": "run-s test:unit",
     "test:watch": "vitest",
+    "test:e2e": "playwright test",
     "test:unit": "vitest run",
     "test:storybook": "vitest --project=storybook",
     "format": "eslint . --fix",
