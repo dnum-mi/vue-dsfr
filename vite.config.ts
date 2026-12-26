@@ -37,11 +37,18 @@ const config: UserConfig = {
   build: {
     lib: {
       name: 'vue-dsfr',
-      entry: resolve(projectDir, 'src', 'index.ts'),
+      entry: {
+        'vue-dsfr': resolve(projectDir, 'src', 'index.ts'),
+        // Entrée facultative de mesure d’audience, publiée sous `@gouvminint/vue-dsfr/analytics`
+        analytics: resolve(projectDir, 'src', 'analytics', 'index.ts'),
+      },
       formats: ['es'],
+      // Nom explicite : avec plusieurs entrées, Vite ne le déduit plus de l’entrée unique
+      cssFileName: 'vue-dsfr',
     },
     rollupOptions: {
-      external: ['vue', 'vue-router', '@iconify/vue'],
+      // Le JS du DSFR est laissé au bundler de l’application, qui le résout depuis sa propre copie de `@gouvfr/dsfr`
+      external: ['vue', 'vue-router', '@iconify/vue', /^@gouvfr\/dsfr\/dist\//],
       output: {
         exports: 'named',
         dir: 'dist',

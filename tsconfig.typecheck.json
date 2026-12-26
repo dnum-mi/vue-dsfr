@@ -1,0 +1,17 @@
+{
+  "extends": "./tsconfig.app.json",
+  "compilerOptions": {
+    "composite": false,
+    "declaration": false,
+    "declarationDir": null,
+    "noEmit": true
+  },
+  "include": [
+    "env.d.ts",
+    "src/**/*.d.ts",
+    "src/**/*.test-d.ts"
+  ],
+  "exclude": [
+    "node_modules"
+  ]
+}
