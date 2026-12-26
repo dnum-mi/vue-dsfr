@@ -205,7 +205,7 @@ Le plugin ne fait que transmettre la configuration au module du DSFR : le choix
 
 ## Vérifier que la mesure fonctionne
 
-1. Définissez `window.dsfr = { verbose: true }` avant d’installer le plugin : chaque envoi apparaît dans la console (`analytics collector` pour une page vue, `analytics action` pour un clic).
+1. Affichez les envois dans la console : `analytics collector` pour une page vue, `analytics action` pour un clic. En développement, définissez `window.dsfr = { verbose: true }` avant d’installer le plugin. En production, l’option `production` masque ces messages : ajoutez `?verbose=true` à l’adresse de la page, que le DSFR lit à son chargement et qui passe avant `production`, ou définissez `window.dsfr = { verbose: true, production: false }`.
 2. Dans l’onglet Réseau du navigateur, vérifiez que le script Eulerian est chargé depuis votre domaine de collecte. Un script d’environ 2 Ko, composé de fonctions vides, signifie que votre compte Eulerian n’est pas encore actif pour la collecte.
 3. Retrouvez enfin vos pages vues et vos clics dans l’interface Eulerian.
 
