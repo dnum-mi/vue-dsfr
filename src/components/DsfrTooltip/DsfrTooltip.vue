@@ -27,6 +27,9 @@ const arrowX = ref('0px')
 const top = ref(false)
 const opacity = ref(0)
 
+// Permet d’ignorer un calcul de position encore en attente après le démontage du composant
+let isUnmounted = false
+
 async function computePosition () {
   if (typeof document === 'undefined') {
     return
@@ -39,6 +42,10 @@ async function computePosition () {
   }
 
   await new Promise(resolve => setTimeout(resolve, 100))
+  // Le composant (voire l’environnement, par exemple jsdom dans les tests) peut avoir disparu pendant l’attente
+  if (isUnmounted || typeof window === 'undefined' || typeof document === 'undefined') {
+    return
+  }
   const sourceTop = source.value?.getBoundingClientRect().top as number
   const sourceHeight = source.value?.offsetHeight as number
   const sourceWidth = source.value?.offsetWidth as number
@@ -78,6 +85,7 @@ onMounted(() => {
   window.addEventListener('resize', computePosition)
 })
 onUnmounted (() => {
+  isUnmounted = true
   window.removeEventListener('scroll', computePosition)
   window.removeEventListener('resize', computePosition)
 })
