@@ -23,6 +23,10 @@ const sendFile = () => {
   console.log('filesToUpload:', filesToUpload.value) // eslint-disable-line no-console
 }
 
+const rangeValue = ref<number>(50)
+const doubleRangeValue = ref<number>(80)
+const doubleRangeLowerValue = ref<number>(20)
+
 const isGood = ref<boolean>()
 const whatever = ref('')
 const radioTest = ref('')
@@ -139,6 +143,17 @@ const cbOptions: DsfrCheckboxSetProps['options'] = [
       :step="5"
       :small="false"
     />
+    <p>Valeur : {{ rangeValue }}</p>
+
+    <DsfrRange
+      v-model="doubleRangeValue"
+      v-model:lower-value="doubleRangeLowerValue"
+      label="Exemple de DsfrRange double"
+      :min="0"
+      :max="100"
+      :step="5"
+    />
+    <p>Valeurs : {{ doubleRangeLowerValue }} - {{ doubleRangeValue }}</p>
 
     <h2>ChecboxSet :</h2>
     <DsfrCheckboxSet
