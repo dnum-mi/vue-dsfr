@@ -42,7 +42,9 @@ async function settle () {
 }
 
 beforeAll(async () => {
-  localStorage.clear()
+  // Depuis Node 26, le `localStorage` de Node, `undefined` sans fichier de stockage, masque celui de jsdom
+  const { jsdom } = globalThis as unknown as { jsdom: { window: Window } }
+  Object.defineProperty(globalThis, 'localStorage', { value: jsdom.window.localStorage, configurable: true })
   Object.assign(window, { EA_push: eulerianPush })
   // Le DSFR insère le script Eulerian avant le premier script du document
   document.head.append(document.createElement('script'))
