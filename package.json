@@ -21,6 +21,12 @@
         "default": "./dist/vue-dsfr.js"
       }
     },
+    "./analytics": {
+      "import": {
+        "types": "./types/analytics/index.d.ts",
+        "default": "./dist/analytics.js"
+      }
+    },
     "./dist/vue-dsfr.css": "./dist/vue-dsfr.css",
     "./meta": {
       "types": "./meta-dts/index.d.ts",
@@ -54,9 +60,10 @@
   "scripts": {
     "check-exports": "node ./ci/check-exports.mjs",
     "check-exports-ci": "node ./ci/check-exports.mjs --ci",
+    "check-dist": "node ./ci/check-dist.mjs",
     "clean-dist": "rimraf dist lib",
     "prebuild": "run-s clean-dist",
-    "build": "run-s build:vite type-gen build:meta",
+    "build": "run-s build:vite type-gen build:meta check-dist",
     "build:vite": "vite build",
     "build:meta": "tsc -p tsconfig.meta.json",
     "demo": "vite",
@@ -67,6 +74,7 @@
     "test-storybook": "cross-env test-storybook --url ${TEST_STORYBOOK_URL:-http://localhost:6006} --browsers chromium",
     "test": "run-s test:unit",
     "test:watch": "vitest",
+    "test:e2e": "playwright test",
     "test:unit": "vitest run",
     "test:storybook": "vitest --project=storybook",
     "format": "eslint . --fix",

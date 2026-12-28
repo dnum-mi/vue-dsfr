@@ -25,6 +25,7 @@
     "node_modules",
     "src/**/__tests__/*",
     "src/**/*.spec.ts",
+    "src/**/*.test-d.ts",
     "src/**/*.e2e.ts",
     "src/**/*.stories.ts",
     "src/**/docs-demo/**"

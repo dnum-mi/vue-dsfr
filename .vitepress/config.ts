@@ -69,6 +69,10 @@ const guideItems = [
     link: '/guide/pictogrammes.md',
   },
   {
+    text: 'Mesure d’audience',
+    link: '/guide/mesure-audience.md',
+  },
+  {
     text: 'Migrations',
     link: '/guide/migrations.md',
   },
