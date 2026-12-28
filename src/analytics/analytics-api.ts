@@ -2,8 +2,8 @@ import type { RunAnalyticsOperation } from './collection-queue'
 import type { DsfrAnalyticsApi } from './DsfrAnalytics.types'
 import type { DsfrAnalyticsModule } from './load-dsfr-analytics'
 
-import { blockSendingWhileDisabled } from './block-sending'
-import { collectCurrentPage, createCollectionQueue, updatePage } from './collection-queue'
+import { blockSending, getRefusal } from './block-sending'
+import { collectCurrentPage, createCollectionQueue, resumeSending, updatePage } from './collection-queue'
 
 /**
  * Crée l’API de mesure exposée par `useDsfrAnalytics`.
@@ -25,6 +25,22 @@ export function createAnalyticsApi (
       action(analytics)
     }
   }
+  const enable = async () => {
+    let refusal: symbol | undefined
+    const enabled = whenLoaded((analytics) => {
+      analytics.opt.enable()
+      refusal = getRefusal(analytics)
+    })
+    // Place réservée dans la file dès l’appel : ce qui a été demandé avant est abandonné, la suite est envoyée,
+    // même si l’application n’attend pas la fin de `enable()`
+    run(async (analytics) => {
+      await enabled
+      if (refusal) {
+        await resumeSending(analytics, refusal)
+      }
+    }).catch(() => {}) // Une erreur d’activation est déjà transmise à l’appelant par `enabled`
+    await enabled
+  }
 
   return {
     ready: ready.then(analytics => analytics !== undefined),
@@ -39,11 +55,11 @@ export function createAnalyticsApi (
     setFunnel: funnel => run((analytics) => {
       Object.assign(analytics.funnel, funnel)
     }),
-    enable: () => whenLoaded(analytics => analytics.opt.enable()),
+    enable,
     // Hors de la file : le refus s’applique aussi à une collecte déjà en attente
     disable: () => whenLoaded((analytics) => {
       analytics.opt.disable()
-      blockSendingWhileDisabled(analytics)
+      blockSending(analytics)
     }),
     collect: () => run(collectCurrentPage),
   }

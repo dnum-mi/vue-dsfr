@@ -246,3 +246,43 @@ test('n’envoie rien si le visiteur refuse la mesure pendant le chargement du s
 
   expect(await page.evaluate(() => window.__eaCalls)).toEqual([])
 })
+
+test('abandonne les pages vues et les clics en attente lors d’un refus suivi d’une réactivation', async ({ page }) => {
+  // Images suspendues à la demande, comme dans un onglet masqué
+  await page.addInitScript(() => {
+    const nativeRequest = window.requestAnimationFrame.bind(window)
+    let paused: FrameRequestCallback[] | undefined
+    window.requestAnimationFrame = callback => paused ? paused.push(callback) : nativeRequest(callback)
+    Object.assign(window, {
+      __pauseFrames: () => {
+        paused = []
+      },
+      __resumeFrames: () => {
+        const callbacks = paused ?? []
+        paused = undefined
+        callbacks.forEach(callback => nativeRequest(callback))
+      },
+    })
+  })
+  await page.goto('/')
+  await expect.poll(() => calls(page, 'collector')).toHaveLength(1)
+  await settle(page)
+  const before = await page.evaluate(() => window.__eaCalls.length)
+
+  await page.evaluate(() => (window as unknown as { __pauseFrames: () => void }).__pauseFrames())
+  await settle(page)
+  // Clic déclenché par script : Playwright attend des images pour cliquer
+  await page.evaluate(() => document.querySelector<HTMLElement>('main button.fr-btn')!.click())
+  await routerPush(page, '/tags')
+  await routerPush(page, '/modal')
+  await callApi(page, ['disable'])
+  await routerPush(page, '/accordions')
+  await callApi(page, ['enable'])
+  await routerPush(page, '/callout')
+  await page.evaluate(() => (window as unknown as { __resumeFrames: () => void }).__resumeFrames())
+
+  await expect.poll(async () => (await calls(page, 'collector')).map(({ path }) => path)).toEqual(['/', '/callout'])
+  await settle(page)
+  expect(await page.evaluate(() => window.__eaCalls.length)).toBe(before + 1)
+  expect((await calls(page, 'collector')).at(-1)).not.toHaveProperty('actionname')
+})

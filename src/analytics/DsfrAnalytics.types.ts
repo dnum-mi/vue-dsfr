@@ -194,7 +194,7 @@ export interface DsfrAnalyticsApi {
    * suivante), une seule fois.
    */
   setFunnel: (funnel: DsfrAnalyticsFunnel) => Promise<void>
-  /** Active la mesure (consentement du visiteur) */
+  /** Active la mesure (consentement du visiteur). Ce qui a été demandé avant la réactivation n’est pas envoyé */
   enable: () => Promise<void>
   /** Désactive la mesure (refus du visiteur) : plus rien n’est envoyé, y compris la collecte en attente */
   disable: () => Promise<void>

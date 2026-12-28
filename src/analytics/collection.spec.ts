@@ -59,6 +59,20 @@ beforeAll(async () => {
   await expect(api.ready).resolves.toBe(true)
 })
 
+/**
+ * Suspend les images, comme dans un onglet masqué : le DSFR ne vide plus sa file.
+ *
+ * @returns fonction qui reprend les images
+ */
+function pauseFrames () {
+  const callbacks: FrameRequestCallback[] = []
+  vi.stubGlobal('requestAnimationFrame', (callback: FrameRequestCallback) => callbacks.push(callback))
+  return () => {
+    vi.unstubAllGlobals()
+    callbacks.forEach(callback => requestAnimationFrame(callback))
+  }
+}
+
 beforeEach(async () => {
   await api.enable()
   await router.push('/')
@@ -165,11 +179,73 @@ describe('collecte avec le vrai module analytics du DSFR', () => {
     await settle()
     expect(sent).toEqual([])
 
-    await api.enable()
+    // Sans attendre `enable()` : l’ordre des appels suffit
+    api.enable()
     await api.collect()
 
     expect(pageViews()).toHaveLength(1)
     expect(pageViews()[0]).toMatchObject({ path: '/recherche' })
     expect(pageViews()[0]).not.toHaveProperty('isearchresults')
+  })
+
+  describe('refus puis réactivation avant la reprise des images (onglet masqué)', () => {
+    /** Laisse le DSFR traiter l’image en cours, pour qu’il s’inscrive sur la file suspendue */
+    async function hideTab () {
+      const resume = pauseFrames()
+      await new Promise(resolve => setTimeout(resolve, 50))
+      return resume
+    }
+
+    it('abandonne les collectes demandées avant et pendant le refus, et envoie les suivantes', async () => {
+      const resume = await hideTab()
+      await router.push('/recherche')
+      api.setSearch({ results: 12 })
+      await router.push('/demarche')
+      await api.disable()
+      await router.push('/')
+      api.setFunnel({ name: 'demande' })
+      api.collect()
+      await api.enable()
+      await router.push('/recherche')
+      await settle()
+      expect(sent).toEqual([])
+
+      resume()
+      await settle()
+      await settle()
+
+      expect(pageViews().map(({ path }) => path)).toEqual(['/recherche'])
+      expect(Object.keys(pageViews()[0]).filter(key => /^(?:isearch|funnel)/.test(key))).toEqual([])
+    })
+
+    it('abandonne aussi les collectes placées entre deux refus successifs', async () => {
+      const resume = await hideTab()
+      await router.push('/recherche')
+      await api.disable()
+      await api.enable()
+      await router.push('/demarche')
+      await api.disable()
+      await api.enable()
+      await router.push('/')
+
+      resume()
+      await settle()
+      await settle()
+
+      expect(pageViews().map(({ path }) => path)).toEqual(['/'])
+    })
+
+    it('termine collect() sans attendre l’affichage de l’onglet quand la mesure est refusée', async () => {
+      const resume = await hideTab()
+      const pending = api.collect()
+      await settle()
+      await api.disable()
+
+      await expect(pending).resolves.toBeUndefined()
+      await expect(api.collect()).resolves.toBeUndefined()
+      resume()
+      await settle()
+      expect(sent).toEqual([])
+    })
   })
 })

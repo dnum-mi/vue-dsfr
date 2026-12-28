@@ -6,7 +6,7 @@ import type {
   DsfrAnalyticsUser,
 } from './DsfrAnalytics.types'
 
-import { blockSendingWhileDisabled } from './block-sending'
+import { restoreBlocking } from './block-sending'
 
 /**
  * Partie du module analytics du DSFR utilisée par VueDsfr (`window.dsfr.analytics` une fois chargé).
@@ -230,9 +230,7 @@ export async function waitUntilReady (analytics: DsfrAnalyticsModule | undefined
   try {
     await analytics.readiness
     // Refus exprimé pendant le chargement du script Eulerian
-    if (analytics.opt.isDisabled) {
-      blockSendingWhileDisabled(analytics)
-    }
+    restoreBlocking(analytics)
     return analytics
   } catch {
     return undefined

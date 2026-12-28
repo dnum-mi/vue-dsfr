@@ -220,11 +220,11 @@ Le plugin ne fait que transmettre la configuration au module du DSFR : le choix
 
 `enable()` et `disable()` s’appuient sur le mécanisme du DSFR, qui mémorise le choix dans le navigateur :
 
-- après `disable()`, plus rien n’est envoyé, ni page vue ni clic, sans attendre le rechargement. Une collecte encore en attente est abandonnée ;
-- `enable()`, appelé avant tout rechargement, rétablit les envois à partir de la page vue ou du clic suivant. Appelez `collect()` pour envoyer aussi la page courante ;
+- après `disable()`, plus rien n’est envoyé, ni page vue ni clic, sans attendre le rechargement. Les collectes encore en attente sont abandonnées ;
+- `enable()`, appelé avant tout rechargement, rétablit les envois à partir de la page vue suivante. Ce qui a été demandé avant la réactivation n’est jamais envoyé, même si l’onglet était masqué. Appelez `collect()` pour envoyer aussi la page courante ;
 - si l’application a été chargée après un refus, le script Eulerian n’a pas été chargé : la réactivation prend effet au chargement suivant.
 
-Utilisez ces méthodes plutôt que `window.dsfr.analytics.opt`, qui n’interrompt pas les envois en cours de visite. En mode `verbose`, le DSFR continue d’afficher ses messages `analytics` dans la console après un refus, alors que rien n’est transmis à Eulerian.
+Utilisez ces méthodes plutôt que `window.dsfr.analytics.opt`, qui n’interrompt pas les envois en cours de visite et ne les rétablit pas après `disable()`. En mode `verbose`, le DSFR continue d’afficher ses messages `analytics` dans la console après un refus, alors que rien n’est transmis à Eulerian.
 
 ## Vérifier que la mesure fonctionne
 
