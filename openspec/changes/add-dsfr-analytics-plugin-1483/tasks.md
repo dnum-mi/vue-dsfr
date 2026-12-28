@@ -3,7 +3,7 @@
 ## 1. Spike : cohabitation du JS du DSFR avec VueDsfr
 
 - [x] 1.1 Charger localement `core` et `analytics` du DSFR dans `demo-app` (code de spike non versionné), démarrer le moteur, puis comparer avec et sans DsfrAccordion, DsfrNavigation et DsfrSideMenu (ouverture, fermeture, animation, `aria-expanded`). Vérification : résultat consigné dans D7 de `design.md`, avec l’option retenue (1, 2 ou 3).
-- [ ] 1.2 Déterminer comment et quand démarrer le moteur (`dsfr.start()` en mode `vue`) sans gêner le premier rendu. Avec `verbose` et `isActionEnabled` activés, dérouler les points 1 à 5 de la liste de vérification de D10. Vérification : modalité consignée dans D2 de `design.md`.
+- [x] 1.2 Déterminer comment et quand démarrer le moteur (`dsfr.start()` en mode `vue`) sans gêner le premier rendu. Avec `verbose` et `isActionEnabled` activés, dérouler les points 1 à 5 de la liste de vérification de D10. Vérification : modalité consignée dans D2 de `design.md`.
 - [x] 1.3 Si l’option 3 de D7 s’applique, arrêter l’implémentation et revoir `design.md` avec le mainteneur. Vérification : décision notée dans `design.md` avant de passer au groupe 2.
 
 ## 2. Entrée de build `analytics`
@@ -42,7 +42,7 @@
 ## 8. Validation sur l’aperçu Netlify de la PR
 
 - [x] 8.1 Vérifier que l’aperçu Netlify de la PR vers `develop` contient la mesure d’audience (variable `VITE_DSFR_ANALYTICS_DOMAIN` appliquée aux « Deploy Previews ») et, si le compte Eulerian filtre par domaine, que les adresses `*.netlify.app` y sont autorisées. Vérification : le bundle de l’aperçu contient le domaine de collecte et les chunks `core` et `analytics` du DSFR.
-- [ ] 8.2 Dérouler toute la liste de vérification de D10 (points 1 à 6) sur l’aperçu de la PR, avec `?verbose=true`. Vérification : constats notés dans la PR, et D10 complété avec ce qu’on a appris du débogueur et des rapports Eulerian.
+- [x] 8.2 Dérouler toute la liste de vérification de D10 (points 1 à 6) sur l’aperçu de la PR, avec `?verbose=true`. Vérification : constats notés dans la PR, et D10 complété avec ce qu’on a appris du débogueur et des rapports Eulerian.
 
 ## Workflow follow-up
 

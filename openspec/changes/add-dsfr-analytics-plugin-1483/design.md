@@ -165,7 +165,7 @@ Tous les envois du module passent par `window.EA_push(type, données)` : `'coll
 Aides au débogage :
 
 - `window.dsfr.verbose = true` affiche chaque envoi dans la console (`analytics collector {…}`). `demo-app` l’active via une variable d’environnement facultative (par exemple `VITE_DSFR_ANALYTICS_VERBOSE`).
-- `dsfr.analytics.isDebugging = true` active le débogueur du marqueur Eulerian (`window._oEa.debug(1)`). Ce qu’il affiche reste à découvrir pendant le spike.
+- `dsfr.analytics.isDebugging = true` active le débogueur du marqueur Eulerian (`window._oEa.debug(1)`). Il s’enregistre dans le `localStorage` (clé `etuix-dbg`), prend effet au rechargement suivant et journalise alors des lignes `Eulerian debug` (`q collector`, `q action` et l’URL de chaque requête envoyée).
 
 Liste de vérification des niveaux 3 et 4, à suivre en tâches 1.2 et 8.2 :
 
@@ -186,6 +186,12 @@ Constats de la tâche 8.2 sur l’aperçu de la PR #1484 (<https://deploy-previe
 - Points 1 à 4 **conformes** dans le navigateur du mainteneur : une collecte au chargement avec les données de `meta`, une par changement de page, aucune pour un changement de requête seul, une `action` pour un bouton et pour un lien externe, l’action d’une carte rattachée à la page d’arrivée, et le titre dynamique produit par `getPage`.
 - Avec uBlock Origin actif, **rien** n’est envoyé, ni au chargement ni au clic : le script Eulerian est bloqué, le module ne devient jamais prêt et le plugin reste silencieux, comme prévu. La documentation donne une commande de diagnostic pour ce cas.
 - Le compte Eulerian sert toujours le script inactif de 2 353 octets : les points 5 (débogueur) et 6 (rapports Eulerian) restent à vérifier après son activation.
+
+Constats des 27 et 28 décembre 2026, sur le même aperçu :
+
+- **Correction** du constat « script inactif » : le script de 2 353 octets n’est servi qu’aux requêtes sans en-têtes `Referer` et `User-Agent` de navigateur, comme celles de `curl`. Le navigateur reçoit le vrai script (38 651 octets), `window._oEa` est présent et les requêtes de collecte partent vers `o753f24o.eulerian.io` (réponse HTTP 200). Le constat du 26 décembre venait de cette mesure faussée.
+- Point 5 **conforme** : le débogueur journalise la collecte de la page d’accueil, l’action du clic sur « Cliquer pour voir une alerte », puis la collecte de la page « À propos », conformément aux envois de la console.
+- Point 6 **considéré comme conforme** par le mainteneur : les requêtes de collecte sont acceptées par Eulerian, mais l’accès aux rapports de l’interface (Analytics > Tout mon trafic) n’a pas abouti pendant la prise en main du compte. Le délai d’apparition des données et l’existence d’une vue en temps réel restent à noter lors d’une prochaine utilisation.
 
 ### D11. Pas d’`id` automatique sur les éléments suivis
 
