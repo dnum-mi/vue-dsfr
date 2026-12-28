@@ -2,6 +2,7 @@ import type { DsfrAnalyticsOptions } from './DsfrAnalytics.types'
 import type { Plugin } from 'vue'
 
 import { createAnalyticsApi, createUnavailableAnalyticsApi } from './analytics-api'
+import { createCollectionQueue } from './collection-queue'
 import { dsfrAnalyticsKey } from './injection-key'
 import { loadDsfrAnalyticsModule, waitUntilReady } from './load-dsfr-analytics'
 import { trackPageViews } from './track-page-views'
@@ -38,8 +39,9 @@ export function createDsfrAnalytics (options: DsfrAnalyticsOptions): Plugin {
       }
       const loaded = loadDsfrAnalyticsModule(options)
       const ready = loaded.then(waitUntilReady)
-      trackPageViews(options, ready)
-      app.provide(dsfrAnalyticsKey, createAnalyticsApi(loaded, ready))
+      const run = createCollectionQueue(ready)
+      trackPageViews(options, run)
+      app.provide(dsfrAnalyticsKey, createAnalyticsApi(loaded, ready, run))
     },
   }
 }

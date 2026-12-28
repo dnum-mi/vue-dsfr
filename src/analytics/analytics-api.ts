@@ -1,5 +1,9 @@
+import type { RunAnalyticsOperation } from './collection-queue'
 import type { DsfrAnalyticsApi } from './DsfrAnalytics.types'
 import type { DsfrAnalyticsModule } from './load-dsfr-analytics'
+
+import { blockSendingWhileDisabled } from './block-sending'
+import { collectCurrentPage, createCollectionQueue, updatePage } from './collection-queue'
 
 /**
  * Crée l’API de mesure exposée par `useDsfrAnalytics`.
@@ -8,17 +12,13 @@ import type { DsfrAnalyticsModule } from './load-dsfr-analytics'
  * qui doit rester modifiable quand le visiteur a refusé la mesure (Eulerian n’est alors jamais chargé).
  * @param ready module analytics une fois prêt, ou `undefined` si la mesure est indisponible :
  * les autres méthodes l’attendent, puis ne font rien si la mesure est indisponible.
+ * @param run file des opérations, à partager avec le suivi des pages vues pour conserver l’ordre des appels.
  */
 export function createAnalyticsApi (
   loaded: Promise<DsfrAnalyticsModule | undefined>,
   ready: Promise<DsfrAnalyticsModule | undefined>,
+  run: RunAnalyticsOperation = createCollectionQueue(ready),
 ): DsfrAnalyticsApi {
-  const whenReady = async (action: (analytics: DsfrAnalyticsModule) => void) => {
-    const analytics = await ready
-    if (analytics) {
-      action(analytics)
-    }
-  }
   const whenLoaded = async (action: (analytics: DsfrAnalyticsModule) => void) => {
     const analytics = await loaded
     if (analytics) {
@@ -28,14 +28,24 @@ export function createAnalyticsApi (
 
   return {
     ready: ready.then(analytics => analytics !== undefined),
-    setPage: page => whenReady(analytics => Object.assign(analytics.page, page)),
-    setUser: user => whenReady(analytics => Object.assign(analytics.user, user)),
-    connectUser: (uid, email, isNew) => whenReady(analytics => analytics.user.connect(uid, email, isNew)),
-    setSearch: search => whenReady(analytics => Object.assign(analytics.search, search)),
-    setFunnel: funnel => whenReady(analytics => Object.assign(analytics.funnel, funnel)),
+    setPage: page => run(analytics => updatePage(analytics, page)),
+    setUser: user => run((analytics) => {
+      Object.assign(analytics.user, user)
+    }),
+    connectUser: (uid, email, isNew) => run(analytics => analytics.user.connect(uid, email, isNew)),
+    setSearch: search => run((analytics) => {
+      Object.assign(analytics.search, search)
+    }),
+    setFunnel: funnel => run((analytics) => {
+      Object.assign(analytics.funnel, funnel)
+    }),
     enable: () => whenLoaded(analytics => analytics.opt.enable()),
-    disable: () => whenLoaded(analytics => analytics.opt.disable()),
-    collect: () => whenReady(analytics => analytics.collect()),
+    // Hors de la file : le refus s’applique aussi à une collecte déjà en attente
+    disable: () => whenLoaded((analytics) => {
+      analytics.opt.disable()
+      blockSendingWhileDisabled(analytics)
+    }),
+    collect: () => run(collectCurrentPage),
   }
 }
 

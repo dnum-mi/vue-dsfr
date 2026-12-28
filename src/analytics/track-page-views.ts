@@ -1,6 +1,8 @@
+import type { RunAnalyticsOperation } from './collection-queue'
 import type { DsfrAnalyticsOptions, DsfrAnalyticsPage, DsfrAnalyticsPagePath } from './DsfrAnalytics.types'
-import type { DsfrAnalyticsModule } from './load-dsfr-analytics'
 import type { RouteLocationNormalized } from 'vue-router'
+
+import { collectPage } from './collection-queue'
 
 /**
  * Renvoie le chemin de page retenu pour une route, selon l’option `pagePath`.
@@ -28,18 +30,6 @@ export function buildPage (
 }
 
 /**
- * Applique une page au module analytics puis déclenche la collecte.
- *
- * Les données de page sont d’abord remises à zéro : le DSFR les conserve sinon d’une collecte à l’autre
- * (le gabarit de la page précédente resterait, par exemple).
- */
-export function collectPage (analytics: DsfrAnalyticsModule, page: DsfrAnalyticsPage) {
-  analytics.page.reset()
-  Object.assign(analytics.page, page)
-  analytics.collect()
-}
-
-/**
  * Envoie une page vue au chargement initial, puis après chaque navigation réussie dont le chemin
  * retenu (option `pagePath`) change.
  *
@@ -48,11 +38,10 @@ export function collectPage (analytics: DsfrAnalyticsModule, page: DsfrAnalytics
  */
 export function trackPageViews (
   options: Pick<DsfrAnalyticsOptions, 'router' | 'pagePath' | 'getPage'>,
-  ready: Promise<DsfrAnalyticsModule | undefined>,
+  run: RunAnalyticsOperation,
 ) {
   const { router } = options
   let lastPath: string | undefined
-  let queue: Promise<void> = Promise.resolve()
 
   const track = (route: RouteLocationNormalized) => {
     const path = getPagePath(route, options.pagePath)
@@ -61,12 +50,7 @@ export function trackPageViews (
     }
     lastPath = path
     const page = buildPage(route, options)
-    queue = queue.then(async () => {
-      const analytics = await ready
-      if (analytics) {
-        collectPage(analytics, page)
-      }
-    })
+    void run(analytics => collectPage(analytics, page))
   }
 
   router.afterEach((to, _from, failure) => {

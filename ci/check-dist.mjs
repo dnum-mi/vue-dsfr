@@ -10,12 +10,13 @@ import { fileURLToPath, URL } from 'node:url'
 const distFile = name => fileURLToPath(new URL(`../dist/${name}`, import.meta.url))
 
 // Bannière présente en tête de chaque fichier JS du DSFR, et identifiants propres à ses modules
-const inlinedDsfrMarkers = ['/*! DSFR v', 'EA_push', 'api.internals.register']
+// (`funnel_step_name` : donnée envoyée par le module analytics)
+const inlinedDsfrMarkers = ['/*! DSFR v', 'funnel_step_name', 'api.internals.register']
 
 const checks = [
   {
     file: 'vue-dsfr.js',
-    forbidden: ['@gouvfr/dsfr/dist/', 'analytics.module', ...inlinedDsfrMarkers],
+    forbidden: ['@gouvfr/dsfr/dist/', 'analytics.module', 'EA_push', ...inlinedDsfrMarkers],
     reason: 'l’entrée principale ne doit pas contenir ni charger le JS du DSFR',
   },
   {
