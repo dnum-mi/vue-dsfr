@@ -1,7 +1,7 @@
 import type { DsfrAnalyticsPage } from './DsfrAnalytics.types'
 import type { DsfrAnalyticsModule } from './load-dsfr-analytics'
 
-import { isSendingBlocked, unblockSending } from './block-sending'
+import { getRefusal, isSendingBlocked, unblockSending } from './block-sending'
 
 /**
  * Exécute une opération sur le module analytics, après les opérations déjà demandées.
@@ -148,8 +148,14 @@ export async function collectCurrentPage (analytics: DsfrAnalyticsModule) {
  * retirer, et pour longtemps dans un onglet masqué. Une collecte, elle-même bloquée, l’oblige à vider cette
  * file : les envois ne reprennent qu’ensuite. Les opérations demandées après la réactivation attendent
  * leur tour dans la file du plugin.
+ *
+ * Sans effet si `refusal` n’est plus en vigueur (`enable()` appelé deux fois, par exemple) : la collecte
+ * ne serait plus bloquée et enverrait une page vue de trop.
  */
 export async function resumeSending (analytics: DsfrAnalyticsModule, refusal: symbol) {
+  if (getRefusal(analytics) !== refusal) {
+    return
+  }
   if (!analytics.page.isCollecting) {
     collectAgain(analytics)
   }
