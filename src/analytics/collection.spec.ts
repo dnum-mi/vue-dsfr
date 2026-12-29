@@ -190,6 +190,18 @@ describe('collecte avec le vrai module analytics du DSFR', () => {
     expect(pageViews()[0]).not.toHaveProperty('isearchresults')
   })
 
+  it('n’envoie aucune page vue supplémentaire quand enable() est appelé deux fois après disable()', async () => {
+    await api.disable()
+    await api.enable()
+    await api.enable()
+    await settle()
+    await settle()
+    expect(sent).toEqual([])
+
+    await api.collect()
+    expect(pageViews()).toHaveLength(1)
+  })
+
   describe('refus puis réactivation avant la reprise des images (onglet masqué)', () => {
     /** Laisse le DSFR traiter l’image en cours, pour qu’il s’inscrive sur la file suspendue */
     async function hideTab () {
