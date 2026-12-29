@@ -1,5 +1,34 @@
 # Notes de version
 
+## [9.5.0](https://github.com/dnum-mi/vue-dsfr/compare/v9.4.1...v9.5.0) (2026-12-29)
+
+### ✨ Nouvelles fonctionnalités
+
+* **analytics:** ✨ ajoute un plugin facultatif de mesure d’audience ([83e6f4a](https://github.com/dnum-mi/vue-dsfr/commit/83e6f4a4ac43d6395a1cf65efe9a366a973a5778)), closes [#1483](https://github.com/dnum-mi/vue-dsfr/issues/1483)
+* **analytics:** ✨ masque les messages du DSFR en production ([4216356](https://github.com/dnum-mi/vue-dsfr/commit/42163561a19310fc493ea5033aadf88cc3f0db47)), closes [#1483](https://github.com/dnum-mi/vue-dsfr/issues/1483)
+
+### 🐛 Corrections de bugs
+
+* **analytics:** 🐛 abandonne les collectes antérieures à la réactivation de la mesure ([7b94104](https://github.com/dnum-mi/vue-dsfr/commit/7b94104f12f31bf26df1a07e64a4dc338277ef37)), closes [#1491](https://github.com/dnum-mi/vue-dsfr/issues/1491)
+* **analytics:** 🐛 corrige l’envoi des recherches, des tunnels et du refus ([ea9f04b](https://github.com/dnum-mi/vue-dsfr/commit/ea9f04b732366a087074410e9d9a3b703f885393)), closes [#1491](https://github.com/dnum-mi/vue-dsfr/issues/1491)
+* **analytics:** 🐛 évite une page vue en trop quand enable() est appelé deux fois ([05c685a](https://github.com/dnum-mi/vue-dsfr/commit/05c685a256f7c0b111c3995f296aa41e411a8fd8)), closes [#1491](https://github.com/dnum-mi/vue-dsfr/issues/1491)
+* **analytics:** 🐛 réutilise le module analytics déjà chargé ([2136f60](https://github.com/dnum-mi/vue-dsfr/commit/2136f60d9ee9ac22b2c9c0a96378f31b4e3bf1f2)), closes [#1484](https://github.com/dnum-mi/vue-dsfr/issues/1484) [#1483](https://github.com/dnum-mi/vue-dsfr/issues/1483)
+* **demo-app:** 🐛 déclare la valeur du curseur de l’exemple DsfrRange ([cf9c06d](https://github.com/dnum-mi/vue-dsfr/commit/cf9c06df6e603b03ec60576f4f0e9a769e58fa6b)), closes [#1485](https://github.com/dnum-mi/vue-dsfr/issues/1485)
+* **DsfrTooltip:** 🐛 ignore le calcul de position après le démontage du composant ([987812a](https://github.com/dnum-mi/vue-dsfr/commit/987812ac581059ec7c00850bf3a2b9db96391ca1)), closes [#1487](https://github.com/dnum-mi/vue-dsfr/issues/1487)
+
+### 📚 Documentation
+
+* 📝 aide à diagnostiquer l’absence d’envoi de la mesure d’audience ([daa3ad2](https://github.com/dnum-mi/vue-dsfr/commit/daa3ad2bd49da0d86ef6920d9f4ddf0271d89a5b)), closes [#1483](https://github.com/dnum-mi/vue-dsfr/issues/1483)
+* 📝 documente la mesure d’audience avec le module analytics du DSFR ([b429db1](https://github.com/dnum-mi/vue-dsfr/commit/b429db1985161dcb1301c5bb4cf4dfb1e90b70b5)), closes [#1483](https://github.com/dnum-mi/vue-dsfr/issues/1483)
+* 📝 documente les id des éléments suivis par la mesure d’audience ([f314634](https://github.com/dnum-mi/vue-dsfr/commit/f314634b9bbe6f9770f6501ed6f4153cfc2b3721)), closes [#1483](https://github.com/dnum-mi/vue-dsfr/issues/1483)
+* 📝 explique comment afficher les envois de la mesure d’audience en production ([714fabc](https://github.com/dnum-mi/vue-dsfr/commit/714fabc97cb1cbedd32b16fa54689c2fd85b7331)), closes [#1483](https://github.com/dnum-mi/vue-dsfr/issues/1483)
+* **analytics:** 📝 consigne les vérifications Eulerian des points 5 et 6 ([71fc4fc](https://github.com/dnum-mi/vue-dsfr/commit/71fc4fc3b1ea4a92baf7e3c64eb03b122e740339)), closes [#1483](https://github.com/dnum-mi/vue-dsfr/issues/1483)
+
+### ✅ Tests
+
+* **analytics:** ✅ utilise le localStorage de jsdom avec Node 26 ([1a79200](https://github.com/dnum-mi/vue-dsfr/commit/1a79200ba92a70386c48c8638245f754b018a797)), closes [#1491](https://github.com/dnum-mi/vue-dsfr/issues/1491)
+* **e2e:** ✅ ajoute les tests de bout en bout de la mesure d’audience ([de0cf69](https://github.com/dnum-mi/vue-dsfr/commit/de0cf696eea0c8a9bb84c527586d88fee837e34e)), closes [#1483](https://github.com/dnum-mi/vue-dsfr/issues/1483)
+
 ## [9.4.1](https://github.com/dnum-mi/vue-dsfr/compare/v9.4.0...v9.4.1) (2026-12-10)
 
 ### 📚 Documentation
