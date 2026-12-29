@@ -6,21 +6,27 @@ import type {
   DsfrAnalyticsUser,
 } from './DsfrAnalytics.types'
 
+import { restoreBlocking } from './block-sending'
+
 /**
  * Partie du module analytics du DSFR utilisée par VueDsfr (`window.dsfr.analytics` une fois chargé).
  */
 export interface DsfrAnalyticsModule {
   readonly readiness: Promise<void>
   readonly page: Partial<DsfrAnalyticsPage> & {
+    /** `true` entre l’appel à `collect()` et la lecture des données par le DSFR, environ 4 images plus tard */
+    readonly isCollecting: boolean
     /** Remet les données de page à leurs valeurs initiales (les champs persistent sinon d’une collecte à l’autre) */
     reset: () => void
   }
   readonly user: DsfrAnalyticsUser & {
     connect: (uid: string, email: string, isNew?: boolean) => void
   }
-  readonly search: DsfrAnalyticsSearch
-  readonly funnel: DsfrAnalyticsFunnel
+  readonly search: DsfrAnalyticsSearch & { reset: () => void }
+  readonly funnel: DsfrAnalyticsFunnel & { reset: () => void }
   readonly opt: {
+    /** Valeur mémorisée dans le navigateur en cas de refus, `null` sinon */
+    readonly isDisabled: string | null
     enable: () => void
     disable: () => void
   }
@@ -223,6 +229,8 @@ export async function waitUntilReady (analytics: DsfrAnalyticsModule | undefined
   }
   try {
     await analytics.readiness
+    // Refus exprimé pendant le chargement du script Eulerian
+    restoreBlocking(analytics)
     return analytics
   } catch {
     return undefined

@@ -4,6 +4,7 @@ import type { Router } from 'vue-router'
 
 import { createMemoryHistory, createRouter } from 'vue-router'
 
+import { createCollectionQueue } from './collection-queue'
 import { buildPage, trackPageViews } from './track-page-views'
 
 const Empty = { render: () => null }
@@ -42,6 +43,8 @@ function createFakeAnalytics () {
   } as DsfrAnalyticsModule['page']
   const analytics = {
     page,
+    search: { reset: () => {} },
+    funnel: { reset: () => {} },
     collect: () => {
       const { reset: _reset, ...data } = page
       collected.push(data)
@@ -54,7 +57,7 @@ async function setup (options: Partial<DsfrAnalyticsOptions> = {}, initialPath =
   const router = createTestRouter()
   const { analytics, collected } = createFakeAnalytics()
   await router.push(initialPath)
-  trackPageViews({ router, ...options }, Promise.resolve(analytics))
+  trackPageViews({ router, ...options }, createCollectionQueue(Promise.resolve(analytics)))
   await flush()
   return { router, collected }
 }
@@ -114,7 +117,7 @@ describe('trackPageViews', () => {
     const router = createTestRouter()
     const { analytics, collected } = createFakeAnalytics()
 
-    trackPageViews({ router }, Promise.resolve(analytics))
+    trackPageViews({ router }, createCollectionQueue(Promise.resolve(analytics)))
     await navigate(router, '/demarches')
 
     expect(collected.map(({ path }) => path)).toEqual(['/demarches'])
@@ -189,7 +192,7 @@ describe('trackPageViews', () => {
     await router.push('/accueil')
     const { analytics, collected } = createFakeAnalytics()
 
-    trackPageViews({ router }, Promise.resolve(undefined))
+    trackPageViews({ router }, createCollectionQueue(Promise.resolve(undefined)))
     await navigate(router, '/demarches')
 
     expect(analytics).toBeDefined()
@@ -205,7 +208,7 @@ describe('trackPageViews', () => {
       markReady = resolve
     })
 
-    trackPageViews({ router }, ready)
+    trackPageViews({ router }, createCollectionQueue(ready))
     await navigate(router, '/demarches')
     await navigate(router, '/recherche')
     expect(collected).toEqual([])

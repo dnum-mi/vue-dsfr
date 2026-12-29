@@ -66,11 +66,11 @@ function fakeAnalyticsModule () {
     readiness.catch(() => {})
     dsfr.analytics = {
       readiness,
-      page: { reset: () => {} },
+      page: { isCollecting: false, reset: () => {} },
       user: { connect: () => {} },
-      search: {},
-      funnel: {},
-      opt: { enable: () => {}, disable: () => {} },
+      search: { reset: () => {} },
+      funnel: { reset: () => {} },
+      opt: { isDisabled: null, enable: () => {}, disable: () => {} },
       collect: () => {
         env.collects++
       },
@@ -188,7 +188,7 @@ describe('installations répétées', () => {
   })
 
   it('réutilise le module analytics chargé par l’application sans le remplacer (« Module analytics déjà présent »)', async () => {
-    const analytics = { readiness: Promise.resolve() } as NonNullable<DsfrGlobal['analytics']>
+    const analytics = { readiness: Promise.resolve(), opt: { isDisabled: null } } as NonNullable<DsfrGlobal['analytics']>
     testWindow().dsfr = { core: { Collapse: class {} }, analytics }
     const { loadDsfrAnalytics } = await loadModule()
 

@@ -19,11 +19,11 @@ vi.mock('@gouvfr/dsfr/dist/analytics/analytics.module.min.js', () => {
   if (dsfr) {
     dsfr.analytics = {
       readiness: Promise.resolve(),
-      page: { reset: () => {} },
+      page: { isCollecting: false, reset: () => {} },
       user: { connect: () => {} },
-      search: {},
-      funnel: {},
-      opt: { enable: () => {}, disable: () => {} },
+      search: { reset: () => {} },
+      funnel: { reset: () => {} },
+      opt: { isDisabled: null, enable: () => {}, disable: () => {} },
       collect: () => {},
     }
   }

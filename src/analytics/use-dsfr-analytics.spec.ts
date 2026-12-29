@@ -13,11 +13,11 @@ import { useDsfrAnalytics } from './use-dsfr-analytics'
 function createFakeAnalytics () {
   return {
     readiness: Promise.resolve(),
-    page: { reset: vi.fn() },
+    page: { isCollecting: false, reset: vi.fn() },
     user: { connect: vi.fn() },
-    search: {},
-    funnel: {},
-    opt: { enable: vi.fn(), disable: vi.fn() },
+    search: { reset: vi.fn() },
+    funnel: { reset: vi.fn() },
+    opt: { isDisabled: null, enable: vi.fn(), disable: vi.fn() },
     collect: vi.fn(),
   } satisfies DsfrAnalyticsModule
 }
@@ -37,12 +37,12 @@ describe('createAnalyticsApi', () => {
     const api = createAnalyticsApi(Promise.resolve(analytics), ready.promise)
 
     const pending = api.setSearch({ terms: 'carte grise', results: 12 })
-    expect(analytics.search).toEqual({})
+    expect(analytics.search).not.toHaveProperty('terms')
 
     ready.resolve(analytics)
     await pending
 
-    expect(analytics.search).toEqual({ terms: 'carte grise', results: 12 })
+    expect(analytics.search).toMatchObject({ terms: 'carte grise', results: 12 })
     await expect(api.ready).resolves.toBe(true)
   })
 
@@ -59,7 +59,7 @@ describe('createAnalyticsApi', () => {
     expect(analytics.page).toMatchObject({ template: 'fiche' })
     expect(analytics.user).toMatchObject({ status: 'guest' })
     expect(analytics.user.connect).toHaveBeenCalledWith('id-123', 'email-chiffre', true)
-    expect(analytics.funnel).toEqual({ name: 'demande', step: 'identite', current: 1, total: 3 })
+    expect(analytics.funnel).toMatchObject({ name: 'demande', step: 'identite', current: 1, total: 3 })
     expect(analytics.collect).toHaveBeenCalledTimes(1)
   })
 
@@ -70,7 +70,7 @@ describe('createAnalyticsApi', () => {
     await expect(api.setSearch({ terms: 'carte grise' })).resolves.toBeUndefined()
     await expect(api.collect()).resolves.toBeUndefined()
 
-    expect(analytics.search).toEqual({})
+    expect(analytics.search).not.toHaveProperty('terms')
     expect(analytics.collect).not.toHaveBeenCalled()
     await expect(api.ready).resolves.toBe(false)
   })

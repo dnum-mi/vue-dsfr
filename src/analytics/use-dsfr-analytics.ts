@@ -16,6 +16,7 @@ import { dsfrAnalyticsKey } from './injection-key'
  * ```ts
  * const analytics = useDsfrAnalytics()
  * analytics.setSearch({ terms: 'carte grise', results: 12 })
+ * analytics.collect()
  * ```
  */
 export function useDsfrAnalytics (): DsfrAnalyticsApi {

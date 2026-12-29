@@ -178,21 +178,32 @@ export interface DsfrAnalyticsOptions {
 export interface DsfrAnalyticsApi {
   /** Promesse résolue à `true` quand la mesure est prête, ou à `false` si elle est indisponible */
   readonly ready: Promise<boolean>
-  /** Complète les informations de la page courante, avant une collecte manuelle */
+  /** Complète les informations de la page courante, envoyées avec la prochaine collecte */
   setPage: (page: Partial<DsfrAnalyticsPage>) => Promise<void>
-  /** Complète les informations sur l’utilisateur */
+  /** Complète les informations sur l’utilisateur, jointes à toutes les collectes suivantes */
   setUser: (user: DsfrAnalyticsUser) => Promise<void>
   /** Déclare l’utilisateur connecté (`email` doit être chiffré) */
   connectUser: (uid: string, email: string, isNew?: boolean) => Promise<void>
-  /** Renseigne une recherche */
+  /**
+   * Renseigne une recherche, sans l’envoyer : elle part avec la prochaine collecte (`collect()` ou page vue
+   * suivante), une seule fois.
+   */
   setSearch: (search: DsfrAnalyticsSearch) => Promise<void>
-  /** Renseigne l’étape d’un tunnel */
+  /**
+   * Renseigne l’étape d’un tunnel, sans l’envoyer : elle part avec la prochaine collecte (`collect()` ou page vue
+   * suivante), une seule fois.
+   */
   setFunnel: (funnel: DsfrAnalyticsFunnel) => Promise<void>
-  /** Active la mesure (consentement du visiteur) */
+  /** Active la mesure (consentement du visiteur). Ce qui a été demandé avant la réactivation n’est pas envoyé */
   enable: () => Promise<void>
-  /** Désactive la mesure (refus du visiteur) */
+  /** Désactive la mesure (refus du visiteur) : plus rien n’est envoyé, y compris la collecte en attente */
   disable: () => Promise<void>
-  /** Déclenche une collecte manuelle avec les données courantes */
+  /**
+   * Envoie la page courante avec les données renseignées. Si la page vue n’est pas encore partie,
+   * les données la rejoignent ; sinon, une nouvelle page vue est envoyée pour le même chemin.
+   *
+   * La promesse est résolue après l’envoi. Dans un onglet masqué, l’envoi attend que l’onglet soit affiché.
+   */
   collect: () => Promise<void>
 }
 

@@ -179,21 +179,38 @@ const analytics = useDsfrAnalytics()
 async function search (terms: string) {
   const results = await fetchResults(terms)
   analytics.setSearch({ terms, results: results.length })
+  analytics.collect()
 }
 ```
 
 | Méthode | Rôle |
 | --- | --- |
 | `ready` | Promesse résolue à `true` quand la mesure est prête, à `false` si elle est indisponible |
-| `setPage(page)` | Complète les données de la page courante, avant une collecte manuelle |
-| `setUser(user)` | Complète les informations sur l’utilisateur |
+| `setPage(page)` | Complète les données de la page courante, sans les envoyer |
+| `setUser(user)` | Complète les informations sur l’utilisateur, sans les envoyer |
 | `connectUser(uid, email, isNew?)` | Déclare l’utilisateur connecté (l’adresse électronique doit être chiffrée) |
-| `setSearch(search)` | Renseigne une recherche |
-| `setFunnel(funnel)` | Renseigne l’étape d’un tunnel (démarche en plusieurs étapes) |
+| `setSearch(search)` | Renseigne une recherche, sans l’envoyer |
+| `setFunnel(funnel)` | Renseigne l’étape d’un tunnel (démarche en plusieurs étapes), sans l’envoyer |
 | `enable()` / `disable()` | Active ou désactive la mesure, selon le choix du visiteur |
-| `collect()` | Déclenche une collecte manuelle avec les données courantes |
+| `collect()` | Envoie la page courante avec les données renseignées |
 
 Toutes les méthodes attendent que le module soit prêt. Si la mesure est indisponible (script Eulerian bloqué par une extension, domaine incorrect, refus du visiteur), elles ne font rien et ne lèvent pas d’erreur.
+
+### Envoyer une recherche ou l’étape d’un tunnel
+
+Les méthodes `set…` et `connectUser` préparent les données, mais n’envoient rien. Les données partent avec la collecte suivante : celle que déclenche `collect()`, ou à défaut la prochaine page vue.
+
+Appelez donc `collect()` quand l’événement a lieu sans changement de page :
+
+```ts
+analytics.setFunnel({ name: 'demande', step: 'identite', current: 1, total: 3 })
+analytics.collect()
+```
+
+- **La recherche et le tunnel sont envoyés une seule fois**, puis vidés : il n’est pas nécessaire de les effacer en quittant la page. Les informations sur l’utilisateur sont conservées et jointes à toutes les collectes suivantes.
+- **À l’arrivée sur une page**, la page vue part quelques images après la navigation. Si vous appelez `collect()` avant cet envoi (dans `onMounted`, par exemple), vos données rejoignent la page vue : la page n’est comptée qu’une fois.
+- **Après cet envoi**, `collect()` envoie une nouvelle page vue pour le même chemin. Appelez-la une fois par événement à mesurer (une recherche validée, une étape franchie), et non à chaque frappe au clavier.
+- **La promesse renvoyée par `collect()`** est résolue après la transmission des données à Eulerian. Dans un onglet masqué, l’envoi attend que l’onglet soit affiché : ne bloquez pas une action du visiteur sur cette promesse.
 
 `useDsfrAnalytics` lève une erreur si le plugin n’est pas installé. Côté serveur, le plugin ne charge rien et fournit une API inactive.
 
@@ -201,7 +218,13 @@ Toutes les méthodes attendent que le module soit prêt. Si la mesure est indisp
 
 Le plugin ne fait que transmettre la configuration au module du DSFR : le choix entre exemption de consentement et recueil du consentement, ainsi que le bandeau éventuel, restent de la responsabilité de l’application. Consultez la documentation du DSFR et les règles de votre compte Eulerian.
 
-`enable()` et `disable()` s’appuient sur le mécanisme du DSFR, qui mémorise le choix dans le navigateur. Après un refus, le script Eulerian n’est plus chargé : une réactivation prend effet au chargement suivant de l’application.
+`enable()` et `disable()` s’appuient sur le mécanisme du DSFR, qui mémorise le choix dans le navigateur :
+
+- après `disable()`, plus rien n’est envoyé, ni page vue ni clic, sans attendre le rechargement. Les collectes encore en attente sont abandonnées ;
+- `enable()`, appelé avant tout rechargement, rétablit les envois à partir de la page vue suivante. Ce qui a été demandé avant la réactivation n’est jamais envoyé, même si l’onglet était masqué. Appelez `collect()` pour envoyer aussi la page courante ;
+- si l’application a été chargée après un refus, le script Eulerian n’a pas été chargé : la réactivation prend effet au chargement suivant.
+
+Utilisez ces méthodes plutôt que `window.dsfr.analytics.opt`, qui n’interrompt pas les envois en cours de visite et ne les rétablit pas après `disable()`. En mode `verbose`, le DSFR continue d’afficher ses messages `analytics` dans la console après un refus, alors que rien n’est transmis à Eulerian.
 
 ## Vérifier que la mesure fonctionne
 
