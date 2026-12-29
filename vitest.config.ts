@@ -27,6 +27,13 @@ export default mergeConfig(viteConfig, defineConfig({
         exclude: [...configDefaults.exclude, 'e2e/*'],
         root: import.meta.dirname,
         setupFiles: ['./tests/unit/vitest-setup.ts'],
+        // Tests de types (*.test-d.ts), vérifiés par tsc
+        typecheck: {
+          enabled: true,
+          include: ['src/**/*.test-d.ts'],
+          tsconfig: './tsconfig.typecheck.json',
+          checker: 'vue-tsc',
+        },
       },
     }, {
       extends: true,

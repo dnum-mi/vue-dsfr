@@ -50,6 +50,21 @@ jobs:
           DEBUG: semantic-release:*,@semantic-release/npm:*
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: pnpm run semantic-release
+      - name: Notify Discord
+        # Une panne de Discord ne doit pas faire échouer une release déjà publiée
+        continue-on-error: true
+        env:
+          DISCORD_RELEASE_WEBHOOK_URL: ${{ secrets.DISCORD_RELEASE_WEBHOOK_URL }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          # semantic-release ne pose un tag sur HEAD que s’il a publié une version
+          tag=$(git tag --points-at HEAD --list 'v*' --sort=-creatordate | head -n 1)
+          if [ -z "$tag" ]; then
+            echo "Aucune nouvelle release, pas de notification"
+            exit 0
+          fi
+          gh release view "$tag" --json name,tagName,url,body > "$RUNNER_TEMP/release.json"
+          node scripts/notify-discord-release.js < "$RUNNER_TEMP/release.json"
       - name: Merge main into develop
         run: |
           git config user.name "github-actions[bot]"

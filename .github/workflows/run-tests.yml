@@ -44,6 +44,8 @@ jobs:
         run: pnpm exec playwright install --with-deps chromium
       - name: Test
         run: pnpm test
+      - name: Test e2e (mesure d’audience sur demo-app)
+        run: pnpm test:e2e
       # - name: Build Storybook
       #   run: pnpm build-storybook --quiet
       # - name: Install Playwright browsers (ensuring compatibility)

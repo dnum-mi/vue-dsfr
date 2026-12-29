@@ -332,3 +332,8 @@ meta-dts/
 # Vitepress
 .vitepress/dist
 .vitepress/cache
+
+# Tests de bout en bout (Playwright)
+/e2e-dist
+/test-results
+/playwright-report
