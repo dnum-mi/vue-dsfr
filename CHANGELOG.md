@@ -1,5 +1,11 @@
 # Notes de version
 
+## [9.5.1](https://github.com/dnum-mi/vue-dsfr/compare/v9.5.0...v9.5.1) (2026-12-30)
+
+### 🐛 Corrections de bugs
+
+* **meta:** 🐛 corrige vue-dsfr-icons quand chalk et commander sont absents ([44b25fe](https://github.com/dnum-mi/vue-dsfr/commit/44b25fe45d557e38c422a5f30bffcc697ea86af4)), closes [#1495](https://github.com/dnum-mi/vue-dsfr/issues/1495)
+
 ## [9.5.0](https://github.com/dnum-mi/vue-dsfr/compare/v9.4.1...v9.5.0) (2026-12-29)
 
 ### ✨ Nouvelles fonctionnalités
