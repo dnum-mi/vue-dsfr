@@ -142,7 +142,6 @@
     "@whyframe/vue": "^0.2.0",
     "browserslist": "^4.28.8",
     "chalk": "^6.0.0",
-    "commander": "^15.0.0",
     "commitlint": "^21.2.1",
     "conventional-changelog-conventionalcommits": "^9.3.0",
     "cross-env": "^10.1.0",
